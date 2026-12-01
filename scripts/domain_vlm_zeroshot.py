@@ -3,18 +3,19 @@ P1: domain-VLM (BioCLIP 2) zero-shot on TPDD + TLD, using the SAME 14-template
 harness as scripts/prompt_ablation.py (comparable with the CLIP best=13.0% TPDD /
 19.0% TLD) and the SAME TLD path as scripts/tld_zero_shot.py.
 
-Answers the review's question: does a domain-specific VLM fix the near-zero-shot
-collapse? Compares BioCLIP 2 best-template vs CLIP best-template vs ResNet-18.
+Tests whether a domain-specific VLM fixes the near-zero-shot collapse: compares
+BioCLIP 2 best-template vs CLIP best-template vs ResNet-18.
 
 Output: data/domain_vlm_zeroshot.json
 """
 import os, sys, json
-os.environ["HF_ENDPOINT"] = "https://hf-mirror.com"
+os.environ.setdefault("HF_ENDPOINT", "https://hf-mirror.com")
 import torch
 import open_clip
 from torch.utils.data import DataLoader
 from PIL import Image
 
+ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 REPO = ROOT
 CKPT = "checkpoints/bioclip2/open_clip_pytorch_model.bin"
 PAPER1 = ROOT + "/scripts"

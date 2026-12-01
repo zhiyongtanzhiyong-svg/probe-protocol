@@ -2,11 +2,13 @@
 """TLD external zero-shot re-run, CURRENT repo state.
 232 base images (augmented variants excluded), DFN-CLIP + LAION-2B, 11 non-KG templates
 (same set as data/tld_zero_shot.json). Baseline: 44/232 = 18.97% (majority class)."""
+import os
 import sys, json, time
 from math import comb
 import numpy as np, torch
 from PIL import Image
 import dataset as D  # noqa
+ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 REPO = ROOT
 DEVICE = 'cuda' if torch.cuda.is_available() else 'cpu'
 

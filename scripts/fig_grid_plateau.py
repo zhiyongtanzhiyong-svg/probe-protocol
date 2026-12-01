@@ -9,7 +9,7 @@ hard-coded result constants) and renders two 3x3 panels:
 Each cell is a (learning rate, epochs) configuration; the starred cell is the
 validation-selected configuration re-run at n=15 in stage 2.
 
-Outputs: <root>/paper/figures/fig_grid_plateau.{pdf,png,svg}
+Outputs: <root>/manuscript/figures/fig_grid_plateau.{pdf,png,svg}
 """
 import argparse
 import json
@@ -80,7 +80,7 @@ def main():
     ap.add_argument("--only", nargs="*", default=None)
     args = ap.parse_args()
     root = Path(args.root)
-    outdir = root / "manuscript" / "paper" / "figures"
+    outdir = root / "manuscript" / "figures"
     outdir.mkdir(parents=True, exist_ok=True)
 
     apply_style()

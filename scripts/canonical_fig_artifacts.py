@@ -132,7 +132,7 @@ def clip_artifacts():
     print(f"[clip] C=1 {acc_c1:.4f} (canonical {exp_c1:.4f}) | "
           f"best-C={best_C} -> {acc_best:.4f} (canonical C={exp_C:.0f} -> {exp_best:.4f})")
 
-    # HARD GATE: C=1 is the number Table 2 and both figures report, so it must match.
+    # Validation: C=1 is the number Table 2 and both figures report, so it must match.
     assert abs(acc_c1 - exp_c1) < 5e-4, f"CLIP C=1 drift: {acc_c1} != {exp_c1}"
     print("[clip] OK: C=1 matches canonical_results.json exactly")
 

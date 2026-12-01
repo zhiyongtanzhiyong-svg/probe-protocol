@@ -1,8 +1,8 @@
 """
 5-FOLD STRATIFIED CROSS-VALIDATION over the TPDD training pool.
 
-Answers reviewer point #11 ("no cross-validation; a single split may be a fluke"):
-is the CLIP-vs-ResNet gap stable across random splits of the training data?
+Tests whether the CLIP-vs-ResNet gap is stable across random splits of the
+training data (a single split may be a fluke).
 
 Protocol (per fold, symmetric and honest):
   pool      = the DISJOINT 'train' split (1295 imgs, 16 classes)
@@ -15,8 +15,8 @@ Protocol (per fold, symmetric and honest):
     ResNet-18  = ImageNet-pretrained, AdamW lr=3e-4, cosine, bs32, 30 ep,
                  best-val on val-split -> eval on test fold
   Both are trained on the SAME fit-split, so the comparison is not confounded by a
-  difference in training-set size. 1 seed per fold: this CV measures SPLIT stability
-  (the reviewer's concern); seed variance is already established by the paper's 15-seed
+    difference in training-set size. 1 seed per fold: this CV measures SPLIT
+  stability; seed variance is already established by the paper's 15-seed
   ResNet runs.
 
 The held-out test set (138 imgs) is NOT used here; this CV is reported alongside (not as

@@ -2,8 +2,8 @@
 P3: fairness control -- fine-tuned CLIP (image branch) on TPDD, full data.
 
 The paper compares FROZEN CLIP (probe) vs FINE-TUNED ResNet-18, and probes frozen
-ResNet-18, but never fine-tunes CLIP. Reviewers flag this as "asymmetric effort."
-This closes the symmetric cell: fine-tune both CLIP checkpoints' image encoder + a
+ResNet-18, but never fine-tunes CLIP -- an asymmetric comparison. This closes the
+symmetric cell: fine-tune both CLIP checkpoints' image encoder + a
 linear head under a matched budget, and report fine-tuned CLIP accuracy.
 
 Matched budget (mirrors exp_full_provenance.py ResNet-18: AdamW, cosine, batch 32,
@@ -19,7 +19,7 @@ cosine, batch 32, 30 epochs, best-val selection, mixed precision, N seeds.
 Output: data/clip_finetune.json
 """
 import os, sys, json, time, argparse
-os.environ["HF_ENDPOINT"] = "https://hf-mirror.com"
+os.environ.setdefault("HF_ENDPOINT", "https://hf-mirror.com")
 import numpy as np
 import torch
 import torch.nn as nn
@@ -27,6 +27,7 @@ from torch.utils.data import DataLoader
 import torchvision.transforms as T
 import open_clip
 
+ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 REPO = ROOT
 PAPER1 = ROOT + "/scripts"
 sys.path.insert(0, os.path.join(REPO, "scripts"))
@@ -63,7 +64,7 @@ def set_seed(seed):
 
 
 def worker_init_fn(wid):
-    np.random.seed((int(time.time()) + wid) % (2**32))
+    np.random.seed((torch.initial_seed() + wid) % (2**32))
 
 
 def build_model(ckpt, grad_ckpt=True):

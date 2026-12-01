@@ -17,6 +17,7 @@ import torch.nn as nn
 from torch.utils.data import DataLoader
 from datetime import datetime
 
+ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 REPO = ROOT
 PAPER1 = ROOT + "/scripts"
 sys.path.insert(0, os.path.join(REPO, "scripts"))

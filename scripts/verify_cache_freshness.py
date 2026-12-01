@@ -2,10 +2,9 @@
 Gate check: is data/clip_features_clean.npz still a faithful encoding of the
 CURRENT data/tpdd corpus?
 
-Motivation: the editor's cross-verification (A14) already flagged
-data/p2_*.npy as a stale run. Before switching clip_fewshot_probe.py onto the
-cached clean features, the cache must be shown to reproduce from the images
-that are on disk now. This script re-encodes train+test with the exact code
+Motivation: data/p2_*.npy was previously identified as a stale run. Before
+switching clip_fewshot_probe.py onto the cached clean features, the cache must
+be shown to reproduce from the images that are on disk now. This script re-encodes train+test with the exact code
 path clip_fewshot_probe.py uses (EVAL transform -> inverse ImageNet norm ->
 open_clip preprocess) and compares to the cache.
 
@@ -17,6 +16,7 @@ import numpy as np
 import torch
 from sklearn.linear_model import LogisticRegression
 
+ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 REPO = ROOT
 sys.path.insert(0, f'{REPO}/scripts')
 

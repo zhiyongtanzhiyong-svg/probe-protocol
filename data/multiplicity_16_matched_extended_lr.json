@@ -1,0 +1,531 @@
+{
+  "description": "Extended-LR sensitivity of the 16-contrast matched-budget multiplicity family: paired t, Wilcoxon and BCa bootstrap recomputed with the extended-LR ResNet stage-2 winner at K=5 and K=10",
+  "script": "scripts/make_multiplicity_16_extended_lr.py",
+  "analysis": "Sensitivity analysis only. The canonical matched-budget family is data/multiplicity_16_matched_corrected.json and is left unchanged; K=1/2 contrasts are identical here, K=5/10 substitute the extended-LR ResNet stage-2 winner outside the matched 9-config budget.",
+  "alpha": 0.05,
+  "n_contrasts": 16,
+  "n_survive_holm_old": 15,
+  "n_survive_holm_new": 14,
+  "n_survive_bootstrap_new": 14,
+  "n_survive_wilcoxon_holm_new": 13,
+  "pairing": {
+    "n_seeds": 15,
+    "seed_offset": 500,
+    "sign": "CLIP - ResNet",
+    "support_draw": "coop_experiment.kshot_subset_idx(y, K, seed+500)"
+  },
+  "bootstrap": {
+    "n_resamples": 20000,
+    "random_state": 0,
+    "method": "BCa",
+    "confidence_level": 0.95,
+    "statistic": "mean of the 15 seed-paired differences"
+  },
+  "resnet_stage2_mean_pct": {
+    "matched": {
+      "1": 40.436,
+      "2": 52.465,
+      "5": 64.929,
+      "10": 74.639
+    },
+    "extended_lr": {
+      "5": 68.068,
+      "10": 76.667
+    }
+  },
+  "data_sources": {
+    "old_family": "multiplicity_16_matched_corrected.json",
+    "dfn_frozen": "clip_fewshot.json",
+    "laion_frozen": "laion_fewshot_canonical.json",
+    "clip_ft": {
+      "K=1 dfn": "p3b_clip_finetune_kshot_k1_dfn.json",
+      "K=1 laion": "p3b_clip_finetune_kshot_k1_laion.json",
+      "K=2 dfn": "p3b_clip_finetune_kshot_k2_dfn.json",
+      "K=2 laion": "p3b_clip_finetune_kshot_k2_laion.json",
+      "K=5 dfn": "p3c_clip_finetune_kshot_dfn.json",
+      "K=5 laion": "p3b_clip_finetune_kshot.json",
+      "K=10 dfn": "p3c_clip_finetune_kshot_dfn_k10.json",
+      "K=10 laion": "p3b_clip_finetune_kshot_k10.json"
+    },
+    "resnet_matched": {
+      "K=1": "p3b_resnet_kshot_matched_k1.json",
+      "K=2": "p3b_resnet_kshot_matched_k2.json",
+      "K=5": "p3b_resnet_kshot_matched.json",
+      "K=10": "p3b_resnet_kshot_matched_k10.json"
+    },
+    "resnet_extended_lr": {
+      "K=5": "resnet_kshot_lr_extend_5_20261104.json",
+      "K=10": "resnet_kshot_lr_extend_10_20261104.json"
+    }
+  },
+  "validation": {
+    "old_family_reproduced_exactly": true,
+    "critical_numbers_asserted": true
+  },
+  "contrasts": [
+    {
+      "name": "K=10 DFN frozen",
+      "delta_pp_old": -18.213545893719804,
+      "delta_pp_new": -20.241545893719806,
+      "p_two_old": 9.539114727354018e-12,
+      "p_two_new": 5.829785245580443e-13,
+      "p_holm_old": 1.5262583563766428e-10,
+      "wtl_old": [
+        0,
+        0,
+        15
+      ],
+      "wtl_new": [
+        0,
+        0,
+        15
+      ],
+      "wilcoxon_p_new": 6.103515625e-05,
+      "bootstrap_ci95_pp_new": [
+        -21.787423615684283,
+        -18.6953832082734
+      ],
+      "p_holm_new": 9.327656392928709e-12,
+      "wilcoxon_p_holm_new": 0.0009765625,
+      "survive_old": true,
+      "survive_new": true,
+      "wilcoxon_survive_new": true,
+      "bootstrap_survive_new": true
+    },
+    {
+      "name": "K=5 DFN frozen",
+      "delta_pp_old": -16.957652173913036,
+      "delta_pp_new": -20.096985507246373,
+      "p_two_old": 3.3000190934711245e-08,
+      "p_two_new": 2.3976007386847615e-10,
+      "p_holm_old": 3.960022912165349e-07,
+      "wtl_old": [
+        0,
+        0,
+        15
+      ],
+      "wtl_new": [
+        0,
+        0,
+        15
+      ],
+      "wilcoxon_p_new": 6.103515625e-05,
+      "bootstrap_ci95_pp_new": [
+        -22.898549495709467,
+        -17.972331878358585
+      ],
+      "p_holm_new": 3.5964011080271423e-09,
+      "wilcoxon_p_holm_new": 0.0009765625,
+      "survive_old": true,
+      "survive_new": true,
+      "wilcoxon_survive_new": true,
+      "bootstrap_survive_new": true
+    },
+    {
+      "name": "K=2 DFN FT",
+      "delta_pp_old": 11.061333333333335,
+      "delta_pp_new": 11.061333333333335,
+      "p_two_old": 2.489316477956188e-09,
+      "p_two_new": 2.489316477956188e-09,
+      "p_holm_old": 3.485043069138663e-08,
+      "wtl_old": [
+        15,
+        0,
+        0
+      ],
+      "wtl_new": [
+        15,
+        0,
+        0
+      ],
+      "wilcoxon_p_new": 6.103515625e-05,
+      "bootstrap_ci95_pp_new": [
+        9.516666666666667,
+        12.656666666666668
+      ],
+      "p_holm_new": 3.485043069138663e-08,
+      "wilcoxon_p_holm_new": 0.0009765625,
+      "survive_old": true,
+      "survive_new": true,
+      "wilcoxon_survive_new": true,
+      "bootstrap_survive_new": true
+    },
+    {
+      "name": "K=2 DFN frozen",
+      "delta_pp_old": -15.942927536231885,
+      "delta_pp_new": -15.942927536231885,
+      "p_two_old": 3.5690696670249282e-09,
+      "p_two_new": 3.5690696670249282e-09,
+      "p_holm_old": 4.6397905671324065e-08,
+      "wtl_old": [
+        0,
+        0,
+        15
+      ],
+      "wtl_new": [
+        0,
+        0,
+        15
+      ],
+      "wilcoxon_p_new": 6.103515625e-05,
+      "bootstrap_ci95_pp_new": [
+        -18.11585754315299,
+        -13.430995169082124
+      ],
+      "p_holm_new": 4.6397905671324065e-08,
+      "wilcoxon_p_holm_new": 0.0009765625,
+      "survive_old": true,
+      "survive_new": true,
+      "wilcoxon_survive_new": true,
+      "bootstrap_survive_new": true
+    },
+    {
+      "name": "K=10 LAION frozen",
+      "delta_pp_old": -8.165236714975844,
+      "delta_pp_new": -10.193236714975846,
+      "p_two_old": 6.134248954234884e-08,
+      "p_two_new": 2.624889056162309e-08,
+      "p_holm_old": 6.747673849658372e-07,
+      "wtl_old": [
+        0,
+        0,
+        15
+      ],
+      "wtl_new": [
+        0,
+        0,
+        15
+      ],
+      "wilcoxon_p_new": 6.103515625e-05,
+      "bootstrap_ci95_pp_new": [
+        -11.69147268262831,
+        -8.163643917289786
+      ],
+      "p_holm_new": 3.1498668673947706e-07,
+      "wilcoxon_p_holm_new": 0.0009765625,
+      "survive_old": true,
+      "survive_new": true,
+      "wilcoxon_survive_new": true,
+      "bootstrap_survive_new": true
+    },
+    {
+      "name": "K=5 DFN FT",
+      "delta_pp_old": 12.17333333333333,
+      "delta_pp_new": 9.034000000000002,
+      "p_two_old": 4.916995576459605e-07,
+      "p_two_new": 1.3358649297489083e-06,
+      "p_holm_old": 4.916995576459606e-06,
+      "wtl_old": [
+        14,
+        0,
+        1
+      ],
+      "wtl_new": [
+        15,
+        0,
+        0
+      ],
+      "wilcoxon_p_new": 6.103515625e-05,
+      "bootstrap_ci95_pp_new": [
+        6.907333333333334,
+        11.159333333333338
+      ],
+      "p_holm_new": 1.4694514227237992e-05,
+      "wilcoxon_p_holm_new": 0.0009765625,
+      "survive_old": true,
+      "survive_new": true,
+      "wilcoxon_survive_new": true,
+      "bootstrap_survive_new": true
+    },
+    {
+      "name": "K=10 DFN FT",
+      "delta_pp_old": 10.48133333333333,
+      "delta_pp_new": 8.453333333333331,
+      "p_two_old": 4.286294577958058e-10,
+      "p_two_new": 1.7910761594175795e-06,
+      "p_holm_old": 6.429441866937087e-09,
+      "wtl_old": [
+        15,
+        0,
+        0
+      ],
+      "wtl_new": [
+        15,
+        0,
+        0
+      ],
+      "wilcoxon_p_new": 6.103515625e-05,
+      "bootstrap_ci95_pp_new": [
+        6.617333333333334,
+        10.726
+      ],
+      "p_holm_new": 1.7910761594175796e-05,
+      "wilcoxon_p_holm_new": 0.0009765625,
+      "survive_old": true,
+      "survive_new": true,
+      "wilcoxon_survive_new": true,
+      "bootstrap_survive_new": true
+    },
+    {
+      "name": "K=1 DFN frozen",
+      "delta_pp_old": -9.952908212560386,
+      "delta_pp_new": -9.952908212560386,
+      "p_two_old": 8.168584908833572e-06,
+      "p_two_new": 8.168584908833572e-06,
+      "p_holm_old": 6.534867927066857e-05,
+      "wtl_old": [
+        0,
+        0,
+        15
+      ],
+      "wtl_new": [
+        0,
+        0,
+        15
+      ],
+      "wilcoxon_p_new": 6.103515625e-05,
+      "bootstrap_ci95_pp_new": [
+        -13.237687750182792,
+        -7.58662801932367
+      ],
+      "p_holm_new": 7.351726417950215e-05,
+      "wilcoxon_p_holm_new": 0.0009765625,
+      "survive_old": true,
+      "survive_new": true,
+      "wilcoxon_survive_new": true,
+      "bootstrap_survive_new": true
+    },
+    {
+      "name": "K=5 LAION FT",
+      "delta_pp_old": 10.916666666666664,
+      "delta_pp_new": 7.777333333333332,
+      "p_two_old": 6.385499670271131e-06,
+      "p_two_new": 1.8369994207103356e-05,
+      "p_holm_old": 5.746949703244018e-05,
+      "wtl_old": [
+        15,
+        0,
+        0
+      ],
+      "wtl_new": [
+        14,
+        0,
+        1
+      ],
+      "wilcoxon_p_new": 0.0001220703125,
+      "bootstrap_ci95_pp_new": [
+        5.41,
+        9.998666666666667
+      ],
+      "p_holm_new": 0.00014695995365682685,
+      "wilcoxon_p_holm_new": 0.0009765625,
+      "survive_old": true,
+      "survive_new": true,
+      "wilcoxon_survive_new": true,
+      "bootstrap_survive_new": true
+    },
+    {
+      "name": "K=1 LAION FT",
+      "delta_pp_old": 9.70866666666667,
+      "delta_pp_new": 9.70866666666667,
+      "p_two_old": 3.2282284575756474e-05,
+      "p_two_new": 3.2282284575756474e-05,
+      "p_holm_old": 0.00022597599203029532,
+      "wtl_old": [
+        14,
+        0,
+        1
+      ],
+      "wtl_new": [
+        14,
+        0,
+        1
+      ],
+      "wilcoxon_p_new": 0.0001220703125,
+      "bootstrap_ci95_pp_new": [
+        6.956000000000002,
+        13.252243796717297
+      ],
+      "p_holm_new": 0.00022597599203029532,
+      "wilcoxon_p_holm_new": 0.0009765625,
+      "survive_old": true,
+      "survive_new": true,
+      "wilcoxon_survive_new": true,
+      "bootstrap_survive_new": true
+    },
+    {
+      "name": "K=5 LAION frozen",
+      "delta_pp_old": -4.735429951690824,
+      "delta_pp_new": -7.874763285024157,
+      "p_two_old": 0.015291480424894734,
+      "p_two_new": 3.5707726388825245e-05,
+      "p_holm_old": 0.03303399361418214,
+      "wtl_old": [
+        2,
+        0,
+        13
+      ],
+      "wtl_new": [
+        0,
+        0,
+        15
+      ],
+      "wilcoxon_p_new": 6.103515625e-05,
+      "bootstrap_ci95_pp_new": [
+        -10.676950769084975,
+        -5.653179774454544
+      ],
+      "p_holm_new": 0.00022597599203029532,
+      "wilcoxon_p_holm_new": 0.0009765625,
+      "survive_old": true,
+      "survive_new": true,
+      "wilcoxon_survive_new": true,
+      "bootstrap_survive_new": true
+    },
+    {
+      "name": "K=2 LAION FT",
+      "delta_pp_old": 9.904000000000002,
+      "delta_pp_new": 9.904000000000002,
+      "p_two_old": 4.201321476954676e-05,
+      "p_two_new": 4.201321476954676e-05,
+      "p_holm_old": 0.00025207928861728057,
+      "wtl_old": [
+        14,
+        1,
+        0
+      ],
+      "wtl_new": [
+        14,
+        1,
+        0
+      ],
+      "wilcoxon_p_new": 0.000978706525317055,
+      "bootstrap_ci95_pp_new": [
+        7.052970651249997,
+        13.431333333333335
+      ],
+      "p_holm_new": 0.00022597599203029532,
+      "wilcoxon_p_holm_new": 0.00391482610126822,
+      "survive_old": true,
+      "survive_new": true,
+      "wilcoxon_survive_new": true,
+      "bootstrap_survive_new": true
+    },
+    {
+      "name": "K=1 DFN FT",
+      "delta_pp_old": 8.452666666666667,
+      "delta_pp_new": 8.452666666666667,
+      "p_two_old": 8.09711490351915e-05,
+      "p_two_new": 8.09711490351915e-05,
+      "p_holm_old": 0.00040485574517595753,
+      "wtl_old": [
+        15,
+        0,
+        0
+      ],
+      "wtl_new": [
+        15,
+        0,
+        0
+      ],
+      "wilcoxon_p_new": 6.103515625e-05,
+      "bootstrap_ci95_pp_new": [
+        5.795973009746884,
+        11.641333333333334
+      ],
+      "p_holm_new": 0.000323884596140766,
+      "wilcoxon_p_holm_new": 0.0009765625,
+      "survive_old": true,
+      "survive_new": true,
+      "wilcoxon_survive_new": true,
+      "bootstrap_survive_new": true
+    },
+    {
+      "name": "K=2 LAION frozen",
+      "delta_pp_old": -3.6723961352656995,
+      "delta_pp_new": -3.6723961352656995,
+      "p_two_old": 0.01101133120472738,
+      "p_two_new": 0.01101133120472738,
+      "p_holm_old": 0.03303399361418214,
+      "wtl_old": [
+        3,
+        0,
+        12
+      ],
+      "wtl_new": [
+        3,
+        0,
+        12
+      ],
+      "wilcoxon_p_new": 0.01806640625,
+      "bootstrap_ci95_pp_new": [
+        -5.896156010165962,
+        -1.1128485976083882
+      ],
+      "p_holm_new": 0.03303399361418214,
+      "wilcoxon_p_holm_new": 0.05419921875,
+      "survive_old": true,
+      "survive_new": true,
+      "wilcoxon_survive_new": false,
+      "bootstrap_survive_new": true
+    },
+    {
+      "name": "K=10 LAION FT",
+      "delta_pp_old": 4.6366666666666685,
+      "delta_pp_new": 2.608666666666669,
+      "p_two_old": 0.001744681712988534,
+      "p_two_new": 0.12534838796974906,
+      "p_holm_old": 0.006978726851954136,
+      "wtl_old": [
+        12,
+        0,
+        3
+      ],
+      "wtl_new": [
+        10,
+        2,
+        3
+      ],
+      "wilcoxon_p_new": 0.0933924072038353,
+      "bootstrap_ci95_pp_new": [
+        -0.48333333333333156,
+        5.556000000000002
+      ],
+      "p_holm_new": 0.25069677593949813,
+      "wilcoxon_p_holm_new": 0.1867848144076706,
+      "survive_old": true,
+      "survive_new": false,
+      "wilcoxon_survive_new": false,
+      "bootstrap_survive_new": false
+    },
+    {
+      "name": "K=1 LAION frozen",
+      "delta_pp_old": -0.291072463768115,
+      "delta_pp_new": -0.291072463768115,
+      "p_two_old": 0.8482393431686801,
+      "p_two_new": 0.8482393431686801,
+      "p_holm_old": 0.8482393431686801,
+      "wtl_old": [
+        7,
+        0,
+        8
+      ],
+      "wtl_new": [
+        7,
+        0,
+        8
+      ],
+      "wilcoxon_p_new": 0.890380859375,
+      "bootstrap_ci95_pp_new": [
+        -2.9478231667069688,
+        2.705180294671749
+      ],
+      "p_holm_new": 0.8482393431686801,
+      "wilcoxon_p_holm_new": 0.890380859375,
+      "survive_old": false,
+      "survive_new": false,
+      "wilcoxon_survive_new": false,
+      "bootstrap_survive_new": false
+    }
+  ]
+}

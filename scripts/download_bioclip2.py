@@ -1,9 +1,9 @@
 """
-Download BioCLIP 2 (imageomics/bioclip-2, ViT-L/14, open_clip format) via HF mirror.
-Mirrors the pattern of download_2ndvlm.py (HF_ENDPOINT = hf-mirror.com).
+Download BioCLIP 2 (imageomics/bioclip-2, ViT-L/14, open_clip format).
+Set HF_ENDPOINT to override the default mirror endpoint.
 """
 import os
-os.environ["HF_ENDPOINT"] = "https://hf-mirror.com"
+os.environ.setdefault("HF_ENDPOINT", "https://hf-mirror.com")
 from huggingface_hub import hf_hub_download
 
 DEST = "checkpoints/bioclip2"

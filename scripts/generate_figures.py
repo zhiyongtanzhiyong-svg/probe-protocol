@@ -3,7 +3,7 @@
 generate_figures.py — SINGLE source of truth for every figure in probe-protocol.tex,
 regenerated from experiment artifacts.
 
-Run once and it (re)generates all four figures into paper/figures/:
+Run once and it (re)generates all four figures into manuscript/figures/:
 
   fig_fewshot_curve.pdf   Fig 1: few-shot accuracy vs K                              [CPU]
   fig_perclass.pdf        Fig 2: per-class recall, CLIP probe vs ResNet-18          [CPU]
@@ -65,7 +65,7 @@ from matplotlib.lines import Line2D
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))  # repo root (this file lives in scripts/)
 DATA = os.path.join(ROOT, "data")
-OUT = os.path.normpath(os.path.join(ROOT, "paper", "figures"))
+OUT = os.path.normpath(os.path.join(ROOT, "manuscript", "figures"))
 
 # ---------------------------------------------------------------------------
 # STYLE — journal-grade, sans-serif, greyscale-safe
@@ -632,9 +632,14 @@ def fig_confusion(formats=("pdf", "svg"), transparent=False):
 # Fig 4: t-SNE feature space  (CPU)
 # ---------------------------------------------------------------------------
 def fig_feature_space(formats=("pdf", "svg"), transparent=False):
+    store = os.path.join(DATA, "clip_features_clean.npz")
+    if not os.path.exists(store):
+        print(f"  skipping fig_feature_space: {store} is not present "
+              "(available from the authors on request); the versioned PDF is unchanged")
+        return None
     from sklearn.manifold import TSNE
 
-    emb = np.load(os.path.join(DATA, "clip_features_clean.npz"))
+    emb = np.load(store)
     ef, el = emb["test_feats"], emb["test_labels"]
     names = class_names(short=True)
     NFC = len(names)
@@ -695,7 +700,7 @@ JOBS = {
 
 def main():
     ap = argparse.ArgumentParser(
-        description="Generate all paper figures into paper/figures/")
+        description="Generate all paper figures into manuscript/figures/")
     ap.add_argument("--only", nargs="*", choices=list(JOBS.keys()), default=None)
     ap.add_argument("--root", help="repository root containing data/ (default: script directory)")
     ap.add_argument("--data-dir", help="override the experiment data directory")
@@ -712,7 +717,7 @@ def main():
     ROOT = os.path.abspath(args.root) if args.root else ROOT
     DATA = os.path.abspath(args.data_dir) if args.data_dir else os.path.join(ROOT, "data")
     OUT = os.path.abspath(args.output_dir) if args.output_dir else os.path.join(
-        ROOT, "manuscript", "paper", "figures")
+        ROOT, "manuscript", "figures")
     jobs = args.only or list(JOBS.keys())
     if args.no_gpu:
         jobs = [j for j in jobs if j != "confusion"]

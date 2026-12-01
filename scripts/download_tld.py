@@ -1,6 +1,6 @@
 """
-Download the external TLD (Joker5800/Tobacco_Leaf_Diseases) test images via the
-hf-mirror.com endpoint (huggingface.co is network-blocked in this environment).
+Download the external TLD (Joker5800/Tobacco_Leaf_Diseases) test images from
+the Hugging Face Hub (set HF_ENDPOINT to use a mirror).
 
 Reads data/tld_test_manifest.json (1392 relpaths: 232 distinct base + 1160 = 5x
 augmented). Downloads each with hf_hub_download (cached), copies into a
@@ -15,7 +15,7 @@ os.environ.setdefault('HF_ENDPOINT', 'https://hf-mirror.com')
 import concurrent.futures as cf
 from huggingface_hub import hf_hub_download
 
-ROOT   = ROOT
+ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 REPO   = 'Joker5800/Tobacco_Leaf_Diseases'
 MAN    = f'{ROOT}/data/tld_test_manifest.json'
 LOCAL  = f'{ROOT}/data/tld_images'

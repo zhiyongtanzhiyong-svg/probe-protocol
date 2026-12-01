@@ -2,7 +2,8 @@
 Rigorous re-analysis from the trusted CLIP feature cache (clip_features_clean.npz).
 No re-encoding needed for probe/stats/calibration/per-class. Replicates the original
 probe EXACTLY (RandomState(seed+500) stratified K-shot + LogisticRegression(C=1.0)) so
-numbers align with clip_fewshot.json, then adds the statistics the reviewers demanded.
+numbers align with clip_fewshot.json, then adds paired significance tests,
+equivalence testing, calibration, and per-class statistics.
 Outputs: data/rigorous_analysis.json + printed summary.
 """
 import json, numpy as np

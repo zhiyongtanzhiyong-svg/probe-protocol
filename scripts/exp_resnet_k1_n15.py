@@ -1,6 +1,7 @@
 """
 ResNet-18 K=1 Few-Shot Experiment (n=15 seeds).
-Addresses reviewer concern: CLIP probe n=15 vs ResNet n=5 misalignment.
+Uses n=15 seeds for ResNet-18 to match the CLIP probe's n=15 (the earlier
+ResNet run used n=5).
 Uses same protocol as this paper CLIP probe experiment.
 """
 import os

@@ -45,6 +45,7 @@ import numpy as np
 import torch
 from sklearn.linear_model import LogisticRegression
 
+ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 REPO = ROOT
 sys.path.insert(0, f'{REPO}/scripts')
 

@@ -1,4 +1,4 @@
-c1d7b29b34cf10eb3e6281fe63c63431  data/PROVENANCE_2026-10-05.md
+037e58bb5b9c8dbfa5623fd1018a63ce  data/PROVENANCE_2026-10-05.md
 e8ee6cfb9400aecfc3688709a7c5ce05  data/align_a6.json
 05916a2a943b85fe6a59793056c4f51b  data/cache_freshness.json
 e2ef75148bb38b0f765892af802370ff  data/calibration_20261025.json
@@ -22,11 +22,11 @@ f3493565fc4000c2b1420f03da546650  data/coop_full_8x15.json
 497101b449ac351d7f8b23aefb901f4a  data/corn_results.json
 42a06331fbebdba776efd4f036119074  data/cv_finetune_clip.json
 929d62b92e447c00384d4bf985cdea29  data/cv_protocol.json
-04b395dec37040216a38d48a47535982  data/dinov2_finetune_full_16.json
+814b50964d7186690a3cdf2e280f6383  data/dinov2_finetune_full_16.json
 0bd7ce6f111bace17cc9a70edf40f5f5  data/dinov2_kshot_ft_k1.json
-5dca3cd91d0a64e23db93a02f1a5218f  data/dinov2_kshot_ft_k10_16.json
-50b3d885440bdf8efed202acc74dc909  data/dinov2_kshot_ft_k2_16.json
-cf8eeb8170c22455f095f56d6b353b7f  data/dinov2_kshot_ft_k5_16.json
+d7ac0ffb39899b7174ebb1ac9dbd7e96  data/dinov2_kshot_ft_k10_16.json
+db92b3de795317eadc08645a5a6986aa  data/dinov2_kshot_ft_k2_16.json
+ae4da76912b015101b13c7a3d6cbc60a  data/dinov2_kshot_ft_k5_16.json
 3d3bc3a34aabf83d73266af29658c81a  data/dinov2_native518.json
 06b11e3eb044ed276fd3817d816f876b  data/dinov2_protocol.json
 99e9c66cb821ffc7282fe899fe4f3c58  data/domain_vlm_zeroshot.json
@@ -51,6 +51,7 @@ e9dff54199c05096bda5dd1b083d16b1  data/m0_gate.json
 6eaa097f7b97d9e3e2c3cd11e93ea1e1  data/multiplicity_16.json
 c71cde0b39ab0eacc099f445995d8b0b  data/multiplicity_16_matched.json
 d744a357a249ddff7a2bbb8bdff14796  data/multiplicity_16_matched_corrected.json
+6ae9bcbcfed7dd5e004f97b8bbc322c2  data/multiplicity_16_matched_extended_lr.json
 838e38021c7d29d5cf58f7764239bc11  data/multiplicity_k2.json
 8f1dc7a627b9f82b2a88043162076781  data/multiplicity_p3b.json
 a76009c766c999ba89e695ff3d0b6adb  data/multiplicity_p3c.json
@@ -85,7 +86,7 @@ d1b4648481a79a243c506d6f3f75d84c  data/probe_cgrid_k1_k2.json
 88b50581a29677c1224517a63b75e079  data/r2_results.json
 18bea8fa8c3f73a669706dcb40514fbc  data/r4_results.json
 e27c30cbb33896c2d85d41cf1e453b20  data/r4b_results.json
-f3aa3a995364a1cefeb8853218592195  data/reference_audit.json
+c6b1b7967eff2832fb3536964662ba2f  data/reference_audit.json
 4ac6beccce377f04222edb07f6a92ca6  data/resnet50_full.json
 a956337d2f0c5f03953f5ea052895e72  data/resnet_k10_matched_corn.json
 bdb0f25ac44c54e62bb0eda9ae0326b1  data/resnet_k10_matched_tomato.json
@@ -96,10 +97,10 @@ a4565b70efed8129b70edf0dfc30de71  data/resnet_k1_n15.json
 004c01441a867562c76d6072b28d7634  data/resnet_k5_matched_corn.json
 a45584c3565945b7e3894268fac001c3  data/resnet_k5_matched_tomato.json
 0a2262dd4df6439d98c77d7b4ddbba89  data/resnet_k5_n15.json
-47124834006748e4a530ac572c1ffb90  data/resnet_kshot_lr_extend_10_20261104.json
-8db3d3f3a9af585ace499f7505c59c95  data/resnet_kshot_lr_extend_1_20261104.json
-3a9f70df28e29a9fe80ba82f510f0b5f  data/resnet_kshot_lr_extend_2_20261104.json
-2541235fc66f4a2b9a439ff935d80534  data/resnet_kshot_lr_extend_5_20261104.json
+c474de6710bfbf39e2277e8e0697455b  data/resnet_kshot_lr_extend_10_20261104.json
+79af810a9102ceeb9e5c452c72c7d920  data/resnet_kshot_lr_extend_1_20261104.json
+25b3e29a6b59adab8d4db6fd6def088e  data/resnet_kshot_lr_extend_2_20261104.json
+af546381e97453b5c7ccc35e2411bfbc  data/resnet_kshot_lr_extend_5_20261104.json
 9217ea58a99cee50d14745865eec4c21  data/rigorous_analysis.json
 dc655125e3a7950313d7215bdfaeebcc  data/siglip_protocol.json
 c79dca424358baf92fa5359a5b98341f  data/siglip_zs_20261025.json

@@ -17,6 +17,7 @@ import torchvision.transforms as T
 from transformers import AutoModel, AutoImageProcessor, AutoTokenizer
 from sklearn.linear_model import LogisticRegression
 
+ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 REPO = ROOT
 sys.path.insert(0, os.path.join(REPO, "scripts"))
 from dataset import TPDDDataset  # noqa

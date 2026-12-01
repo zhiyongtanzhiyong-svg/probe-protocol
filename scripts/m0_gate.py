@@ -1,5 +1,5 @@
 """
-M0 gate (R002): does a foreground-anchored patch-attention head on the FROZEN
+M0 validation gate: does a foreground-anchored patch-attention head on the FROZEN
 CLIP ViT-L/14 carry class signal in the patch tokens, and does it beat the
 paper's CLS linear probe?
 

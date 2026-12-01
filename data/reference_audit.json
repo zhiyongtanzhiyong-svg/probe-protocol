@@ -1,25 +1,25 @@
 {
-  "generated": "2026-11-03T05:14:00Z",
-  "tex": "manuscript/paper/probe-protocol.tex",
+  "generated": "2026-11-28T08:49:57Z",
+  "tex": "manuscript/probe-protocol.tex",
   "mode": "cache",
-  "paper_title": "Frozen Probes versus Matched Budgets: Protocol-Dependent Ordering of CLIP and ResNet-18 for Fine-Grained Tobacco Leaf-Disorder Classification",
-  "overall": "FAIL",
+  "paper_title": "Fine-Tuning or Frozen Probes? A Protocol-Controlled Comparison of CLIP and ResNet-18 for Tobacco Leaf-Disorder Classification",
+  "overall": "PASS",
   "summary": {
-    "pass": 26,
-    "mismatch": 2,
-    "unresolved": 4,
+    "pass": 33,
+    "mismatch": 0,
+    "unresolved": 0,
     "parity_ok": true,
     "order_strict": true
   },
   "parity": {
-    "cited_count": 32,
-    "bibitem_count": 32,
+    "cited_count": 33,
+    "bibitem_count": 33,
     "cited_not_in_bib": [],
     "bibitem_not_cited": []
   },
   "order": {
-    "total": 32,
-    "in_first_appearance_order": 32,
+    "total": 33,
+    "in_first_appearance_order": 33,
     "out_of_order": [],
     "strict": true
   },
@@ -33,19 +33,19 @@
       "bib_year": 2021,
       "cite_sites": [
         [
-          47,
+          48,
           "Vision-language models (VLMs) pretrained on web-scale image-text pairs, such as CLIP~\\cite{radford2021learning}, have achieved strong zero-shot generalization across general-purpose visual recognition"
         ],
         [
-          103,
-          "CLIP~\\cite{radford2021learning} and its variants~\\cite{zhai2023sigmoid,cherti2023reproducible} have enabled zero-shot image classification through natural language prompts, achieving strong results on"
+          112,
+          "CLIP~\\cite{radford2021learning} and its variants~\\cite{cherti2023reproducible,zhai2023sigmoid} have enabled zero-shot image classification through natural language prompts, achieving strong results on"
         ],
         [
-          112,
+          121,
           "Prior work has proposed prompt ensembling~\\cite{radford2021learning}, learnable contexts~\\cite{zhou2022learning}, and class-specific templates."
         ],
         [
-          158,
+          178,
           "This is the standard protocol for evaluating frozen CLIP representations~\\cite{radford2021learning}."
         ]
       ],
@@ -85,8 +85,8 @@
       "bib_year": 2026,
       "cite_sites": [
         [
-          48,
-          "This has led to growing enthusiasm for applying VLMs to specialized domains---including agriculture~\\cite{pdclip2026}, medicine~\\cite{huang2021gloria}, and remote sensing~\\cite{liu2024remoteclip}---un"
+          49,
+          "This has led to growing enthusiasm for applying VLMs to specialized domains (including agriculture~\\cite{pdclip2026}, medicine~\\cite{huang2021gloria}, and remote sensing~\\cite{liu2024remoteclip}) unde"
         ]
       ],
       "verdict": "PASS",
@@ -124,11 +124,11 @@
       "bib_year": 2021,
       "cite_sites": [
         [
-          48,
-          "This has led to growing enthusiasm for applying VLMs to specialized domains---including agriculture~\\cite{pdclip2026}, medicine~\\cite{huang2021gloria}, and remote sensing~\\cite{liu2024remoteclip}---un"
+          49,
+          "This has led to growing enthusiasm for applying VLMs to specialized domains (including agriculture~\\cite{pdclip2026}, medicine~\\cite{huang2021gloria}, and remote sensing~\\cite{liu2024remoteclip}) unde"
         ],
         [
-          104,
+          113,
           "Subsequent work has explored domain-specific adaptations such as BioCLIP~\\cite{stevens2024bioclip} for organism classification and medical VLMs for radiology~\\cite{huang2021gloria}, alongside agricult"
         ]
       ],
@@ -166,8 +166,8 @@
       "bib_year": 2024,
       "cite_sites": [
         [
-          48,
-          "This has led to growing enthusiasm for applying VLMs to specialized domains---including agriculture~\\cite{pdclip2026}, medicine~\\cite{huang2021gloria}, and remote sensing~\\cite{liu2024remoteclip}---un"
+          49,
+          "This has led to growing enthusiasm for applying VLMs to specialized domains (including agriculture~\\cite{pdclip2026}, medicine~\\cite{huang2021gloria}, and remote sensing~\\cite{liu2024remoteclip}) unde"
         ]
       ],
       "verdict": "PASS",
@@ -206,12 +206,12 @@
       "bib_year": 2025,
       "cite_sites": [
         [
-          54,
+          55,
           "Recent work has explored domain-specific VLM adaptations. SCOLD~\\cite{scold2025} pretrains a vision-language foundation model on over 186,000 leaf image-caption pairs, while BioCLIP 2~\\cite{bioclip2} "
         ],
         [
-          105,
-          "In the leaf-disease domain specifically, SCOLD~\\cite{scold2025} pretrains a vision-language foundation model on over 186,000 leaf image-caption pairs, and BioCLIP 2~\\cite{bioclip2} shows that 214M org"
+          114,
+          "For leaf disease specifically, SCOLD~\\cite{scold2025} builds a vision-language foundation model from over 186,000 leaf image-caption pairs, and BioCLIP 2~\\cite{bioclip2} reports emergent zero-shot abi"
         ]
       ],
       "verdict": "PASS",
@@ -247,16 +247,16 @@
       "bib_year": 2025,
       "cite_sites": [
         [
-          54,
+          55,
           "Recent work has explored domain-specific VLM adaptations. SCOLD~\\cite{scold2025} pretrains a vision-language foundation model on over 186,000 leaf image-caption pairs, while BioCLIP 2~\\cite{bioclip2} "
         ],
         [
-          105,
-          "In the leaf-disease domain specifically, SCOLD~\\cite{scold2025} pretrains a vision-language foundation model on over 186,000 leaf image-caption pairs, and BioCLIP 2~\\cite{bioclip2} shows that 214M org"
+          114,
+          "For leaf disease specifically, SCOLD~\\cite{scold2025} builds a vision-language foundation model from over 186,000 leaf image-caption pairs, and BioCLIP 2~\\cite{bioclip2} reports emergent zero-shot abi"
         ],
         [
-          244,
-          "To test whether the zero-shot failure is an artifact of using a generic VLM, we evaluate BioCLIP 2~\\cite{bioclip2}---a domain-specific VLM pretrained on organism-image pairs---with the same 14-templat"
+          280,
+          "To test whether the zero-shot failure is an artifact of using a generic VLM, we evaluate BioCLIP 2~\\cite{bioclip2}, a domain-specific VLM pretrained on organism-image pairs, with the same 14-template "
         ]
       ],
       "verdict": "PASS",
@@ -295,11 +295,11 @@
       "bib_year": 2024,
       "cite_sites": [
         [
-          54,
+          55,
           "Recent work has explored domain-specific VLM adaptations. SCOLD~\\cite{scold2025} pretrains a vision-language foundation model on over 186,000 leaf image-caption pairs, while BioCLIP 2~\\cite{bioclip2} "
         ],
         [
-          163,
+          188,
           "To test whether the probe head itself limits CLIP, we evaluate two published task-adaptation methods on the identical $K$-shot support sets, features, and seeds as the probe protocol: CoOp~\\cite{zhou2"
         ]
       ],
@@ -339,11 +339,11 @@
       "bib_year": 2026,
       "cite_sites": [
         [
-          70,
+          78,
           "(4) Readout geometry is checkpoint-dependent: on LAION-2B the patch tokens carry additional signal the CLS readout misses (mean-pool $+10.9$\\,pp at $C{=}1$; though CLS at $C{=}100$ reaches 87.7\\%, so "
         ],
         [
-          511,
+          556,
           "\\textbf{Readout geometry.} The classification load is checkpoint-dependent (Table~\\ref{tab:readout}): on DFN-CLIP the CLS token carries essentially all signal (pure patch readouts 18.8--21.7\\% vs.\\ 76"
         ]
       ],
@@ -380,11 +380,11 @@
       "bib_year": 2023,
       "cite_sites": [
         [
-          103,
-          "CLIP~\\cite{radford2021learning} and its variants~\\cite{zhai2023sigmoid,cherti2023reproducible} have enabled zero-shot image classification through natural language prompts, achieving strong results on"
+          112,
+          "CLIP~\\cite{radford2021learning} and its variants~\\cite{cherti2023reproducible,zhai2023sigmoid} have enabled zero-shot image classification through natural language prompts, achieving strong results on"
         ],
         [
-          140,
+          158,
           "The backbone is DFN-CLIP ViT-L/14~\\cite{fang2023data} (428M parameters), accessed via OpenCLIP~\\cite{cherti2023reproducible,ilharco2022openclip}."
         ]
       ],
@@ -424,8 +424,8 @@
       "bib_year": 2023,
       "cite_sites": [
         [
-          103,
-          "CLIP~\\cite{radford2021learning} and its variants~\\cite{zhai2023sigmoid,cherti2023reproducible} have enabled zero-shot image classification through natural language prompts, achieving strong results on"
+          112,
+          "CLIP~\\cite{radford2021learning} and its variants~\\cite{cherti2023reproducible,zhai2023sigmoid} have enabled zero-shot image classification through natural language prompts, achieving strong results on"
         ]
       ],
       "verdict": "PASS",
@@ -462,8 +462,8 @@
       "bib_year": 2009,
       "cite_sites": [
         [
-          103,
-          "CLIP~\\cite{radford2021learning} and its variants~\\cite{zhai2023sigmoid,cherti2023reproducible} have enabled zero-shot image classification through natural language prompts, achieving strong results on"
+          112,
+          "CLIP~\\cite{radford2021learning} and its variants~\\cite{cherti2023reproducible,zhai2023sigmoid} have enabled zero-shot image classification through natural language prompts, achieving strong results on"
         ]
       ],
       "verdict": "PASS",
@@ -502,7 +502,7 @@
       "bib_year": 2024,
       "cite_sites": [
         [
-          104,
+          113,
           "Subsequent work has explored domain-specific adaptations such as BioCLIP~\\cite{stevens2024bioclip} for organism classification and medical VLMs for radiology~\\cite{huang2021gloria}, alongside agricult"
         ]
       ],
@@ -542,11 +542,11 @@
       "bib_year": 2025,
       "cite_sites": [
         [
-          104,
+          113,
           "Subsequent work has explored domain-specific adaptations such as BioCLIP~\\cite{stevens2024bioclip} for organism classification and medical VLMs for radiology~\\cite{huang2021gloria}, alongside agricult"
         ],
         [
-          120,
+          131,
           "Agriculture-specific vision-language benchmarks such as AgroBench~\\cite{shinoda2025agrobench} evaluate existing models on crop tasks but do not, in the surveyed literature, report controlled multi-see"
         ]
       ],
@@ -585,8 +585,8 @@
       "bib_year": 2025,
       "cite_sites": [
         [
-          111,
-          "Prompt design significantly affects CLIP zero-shot performance~\\cite{zhou2022learning,liu2025finegrained}, and domain-specific prompts have been reported to outperform generic ones in specialized sett"
+          120,
+          "Prompt design significantly affects CLIP zero-shot performance~\\cite{liu2025finegrained,zhou2022learning}, and task-specific prompt designs motivate our test of domain descriptions here."
         ]
       ],
       "verdict": "PASS",
@@ -624,15 +624,15 @@
       "bib_year": 2022,
       "cite_sites": [
         [
-          111,
-          "Prompt design significantly affects CLIP zero-shot performance~\\cite{zhou2022learning,liu2025finegrained}, and domain-specific prompts have been reported to outperform generic ones in specialized sett"
+          120,
+          "Prompt design significantly affects CLIP zero-shot performance~\\cite{liu2025finegrained,zhou2022learning}, and task-specific prompt designs motivate our test of domain descriptions here."
         ],
         [
-          112,
+          121,
           "Prior work has proposed prompt ensembling~\\cite{radford2021learning}, learnable contexts~\\cite{zhou2022learning}, and class-specific templates."
         ],
         [
-          163,
+          188,
           "To test whether the probe head itself limits CLIP, we evaluate two published task-adaptation methods on the identical $K$-shot support sets, features, and seeds as the probe protocol: CoOp~\\cite{zhou2"
         ]
       ],
@@ -670,7 +670,7 @@
       "bib_year": 2025,
       "cite_sites": [
         [
-          113,
+          122,
           "In agricultural domains, KGs encode structured disease information~\\cite{cropdpkg2025}."
         ]
       ],
@@ -710,7 +710,7 @@
       "bib_year": 2020,
       "cite_sites": [
         [
-          118,
+          127,
           "Few-shot learning has been studied for crop disease classification~\\cite{argueso2020fewshot,liang2021cotton}, building on the large PlantVillage dataset~\\cite{plantvillage2016} that established the st"
         ]
       ],
@@ -750,7 +750,7 @@
       "bib_year": 2021,
       "cite_sites": [
         [
-          118,
+          127,
           "Few-shot learning has been studied for crop disease classification~\\cite{argueso2020fewshot,liang2021cotton}, building on the large PlantVillage dataset~\\cite{plantvillage2016} that established the st"
         ]
       ],
@@ -785,11 +785,11 @@
       "bib_year": 2016,
       "cite_sites": [
         [
-          118,
+          127,
           "Few-shot learning has been studied for crop disease classification~\\cite{argueso2020fewshot,liang2021cotton}, building on the large PlantVillage dataset~\\cite{plantvillage2016} that established the st"
         ],
         [
-          129,
+          141,
           "TPDD~\\cite{lin2022tpdd} (our re-derived release copy presents a 16-class taxonomy with 1,571 images, following the companion TLA taxonomy~\\cite{lin2024tla}; the SPIE record itself documents 2,721 fiel"
         ]
       ],
@@ -818,6 +818,46 @@
       "abstract": "Crop diseases are a major threat to food security, but their rapid identification remains difficult in many parts of the world due to the lack of the necessary infrastructure. The combination of increasing global smartphone penetration and recent advances in computer vision made possible by deep learning has paved the way for smartphone-assisted disease diagnosis. Using a public dataset of 54,306 images of diseased and healthy plant leaves collected under controlled conditions, we train a deep convolutional neural network to identify 14 crop species and 26 diseases (or absence thereof). The tr"
     },
     {
+      "key": "smith2026roots",
+      "bib_text": "Smith, A. G.; Lamprinidis, S.; Seethepalli, A.; York, L. M.; Han, E.; M\\\"ohl, P.; Boulata, K.; Thorup-Kristensen, K.; Petersen, J. A systematic comparison of transformers and ConvNets for root segmentation across nine datasets. \\emph{Plant Methods} 22:52, 2026. https://doi.org/10.1186/s13007-026-01533-6",
+      "doi": "10.1186/s13007-026-01533-6",
+      "arxiv": null,
+      "hf": null,
+      "bib_year": 2026,
+      "cite_sites": [
+        [
+          129,
+          "Systematic method comparisons are, however, an established article type in plant-science imaging: Smith et al.~\\cite{smith2026roots} evaluated 21 segmentation architectures across nine root-image data"
+        ]
+      ],
+      "verdict": "PASS",
+      "compare": {
+        "ratio": 1.0,
+        "title_ok": true,
+        "bib_first_author": "smith",
+        "first_ok": true,
+        "resolved_year": 2026,
+        "bib_year": 2026,
+        "year_ok": true,
+        "verdict": "PASS"
+      },
+      "resolved": {
+        "source": "crossref",
+        "title": "A systematic comparison of transformers and ConvNets for root segmentation across nine datasets",
+        "authors": [
+          "Smith",
+          "Lamprinidis",
+          "Seethepalli",
+          "York",
+          "Han",
+          "M\u00f6hl"
+        ],
+        "year": 2026,
+        "venue": "Plant Methods"
+      },
+      "abstract": "Abstract \n                   \n                     Background \n                     Root segmentation is a fundamental yet challenging task in image-based plant phenotyping. Accurate segmentation is a prerequisite for extracting root traits relevant to plant physiology, breeding, and agronomy. While U-Net and other convolutional neural network (ConvNet) architectures have been applied to root segmentation, no systematic comparison of multiple Transformer and ConvNet architectures has been conducted across diverse root imaging conditions. \n                   \n                   \n               "
+    },
+    {
       "key": "lin2022tpdd",
       "bib_text": "Lin, H.; Tse, R.; Tang, S.-K.; Qiang, Z.; Ou, J.; Pau, G. Tobacco Plant Disease Dataset. In \\emph{Proceedings of the 14th International Conference on Digital Image Processing (ICDIP)}, 2022, 89. https://doi.org/10.1117/12.2644288",
       "doi": "10.1117/12.2644288",
@@ -826,7 +866,7 @@
       "bib_year": 2022,
       "cite_sites": [
         [
-          129,
+          141,
           "TPDD~\\cite{lin2022tpdd} (our re-derived release copy presents a 16-class taxonomy with 1,571 images, following the companion TLA taxonomy~\\cite{lin2024tla}; the SPIE record itself documents 2,721 fiel"
         ]
       ],
@@ -866,7 +906,7 @@
       "bib_year": 2024,
       "cite_sites": [
         [
-          129,
+          141,
           "TPDD~\\cite{lin2022tpdd} (our re-derived release copy presents a 16-class taxonomy with 1,571 images, following the companion TLA taxonomy~\\cite{lin2024tla}; the SPIE record itself documents 2,721 fiel"
         ]
       ],
@@ -905,17 +945,20 @@
       "bib_year": 2024,
       "cite_sites": [
         [
-          129,
+          141,
           "TPDD~\\cite{lin2022tpdd} (our re-derived release copy presents a 16-class taxonomy with 1,571 images, following the companion TLA taxonomy~\\cite{lin2024tla}; the SPIE record itself documents 2,721 fiel"
         ]
       ],
-      "verdict": "MISMATCH",
+      "verdict": "PASS",
       "resolved": {
-        "error": "<urlopen error [Errno 101] Network is unreachable>",
-        "source": "local (offline)"
+        "source": "local (offline)",
+        "title": "TLD (Tobacco_Leaf_Diseases) test split - local materialization",
+        "authors": [],
+        "year": null,
+        "venue": "local materialization"
       },
       "local": {
-        "verdict": "MISMATCH",
+        "verdict": "PASS",
         "manifest": "data/tld_local_manifest.json",
         "total": 1392,
         "claimed_images": 1392,
@@ -923,8 +966,8 @@
         "n_classes": 10,
         "claimed_classes": 10,
         "classes_ok": true,
-        "missing_on_disk": 1392,
-        "disk_ok": false,
+        "missing_on_disk": 0,
+        "disk_ok": true,
         "classes": [
           "Brown spot",
           "Frogeye",
@@ -937,7 +980,8 @@
           "cercospora nicotianae",
           "no cercospora nicotianae or alternaria alternata present"
         ]
-      }
+      },
+      "local_verified": true
     },
     {
       "key": "plantvillage_mendeley",
@@ -948,7 +992,7 @@
       "bib_year": 2019,
       "cite_sites": [
         [
-          129,
+          141,
           "TPDD~\\cite{lin2022tpdd} (our re-derived release copy presents a 16-class taxonomy with 1,571 images, following the companion TLA taxonomy~\\cite{lin2024tla}; the SPIE record itself documents 2,721 fiel"
         ]
       ],
@@ -983,7 +1027,7 @@
       "bib_year": 2023,
       "cite_sites": [
         [
-          140,
+          158,
           "The backbone is DFN-CLIP ViT-L/14~\\cite{fang2023data} (428M parameters), accessed via OpenCLIP~\\cite{cherti2023reproducible,ilharco2022openclip}."
         ]
       ],
@@ -1023,7 +1067,7 @@
       "bib_year": 2021,
       "cite_sites": [
         [
-          140,
+          158,
           "The backbone is DFN-CLIP ViT-L/14~\\cite{fang2023data} (428M parameters), accessed via OpenCLIP~\\cite{cherti2023reproducible,ilharco2022openclip}."
         ]
       ],
@@ -1063,7 +1107,7 @@
       "bib_year": 2016,
       "cite_sites": [
         [
-          173,
+          198,
           "ResNet-18~\\cite{he2016deep} (12M parameters, ImageNet pretrained) is trained using AdamW ($lr=3\\times10^{-4}$), cosine annealing, batch size 32, 30 epochs, best-validation selection."
         ]
       ],
@@ -1101,22 +1145,44 @@
       "bib_year": 2022,
       "cite_sites": [
         [
-          300,
+          336,
           "{\\small $-$ = configuration not executed (ResNet-18 frozen probe at $K{=}5/10$; SigLIP at $K{=}2$; LoRA/ConvNeXt at few-shot $K$). SigLIP So400M probe: single-run linear probe on frozen features (not "
         ],
         [
-          313,
+          352,
           "Macro-F1 (the unweighted mean of the 16 per-class F1 scores; a class with no correct prediction scores 0) tracks the frozen-probe ordering: at $C{=}1$ the DFN-CLIP probe reaches 67.5\\% against 64.3\\% "
         ],
         [
-          317,
+          358,
           "\\textbf{Fairness control: matched fine-tuning.} Fine-tuned CLIP (encoder+head, $n{=}15$) reaches $95.9\\%\\pm0.9$ (DFN) and $94.7\\%\\pm1.2$ (LAION) at full data, 7--8\\,pp above fine-tuned ResNet (87.7\\%)"
         ]
       ],
-      "verdict": "UNRESOLVED",
+      "verdict": "PASS",
+      "compare": {
+        "ratio": 1.0,
+        "title_ok": true,
+        "bib_first_author": "hu",
+        "first_ok": true,
+        "resolved_year": 2021,
+        "bib_year": 2022,
+        "year_ok": true,
+        "verdict": "PASS"
+      },
       "resolved": {
-        "error": "HTTP Error 429: Unknown Error"
-      }
+        "source": "arxiv",
+        "title": "LoRA: Low-Rank Adaptation of Large Language Models",
+        "authors": [
+          "Edward J. Hu",
+          "Yelong Shen",
+          "Phillip Wallis",
+          "Zeyuan Allen-Zhu",
+          "Yuanzhi Li",
+          "Shean Wang"
+        ],
+        "year": 2021,
+        "venue": "arXiv"
+      },
+      "abstract": "An important paradigm of natural language processing consists of large-scale pre-training on general domain data and adaptation to particular tasks or domains. As we pre-train larger models, full fine-tuning, which retrains all model parameters, becomes less feasible. Using GPT-3 175B as an example -- deploying independent instances of fine-tuned models, each with 175B parameters, is prohibitively expensive. We propose Low-Rank Adaptation, or LoRA, which freezes the pre-trained model weights and injects trainable rank decomposition matrices into each layer of the Transformer architecture, grea"
     },
     {
       "key": "liu2022convnext",
@@ -1124,27 +1190,27 @@
       "doi": null,
       "arxiv": "2201.03545",
       "hf": null,
-      "bib_year": 2020,
+      "bib_year": 2022,
       "cite_sites": [
         [
-          300,
+          336,
           "{\\small $-$ = configuration not executed (ResNet-18 frozen probe at $K{=}5/10$; SigLIP at $K{=}2$; LoRA/ConvNeXt at few-shot $K$). SigLIP So400M probe: single-run linear probe on frozen features (not "
         ],
         [
-          317,
+          358,
           "\\textbf{Fairness control: matched fine-tuning.} Fine-tuned CLIP (encoder+head, $n{=}15$) reaches $95.9\\%\\pm0.9$ (DFN) and $94.7\\%\\pm1.2$ (LAION) at full data, 7--8\\,pp above fine-tuned ResNet (87.7\\%)"
         ]
       ],
-      "verdict": "MISMATCH",
+      "verdict": "PASS",
       "compare": {
         "ratio": 1.0,
         "title_ok": true,
         "bib_first_author": "liu",
         "first_ok": true,
         "resolved_year": 2022,
-        "bib_year": 2020,
-        "year_ok": false,
-        "verdict": "MISMATCH"
+        "bib_year": 2022,
+        "year_ok": true,
+        "verdict": "PASS"
       },
       "resolved": {
         "source": "arxiv",
@@ -1171,7 +1237,7 @@
       "bib_year": 2024,
       "cite_sites": [
         [
-          315,
+          354,
           "\\textbf{(2) Head capacity and probe regularization bound the frozen-feature gap.} Two head-capacity controls bracket the effect: CoOp (text prompt tuning) does not beat the plain probe on DFN-CLIP at "
         ]
       ],
@@ -1211,14 +1277,36 @@
       "bib_year": 2026,
       "cite_sites": [
         [
-          511,
+          556,
           "\\textbf{Readout geometry.} The classification load is checkpoint-dependent (Table~\\ref{tab:readout}): on DFN-CLIP the CLS token carries essentially all signal (pure patch readouts 18.8--21.7\\% vs.\\ 76"
         ]
       ],
-      "verdict": "UNRESOLVED",
+      "verdict": "PASS",
+      "compare": {
+        "ratio": 1.0,
+        "title_ok": true,
+        "bib_first_author": "muthyala",
+        "first_ok": true,
+        "resolved_year": 2026,
+        "bib_year": 2026,
+        "year_ok": true,
+        "verdict": "PASS"
+      },
       "resolved": {
-        "error": "The read operation timed out"
-      }
+        "source": "arxiv",
+        "title": "Frozen Foundation-Model Embeddings Discard Small-Lesion Signal in Chest Radiography: Implications for Pre-Deployment Evaluation",
+        "authors": [
+          "Raajitha Muthyala",
+          "Zhenan Yin",
+          "Alekhya Jilla",
+          "Frank Li",
+          "Theo Dapamede",
+          "Bardia Khosravi"
+        ],
+        "year": 2026,
+        "venue": "arXiv"
+      },
+      "abstract": "Frozen vision-transformer (ViT) foundation-model embeddings increasingly serve as the substrate for downstream chest-radiography (CXR) pipelines, yet where small-scale, low-contrast signal is retained or lost in the frozen forward pass has not been systematically quantified across architectures, pretraining domains, and objectives. We probed five frozen ViTs (RAD-DINO, DINOv2-B/14, DINOv3 ViT-7B, BiomedCLIP, MedSigLIP) and a frozen DINO-pretrained ResNet-50 architectural control across three large CXR cohorts (NIH-CXR14, MIMIC-CXR, Emory-CXR; aggregate pool n=492,724) and ChestX-Det10 (n=3,543"
     },
     {
       "key": "dinov3mil2026",
@@ -1229,14 +1317,33 @@
       "bib_year": 2026,
       "cite_sites": [
         [
-          511,
+          556,
           "\\textbf{Readout geometry.} The classification load is checkpoint-dependent (Table~\\ref{tab:readout}): on DFN-CLIP the CLS token carries essentially all signal (pure patch readouts 18.8--21.7\\% vs.\\ 76"
         ]
       ],
-      "verdict": "UNRESOLVED",
+      "verdict": "PASS",
+      "compare": {
+        "ratio": 1.0,
+        "title_ok": true,
+        "bib_first_author": "vishalakshi",
+        "first_ok": true,
+        "resolved_year": 2026,
+        "bib_year": 2026,
+        "year_ok": true,
+        "verdict": "PASS"
+      },
       "resolved": {
-        "error": "HTTP Error 429: Unknown Error"
-      }
+        "source": "arxiv",
+        "title": "DINOv3-MIL: Per-Kidney Multi-Label Tumour and Cyst Detection from Foundation-Model Patch Tokens on KiTS23",
+        "authors": [
+          "Vishalakshi M",
+          "Sahil Sharma",
+          "Pramod Kumar P"
+        ],
+        "year": 2026,
+        "venue": "arXiv"
+      },
+      "abstract": "Foundation vision models trained on natural images transfer to medical tasks without domain pre-training, but volumetric classification requires aggregating tens of thousands of patch tokens per study, and the aggregator constrains how the resulting model can be interpreted. We compare three aggregators on identical frozen DINOv3 ViT-H/16+ features for renal tumour/cyst detection on KiTS23 (966 kidneys; n=97 test): a CLS-token linear probe, gated attention multiple instance learning (MIL) over 55,296 patch tokens, and a prototype head following ProtoViT. Attention MIL achieves the highest AURO"
     },
     {
       "key": "traceclip2026",
@@ -1247,14 +1354,36 @@
       "bib_year": 2026,
       "cite_sites": [
         [
-          511,
+          556,
           "\\textbf{Readout geometry.} The classification load is checkpoint-dependent (Table~\\ref{tab:readout}): on DFN-CLIP the CLS token carries essentially all signal (pure patch readouts 18.8--21.7\\% vs.\\ 76"
         ]
       ],
-      "verdict": "UNRESOLVED",
+      "verdict": "PASS",
+      "compare": {
+        "ratio": 1.0,
+        "title_ok": true,
+        "bib_first_author": "liu",
+        "first_ok": true,
+        "resolved_year": 2026,
+        "bib_year": 2026,
+        "year_ok": true,
+        "verdict": "PASS"
+      },
       "resolved": {
-        "error": "HTTP Error 429: Unknown Error"
-      }
+        "source": "arxiv",
+        "title": "TraceCLIP: Recovering Local Semantics from Patch-to-CLS Contributions",
+        "authors": [
+          "Xinran Liu",
+          "Shouqian Shi",
+          "Yutong Chen",
+          "Ge Wang",
+          "Xin-Wei Yao",
+          "Sheng Zhong"
+        ],
+        "year": 2026,
+        "venue": "arXiv"
+      },
+      "abstract": "Dense vision-language understanding, including object localization, region recognition, and open-vocabulary semantic segmentation, requires associating language concepts with spatially grounded visual regions. CLIP provides a strong foundation for these tasks by learning a shared image-text embedding space from large-scale contrastive pre-training. However, its image-level objective aligns text with a CLS-derived global representation, leaving local vision-language correspondence only indirectly constrained. Existing methods either introduce additional supervision, external models, or task-spe"
     }
   ]
 }

@@ -1,8 +1,8 @@
 #!/usr/bin/env python3
 """Paired per-image statistics: zero-shot best template vs fixed majority-class predictor.
 
-Reviewer item (13th review, R1-2): the model-vs-majority-baseline comparison acts on the
-same test images, so the per-image correctness outcomes are paired. This script computes,
+The model-vs-majority-baseline comparison acts on the same test images, so the
+per-image correctness outcomes are paired. This script computes,
 for each checkpoint whose per-image zero-shot predictions are archived in
 data/zero_shot_full_20261025.json:
 

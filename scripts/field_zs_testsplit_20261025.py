@@ -1,5 +1,5 @@
 """
-N2 fix (second-round review): the field zero-shot table was evaluated on all
+N2: the field zero-shot table was evaluated on all
 246 field images (193 of which are training images of the field fine-tune
 runs), while the fine-tuned models are evaluated on the 53-image test split.
 This re-runs the zero-shot evaluation on exactly the 53-image test split

@@ -1,51 +1,45 @@
 # Fine-Tuning or Frozen Probes?
 
-Reproducibility release for the manuscript *"Fine-Tuning or Frozen Probes? Empirical
-Applicability Boundaries for Off-the-Shelf CLIP in Tobacco Leaf-Disorder Diagnosis"*
-(Long, Tan, Deng, Luo, Zhang).
+Reproducibility release for the manuscript *"Fine-Tuning or Frozen Probes? A Protocol-Controlled Comparison of CLIP and ResNet-18 for Tobacco Leaf-Disorder Classification"* (Long, Tan, Deng, Luo, Zhang).
 
-**Core finding.** For fine-grained tobacco leaf-disorder classification, the
-CLIP-versus-ResNet-18 ordering is set by the adaptation protocol, not by the data
-regime. Under a matched-configuration search (same size and selection procedure,
-not equal compute), fine-tuned CLIP leads at every few-shot K; frozen probes at
-default regularization tie or trail. The boundary is within-crop and the field
-check is directional, not an external validation.
+Code and data release: <https://github.com/zhiyongtanzhiyong-svg/probe-protocol>.
 
-Persistent code/data release: <https://doi.org/10.5281/zenodo.24557268>.
+**Core finding.** For fine-grained tobacco leaf-disorder classification, the CLIP-versus-ResNet-18 ordering is set by the adaptation protocol, not by the data regime. Under a matched-configuration search (matched search size and selection procedure, not equal compute), fine-tuned CLIP leads at every measured few-shot K; frozen probes at default regularization tie or trail. The boundary is within-crop: the field check is directional, not an external validation.
 
 ---
 
 ## Repository layout
 
 ```
-paper/          manuscript source + compiled PDF, cover letter, abstract, highlights, figures
-data/           result JSONs — the single source of truth for every reported number
-                (per-seed results, multiplicity, CV, manifests in data/tpdd/*/labels.json)
-scripts/        experiment and analysis code; every number has a script here
-protocols/      pre-registration documents (timestamps for the pre-specified contrasts)
-tests/          consistency gate: re-derives numbers from data/ and checks the manuscript
+manuscript/     manuscript source, compiled PDF, abstract, highlights, figures
+data/           result JSONs and label manifests — source of truth for reported numbers
+scripts/        experiment, analysis, and figure-generation code
+protocols/      pre-registered contrasts and decision rules
+tests/          consistency gate between data/ and the manuscript
 ```
 
-`data/*.json` is authoritative: the manuscript is written against those files,
-never the other way round.
+Results are written as `data/*.json`, and the manuscript is written against those files. The canonical gate is `tests/check_tex_vs_data.py`; `tests/check_tex_vs_data_v1.py` has been retired.
 
 ---
 
-## Quick start (no GPU, seconds)
+## Quick start (CPU only, seconds)
+
+From the repository root:
 
 ```bash
-python3 scripts/generate_figures.py   # regenerates paper/figures/{pdf,svg,png} from data/
-python3 tests/check_tex_vs_data.py    # must print "N/N consistent"
-cd paper && pdflatex probe-protocol.tex
+python3 scripts/generate_figures.py      # four figures -> manuscript/figures/
+python3 scripts/fig_grid_plateau.py      # fifth figure (hyperparameter grid)
+python3 tests/check_tex_vs_data.py       # must print "N/N consistent"
+cd manuscript && pdflatex probe-protocol.tex  # rebuild the manuscript
 ```
 
-`tests/check_tex_vs_data.py` re-derives each headline number (including the
-Holm-adjusted p-values), asserts it appears in the manuscript, and fails on
-superseded values or table drift.
+Four figures regenerate from tracked data. The t-SNE panel (`fig_feature_space`) needs the feature store `data/clip_features_clean.npz`, available from the authors on request; the generator skips it with a notice when the store is absent. Its PDF is versioned in `manuscript/figures/`, so the manuscript compiles from a clean clone.
+
+`tests/check_tex_vs_data.py` re-derives the headline numbers from `data/*.json` and checks that the manuscript reports them. It is a consistency gate, not a re-estimation of the statistical analysis; the experiment scripts below regenerate the underlying results.
 
 ## Reproducing the experiments (CUDA GPU)
 
-RTX 4070 Ti was used for the primary results; DINOv2 controls used an A100-80GB.
+Primary results were obtained on an RTX 4070 Ti; the DINOv2 control used an A100-80GB.
 
 ```bash
 python3 scripts/canonical_protocol.py       # frozen probes + C sweep
@@ -58,20 +52,23 @@ python3 scripts/clip_finetune.py --out data/clip_finetune.json
 python3 scripts/dinov2_finetune_kshot.py --full   # or --k 1|2|5|10
 ```
 
-DINOv2 ViT-L/14 weights: official LVD-142M (`facebook/dinov2-large`),
-SHA256 `d5383ea8f4877b2472eb973e0fd72d557c7da5d3611bd527ceeb1d7162cbf428`.
-The script verifies the checksum before training.
+DINOv2 ViT-L/14 weights: official LVD-142M (`facebook/dinov2-large`), SHA256
+`d5383ea8f4877b2472eb973e0fd72d557c7da5d3611bd527ceeb1d7162cbf428`, stored at
+`checkpoints/dinov2/dinov2_vitl14_pretrain.pth`. The script verifies the checksum before training.
+Scripts that use the Hugging Face Hub honour `HF_ENDPOINT` so a mirror can be selected explicitly.
 
 ## Data provenance
 
-Image corpora are **not** in this repository (and not in the Zenodo release).
+Image corpora are **not** in this repository.
 
 | Corpus | Size | Source |
 |---|---|---|
 | TPDD | 52 MB | `TamAko783/TPDD_Honglin_CLS` (Hugging Face Hub) |
-| TLD | 178 MB | file list in `data/tld_*_manifest.json` |
+| TLD | 178 MB | `scripts/download_tld.py` with `data/tld_test_manifest.json` |
 | PlantVillage tomato | 313 MB | public PlantVillage release |
 | Field images (246) | 78 MB | from the authors on request |
+
+Precomputed feature stores (approximately 2 GB) and the re-derived TPDD image set are available from the authors on request; the manuscript's Data Availability statement records this.
 
 `scripts/dataset.py` expects:
 
@@ -82,20 +79,26 @@ data/tpdd/
   test/        <class_name>/*.jpg + labels.json   ( 138)
 ```
 
-`labels.json` entries: `{"image": "<class>/<file>.jpg", "label": "<class>"}`.
-Override with `TPDD_DATA_ROOT` if the corpus lives elsewhere.
+`labels.json` entries are `{"image": "<class>/<file>.jpg", "label": "<class>"}`. Set `TPDD_DATA_ROOT` if the corpus lives elsewhere.
 
-The original low-resolution TPDD images were destroyed by an external process on
-2026-09-28; the corpus was rebuilt from the public source at higher resolution.
-This shifted the fine-tuned ResNet full-data mean from 86.4% to 87.7% (+1.3 pp,
-Welch p=0.15, not significant). The manuscript discloses this in Appendix A.
+The original low-resolution TPDD images were destroyed by an external process on 2026-09-28; the corpus was rebuilt from the public source at higher resolution. This shifted the fine-tuned ResNet full-data mean from 86.4% to 87.7% (+1.3 pp, Welch p=0.15, not significant). The manuscript discloses this in Appendix A.
 
-## Dependencies
+## Dependencies and verification
 
-Python 3.8. Exact versions of the run environment are in
-`requirements-lock.txt`; MD5 checksums of all tracked `data/` files are in
-`MD5SUMS` (verify with `md5sum -c MD5SUMS`).
+Python 3.8.10. Pin the CUDA 12.1 wheel index before installing:
+
+```bash
+pip install -r requirements-lock.txt
+md5sum -c MD5SUMS                 # 126 tracked data files
+python3 scripts/audit_references.py  # re-check bibliography against registry metadata (offline cache)
+```
+
+Exact package versions are in `requirements-lock.txt`; MD5 checksums of all tracked `data/` files are in `MD5SUMS`.
 
 ## Citation
 
-See the bibliography in `paper/probe-protocol.tex`.
+See `CITATION.cff` for structured metadata and the bibliography in `manuscript/probe-protocol.tex` for the full reference list.
+
+## License
+
+MIT — see `LICENSE`.

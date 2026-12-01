@@ -26,7 +26,7 @@ import open_clip
 from PIL import Image
 from torchvision import transforms
 
-ROOT   = ROOT
+ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 CKPT   = 'checkpoints/dfn_clip_vitl14/open_clip_pytorch_model.bin'
 MAN    = f'{ROOT}/data/tld_local_manifest.json'
 TPD_MAP= ROOT + '/data/tpd_to_kg_map.json'

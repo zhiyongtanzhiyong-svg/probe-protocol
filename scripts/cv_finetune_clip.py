@@ -2,10 +2,10 @@
 5-fold cross-validation of the FINE-TUNED CLIP headline (the symmetric cell the
 frozen-probe CV in cv_protocol.py leaves open).
 
-Both reviewers of 2026-10-24 flagged that the headline "fine-tuned CLIP beats
-fine-tuned ResNet-18 (95.9% vs 87.7% on TPDD)" rests on the single canonical
-train/test split with no fold-level uncertainty, while the frozen-probe result
-does carry 5-fold CV. This script closes that asymmetry.
+The headline "fine-tuned CLIP beats fine-tuned ResNet-18 (95.9% vs 87.7% on
+TPDD)" rests on the single canonical train/test split with no fold-level
+uncertainty, while the frozen-probe result does carry 5-fold CV. This script
+closes that asymmetry.
 
 Protocol (mirrors scripts/cv_protocol.py for direct comparability):
   - Same 5-fold stratified partition of the 1295-image training pool
@@ -24,7 +24,7 @@ Protocol (mirrors scripts/cv_protocol.py for direct comparability):
 Output: data/cv_finetune_clip.json
 """
 import os, sys, json, time
-os.environ["HF_ENDPOINT"] = "https://hf-mirror.com"
+os.environ.setdefault("HF_ENDPOINT", "https://hf-mirror.com")
 import numpy as np
 import torch
 import torch.nn as nn
@@ -34,6 +34,7 @@ import open_clip
 from sklearn.model_selection import StratifiedKFold, StratifiedShuffleSplit
 from scipy import stats
 
+ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 REPO = ROOT
 sys.path.insert(0, os.path.join(REPO, "scripts"))
 from dataset import TPDDDataset  # noqa

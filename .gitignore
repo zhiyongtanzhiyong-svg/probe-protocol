@@ -11,10 +11,10 @@ venv/
 dist/
 build/
 
-# Jupyter Notebook
+# Jupyter
 .ipynb_checkpoints/
 
-# LaTeX intermediate files
+# LaTeX intermediates
 *.aux
 *.log
 *.out
@@ -34,17 +34,16 @@ build/
 *.ilg
 *.ind
 
-# OS files
+# OS and editor files
 .DS_Store
 Thumbs.db
-
-# IDE files
 .vscode/
 .idea/
 *.swp
 *.swo
+.env
 
-# Data files (too large to track)
+# Large binary data, features, and model weights (regenerate or request from authors)
 *.npz
 *.npy
 *.h5
@@ -55,111 +54,50 @@ Thumbs.db
 *.tsv
 *.xlsx
 *.xls
-
-# Model files
 *.pt
 *.pth
 *.ckpt
 *.bin
 
-# Logs
-*.log
-
-# Environment files
-.env
-
-# ---------------------------------------------------------------------------
-# Datasets are NOT in this repository. This project is deliberately
-# self-contained (no cross-repo dependency on Paper1 / anchor-scope), but the
-# image corpora are too large to track. See README.md "Data provenance" for how
-# to obtain each one.
-# ---------------------------------------------------------------------------
-# TPDD tobacco images (52 MB; splits 1295/138/138)
-# (image/label manifests ARE tracked: required by the Data Availability Statement)
+# Image corpora are not versioned; their label manifests are (see README).
 data/tpdd/*/*
 !data/tpdd/*/labels.json
-# TLD tobacco-leaf images (178 MB)
 data/tld_images/
-# PlantVillage tomato subset (313 MB)
 data/plantvillage_tomato/
-# 828 MB archive
+data/plantvillage_corn/
 data/Plant_leaf_diseases_dataset_without_augmentation.zip
-# superseded outputs, kept out of the audit trail
+data/field/
+
+# Local snapshots and caches
 data/_stale/
+data/_orig_baseline/
+data/prompt_ablation.SUPERSEDED.md
+data/reference_audit_cache.json
 *.bak
 *.bak-*
-
-# Vendored third-party reference implementations (LP++ etc). These are external
-# code, not ours to version; clone them from their own repositories.
-reference_lpp/
-
-# Generated artifacts. Regenerate with: python3 generate_figures.py
-paper/figures/
-logs/
-
-# ---------------------------------------------------------------------------
-# Local / non-artifact state that should not enter version control.
-# ---------------------------------------------------------------------------
-# ARIS agent tracing state
-.aris/
-# Local pre-change snapshots of data stores (kept out of the audit trail,
-# EXCEPT the two review-re-run snapshots which the manuscript cites as
-# pre-re-run provenance)
 data/*.pre_*
 !data/coop_official.json.pre_canonical_store
 !data/lp_plus_plus.json.pre_cache_repoint
-# Transient caches
-# (cache_freshness.json is tracked: required by the Data Availability Statement)
-data/reference_audit_cache.json
-# Raw corn image subset (58 MB) -- obtain per README "Data provenance"
-data/plantvillage_corn/
-# Local review / audit working files (kept out of version control)
-paper/KILL_ARGUMENT*
-paper/PAPER_CLAIM_AUDIT*
-paper/CITATION_AUDIT*
-paper/EXPERIMENT_AUDIT*
-paper/FIGURE_TABLE_AUDIT.md
-paper/CITATION_VERIFICATION.md
-paper/REVIEW_2026-*/
-paper/probe-protocol-r1.tex
-paper/probe-protocol-r1.pdf
-paper/FIGURE_TABLE_AUDIT.json
-paper/REVIEW_CEA_external_2026-10-30.md
-# Internal review/referee-simulation notes (not part of the manuscript or any
-# submitted artifact). These were working files; the submitted record is the
-# paper, its figures, and the data/code release only.
-paper/REVIEW_13th_and_external_*.md
-paper/REVIEW_round19_*.md
-idea-stage/NOVELTY_DOSSIER.md
-TODO.md
-# Raw field image corpus (78 MB) -- obtain from the authors on request;
-# never version the images themselves (DAS: not in the public release).
-data/field/
-# Local editor/tool settings (never version these).
-.qoder/
-# Experiment planning / pre-registration working notes.
-refine-logs/
-# Internal experiment working rules.
-RESEARCH_PROTOCOL.md
 
-paper/*.aux
-paper/*.log
-paper/*.fls
-paper/*.fdb_latexmk
-paper/*.bbl
-paper/*.out
-# Local working remnants (kept on disk, never versioned).
-manuscript/
-data/_orig_baseline/
-data/prompt_ablation.SUPERSEDED.md
+# Third-party reference implementations (clone from upstream)
+reference_lpp/
+
+# Generated figures: PDFs are versioned so the manuscript compiles from a clean clone;
+# SVG/PNG variants are regenerated with scripts/generate_figures.py.
+manuscript/figures/*
+!manuscript/figures/*.pdf
+
+# Execution logs, local CEA archive, and saved review material (inside manuscript/)
+logs/
+manuscript/cea/
+manuscript/reviews/
 submission_package*/
 *.zip
 
+# Local notes and superseded scripts (not part of the release)
 idea-stage/
-
-# Superseded experiment script (imports a removed helper).
-scripts/multimodel_eval.py
-# Editorial correspondence draft (not part of the release).
+TODO.md
+RESEARCH_PROTOCOL.md
 editor_query_COMPAG.md
-# Internal submission workflow checklist.
-paper/SUBMISSION_CHECKLIST.md
+scripts/multimodel_eval.py
+manuscript/SUBMISSION_CHECKLIST.md

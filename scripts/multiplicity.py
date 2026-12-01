@@ -1,5 +1,5 @@
 """
-Systematic multiple-comparisons correction (reviewer #8 fix).
+Systematic multiple-comparisons correction.
 
 Defines ONE explicit family -- the six few-shot CLIP-probe vs fine-tuned ResNet-18
 seed-paired contrasts (K in {1,5,10} x {DFN-CLIP, LAION-2B}) -- and reports how many

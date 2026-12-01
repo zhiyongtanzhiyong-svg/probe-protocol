@@ -1,9 +1,9 @@
 """
 Cross-crop K=1 ResNet-18 matched-budget (9-config grid search).
 
-Purpose: Address the reviewer concern that the cross-crop K=1 ResNet
-baselines use the legacy single-configuration protocol, not the matched-budget
-protocol used for TPDD.
+The cross-crop K=1 ResNet baselines use the legacy single-configuration
+protocol, not the matched-budget protocol used for TPDD; this script applies
+the matched-budget protocol.
 
 Protocol (same as resnet_kshot_matched_budget.py for TPDD):
 - Stage 1: 9 configs (LR × EPOCHS), 3 seeds each, select best on validation

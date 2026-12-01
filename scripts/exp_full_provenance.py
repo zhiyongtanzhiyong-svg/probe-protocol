@@ -1,5 +1,5 @@
 """
-Full-data provenance regeneration. Closes 3 audit WARNs:
+Full-data provenance regeneration. Completes provenance checks:
   1. ResNet-18 full-data 15-seed raw accs[]  (was by-reference only)
   2. Per-class full-data accuracy for DFN-CLIP (frozen features) + ResNet-18, labeled
   3. Cost/spec measurements (param counts, inference imgs/s, peak memory, training time)

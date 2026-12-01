@@ -1,4 +1,4 @@
-"""A4 (reviewer): PAIRED K-shot CLIP vs ResNet.
+"""A4: PAIRED K-shot CLIP vs ResNet.
 Both models are trained on the IDENTICAL K-shot support set per seed
 (KShotSubset(train_full, K, seed+500), identical to CLIP's probe), so the
 comparison is seed-paired. CLIP per-seed accs are loaded from the existing

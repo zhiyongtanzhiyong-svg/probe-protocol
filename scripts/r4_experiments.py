@@ -1,5 +1,5 @@
 """
-R4 Experiments (4th round reviewer response):
+R4 Experiments:
 1. TOST equivalence test: CLIP-C30 vs fine-tuned ResNet-18 (delta=5pp)
 2. Feature geometry comparison: CLIP vs frozen ResNet-18 (inter/intra, Fisher, silhouette)
 3. Exact binomial test: 14 zero-shot prompts vs majority baseline

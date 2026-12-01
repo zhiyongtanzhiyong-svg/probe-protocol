@@ -1,8 +1,8 @@
 """
-CoOp FULL (reviewer #9 fix): the earlier CoOp control used only 4 context tokens / 10
-epochs, which an under-trained context is not a fair test of "learnable prompts."
-This reruns the SAME K-curve x 15-seed protocol with the standard fuller CoOp setup:
-16 learnable context tokens and 20 epochs.
+CoOp FULL: the earlier CoOp control used only 4 context tokens / 10 epochs, which
+an under-trained context is not a fair test of "learnable prompts." This reruns the
+SAME K-curve x 15-seed protocol with the standard fuller CoOp setup: 16 learnable
+context tokens and 20 epochs.
 
 Reuses the exact helpers from coop_experiment.py (encode_images, encode_text_ctx,
 kshot_subset_idx) and the SAME feature cache / split / test set, so the only change is

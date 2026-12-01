@@ -1,7 +1,7 @@
 """
 E6: Clean zero-shot evaluation of DFN-CLIP on TPDD test set, with bootstrap CIs.
 
-Fixes the two issues flagged in review:
+Resolves two sources of inconsistency:
   1. prompt_ablation.json (KG-Symptom best) and zpe_experiment.json
      (KG-Condition best) disagreed on the best template -> re-run once,
      single source of truth.

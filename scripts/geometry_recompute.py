@@ -3,11 +3,11 @@ Consistent feature-geometry comparison: frozen DFN-CLIP vs frozen ImageNet ResNe
 
 WHY THIS SCRIPT EXISTS
 ----------------------
-Round-4 reviewers (all four) flagged that Section 3.5 mixed two different
-computation runs: the CLIP ratio (0.59) came from one run (why_vlms_fail) while
-the ResNet ratios (0.51 train / 0.88 test) came from another (r4), and the CLIP
-test-split ratio was missing. A fair comparison requires CLIP and ResNet to be
-measured with the SAME metric on the SAME split.
+Section 3.5 mixed two different computation runs: the CLIP ratio (0.59) came
+from one run (why_vlms_fail) while the ResNet ratios (0.51 train / 0.88 test)
+came from another (r4), and the CLIP test-split ratio was missing. A fair
+comparison requires CLIP and ResNet to be measured with the SAME metric on the
+SAME split.
 
 This script extracts BOTH frozen feature sets from the SAME images (same
 preprocessing pipeline as scripts/r4_experiments.py) and reports, for each

@@ -198,7 +198,7 @@ post-hoc choice of family size.
 | CLIP output | `data/p3b_clip_finetune_kshot.json` |
 | ResNet output | `data/p3b_resnet_kshot_matched.json` |
 
-Gate checks in `scripts/check_tex_vs_data.py` are extended **only after** the numbers exist
+Gate checks in `tests/check_tex_vs_data.py` are extended **only after** the numbers exist
 and are written into the `.tex` — never before. No claim enters the manuscript ahead of its
 data.
 

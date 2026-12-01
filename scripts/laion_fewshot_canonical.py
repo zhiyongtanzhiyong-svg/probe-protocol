@@ -33,6 +33,7 @@ import sys, json
 import numpy as np
 from sklearn.linear_model import LogisticRegression
 
+ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 REPO = ROOT
 sys.path.insert(0, f'{REPO}/scripts')
 from coop_experiment import kshot_subset_idx

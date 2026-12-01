@@ -8,6 +8,7 @@ import numpy as np, torch
 from PIL import Image
 import dataset as D
 TPDDDataset = D.TPDDDataset
+ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 REPO = ROOT
 DEVICE = 'cuda' if torch.cuda.is_available() else 'cpu'
 CKPT = 'checkpoints/dfn_clip_vitl14/open_clip_pytorch_model.bin'

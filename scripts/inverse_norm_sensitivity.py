@@ -1,5 +1,5 @@
 """
-INVERSE-NORMALIZATION SENSITIVITY (6th-round reviewer item, raised 5x).
+INVERSE-NORMALIZATION SENSITIVITY.
 
 canonical_protocol.py extracts CLIP features via:
     preprocess( tensor_to_pil( dataset_tensor ) )

@@ -21,6 +21,7 @@ Launch (single GPU, ~6h):
 import os, sys, json, time, argparse
 import numpy as np
 
+ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 REPO = ROOT
 sys.path.insert(0, os.path.join(REPO, "scripts"))
 import torch

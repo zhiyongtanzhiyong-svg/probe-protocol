@@ -2,7 +2,7 @@
   "date": "2026-11-04",
   "gpu": "NVIDIA GeForce RTX 4070 Ti",
   "torch": "2.4.1+cu121",
-  "purpose": "M2 exploratory follow-up (Round-18 review): extended low-LR sweep below the matched grid floor 3e-4; OUTSIDE the matched 9-config budget; selection over the 15-config union uses the identical validation-only rule",
+  "purpose": "M2 exploratory follow-up: extended low-LR sweep below the matched grid floor 3e-4; OUTSIDE the matched 9-config budget; selection over the 15-config union uses the identical validation-only rule",
   "K": 2,
   "new_grid": [
     {

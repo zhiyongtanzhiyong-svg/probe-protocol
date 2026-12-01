@@ -44,9 +44,9 @@ identical at K in {1,2,5,10} for seeds {0,1,7}.
 | `data/multiplicity_k2.json` | new |
 | `data/cache_freshness.json` | new |
 | `data/clip_fewshot.json.pre_kshot_caliber_fix` | pre-change snapshot |
-| `scripts/check_tex_vs_data.py` | +18 single-caliber checks |
-| `paper/clip_vs_resnet_tobacco.tex` | Table 2 (K=2 column, DFN row), abstract, claims (2), Fig 1 caption, Results, RQ2, Discussion, Conclusion, Appendix A |
-| `paper/figures/*` | regenerated from the JSON artifacts |
+| `tests/check_tex_vs_data.py` | +18 single-caliber checks |
+| `manuscript/probe-protocol.tex` | Table 2 (K=2 column, DFN row), abstract, claims (2), Fig 1 caption, Results, RQ2, Discussion, Conclusion, Appendix A |
+| `manuscript/figures/*` | regenerated from the JSON artifacts |
 
 ## Corrected numbers
 
@@ -91,7 +91,7 @@ is a revision-stage item, not a blocker for the corrected probe caliber.
 
 ## Verification
 
-- `python3 scripts/check_tex_vs_data.py` → 155/155 consistent, exit 0
+- `python3 tests/check_tex_vs_data.py` → 155/155 consistent, exit 0
 - `latexmk -pdf` → 31 pages, 0 errors, 0 undefined references
 - Overfull hboxes > 14pt: 4, all pre-existing (the `\dataavailability`
   placeholder at line 575 and a bibliography DOI at lines 681–685)
@@ -196,6 +196,6 @@ documented above, but which script produced the drifted store is unknown.
 
 ## Verification
 
-- `python3 scripts/check_tex_vs_data.py` → 159/159 consistent, exit 0
+- `python3 tests/check_tex_vs_data.py` → 159/159 consistent, exit 0
 - `latexmk -pdf` → 31 pages, 0 errors, 0 undefined references
 - Overfull hboxes > 14pt: still 4, all pre-existing and unchanged

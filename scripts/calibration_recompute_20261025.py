@@ -1,6 +1,6 @@
 """
-2026-10-25 second-round review fix: recompute the two cited ECE numbers on the
-CURRENT canonical feature store, with unambiguous attribution.
+Recompute the two cited ECE numbers on the CURRENT canonical feature store,
+with unambiguous attribution.
 
 What this replaces
 ------------------

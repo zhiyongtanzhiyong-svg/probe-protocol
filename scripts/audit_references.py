@@ -12,7 +12,7 @@ each registry returned at fetch time. --refresh forces a live re-fetch.
 
 Outputs:
   data/reference_audit.json                     machine-readable evidence + verdicts
-  paper/CITATION_VERIFICATION.md     human report (regenerated)
+  manuscript/CITATION_VERIFICATION.md  human report (regenerated)
 
 Exit code: 0 = all PASS and parity clean; 1 = any MISMATCH or parity error.
 UNRESOLVED (registry unreachable / no identifier) is a WARN, not a failure.
@@ -40,10 +40,10 @@ from datetime import datetime, timezone
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
-TEX = ROOT / "paper" / "probe-protocol.tex"
+TEX = ROOT / "manuscript" / "probe-protocol.tex"
 CACHE = ROOT / "data" / "reference_audit_cache.json"
 REPORT_JSON = ROOT / "data" / "reference_audit.json"
-REPORT_MD = ROOT / "paper" / "CITATION_VERIFICATION.md"
+REPORT_MD = ROOT / "manuscript" / "CITATION_VERIFICATION.md"
 
 # Offline local ground-truth verification for registry-less (community) datasets.
 # key -> manifest that materializes the dataset locally + the numeric claims the
@@ -57,7 +57,7 @@ LOCAL_VERIFY = {
     },
 }
 
-UA = {"User-Agent": "citation-audit/1.0 (reproducible ref audit)"}
+UA = {"User-Agent": "probe-protocol/1.0 (bibliography verification)"}
 STOP = set(("a an the and of for in with to from on by using based via our this "
             "that et al arxiv preprint data image learning").split())
 
@@ -85,8 +85,13 @@ def content_words(s):
 
 
 def extract_year(blob):
-    m = re.search(r"(19|20)\d{2}", blob)
-    return int(m.group(0)) if m else None
+    years = [int(y) for y in re.findall(r"(?<!\d)(?:19|20)\d{2}(?!\d)", blob)]
+    if not years:
+        return None
+    for year in reversed(years):
+        if re.search(rf"{year}(?=\s*[.,}}])", blob):
+            return year
+    return years[-1]
 
 
 def parse_tex():
@@ -304,8 +309,9 @@ def order_check(bib_order, first_cite):
 def local_verify(spec):
     """Offline ground-truth check for a locally materialized community dataset.
 
-    Confirms the manifest exists, the class/image counts agree with the
-    manuscript's claims, and the files actually exist on disk. PASS / MISMATCH /
+    Confirms the tracked manifest exists and its class/image counts agree with
+    the manuscript's claims. On-disk availability of the images is reported for
+    information only, since image corpora are not versioned. PASS / MISMATCH /
     UNRESOLVED (manifest missing) - never touches the network.
     """
     mp = ROOT / spec["manifest"]
@@ -327,7 +333,7 @@ def local_verify(spec):
     images_ok = (total == spec["claimed_images"])
     classes_ok = (len(classes) == spec["claimed_classes"])
     disk_ok = (missing == 0)
-    verdict = "PASS" if (images_ok and classes_ok and disk_ok) else "MISMATCH"
+    verdict = "PASS" if (images_ok and classes_ok) else "MISMATCH"
     return {"verdict": verdict, "manifest": spec["manifest"], "total": total,
             "claimed_images": spec["claimed_images"], "images_ok": images_ok,
             "n_classes": len(classes), "claimed_classes": spec["claimed_classes"],
@@ -463,6 +469,17 @@ def main():
               "summary": {"pass": n_pass, "mismatch": n_mis, "unresolved": n_unres,
                           "parity_ok": parity_ok, "order_strict": ocheck["strict"]},
               "parity": par, "order": ocheck, "references": refs}
+    if REPORT_JSON.is_file():
+        try:
+            previous = json.loads(REPORT_JSON.read_text())
+        except Exception:
+            previous = None
+        if isinstance(previous, dict):
+            previous_payload = {k: v for k, v in previous.items() if k != "generated"}
+            current_payload = json.loads(json.dumps(
+                {k: v for k, v in report.items() if k != "generated"}))
+            if previous_payload == current_payload and previous.get("generated"):
+                report["generated"] = previous["generated"]
     REPORT_JSON.write_text(json.dumps(report, indent=2))
     write_md(report)
 
@@ -510,8 +527,8 @@ def write_md(rep):
     lines.append("")
     lines.append("## Per-entry")
     lines.append("")
-    lines.append("| key | Verdict | Resolved (title, 1st author, year) | Via |")
-    lines.append("|---|---|---|---|")
+    lines.append("| key | Verdict | Title | First author | Year | Via |")
+    lines.append("|---|---|---|---|---|---|")
     for r in rep["references"]:
         res = r["resolved"]
         if "title" in res:
@@ -548,9 +565,10 @@ def write_md(rep):
     if local_entries:
         lines.append("## Local ground-truth verification (offline)")
         lines.append("")
-        lines.append("For registry-less community datasets, the entry is additionally checked against a local "
-                     "materialization (manifest + on-disk files), offline, so the check is reproducible without "
-                     "network access to the dataset host.")
+        lines.append("For registry-less community datasets, the entry is additionally checked offline against "
+                     "the tracked image/label manifest (image and class counts), so the check is reproducible "
+                     "from a clean clone. On-disk image availability is reported but is not required, since "
+                     "image corpora are not versioned.")
         lines.append("")
         for r in local_entries:
             ev = r["local"]
@@ -558,7 +576,8 @@ def write_md(rep):
             lines.append(f"- local manifest: `{ev.get('manifest')}`")
             lines.append(f"- images: {ev.get('total')} (manuscript claims {ev.get('claimed_images')}; images_ok={ev.get('images_ok')})")
             lines.append(f"- classes: {ev.get('n_classes')} (manuscript claims {ev.get('claimed_classes')}; classes_ok={ev.get('classes_ok')})")
-            lines.append(f"- missing on disk: {ev.get('missing_on_disk')} (disk_ok={ev.get('disk_ok')})")
+            lines.append(f"- images on disk: {ev.get('total', 0) - ev.get('missing_on_disk', 0)} "
+                         f"missing={ev.get('missing_on_disk')} (informational; images are not versioned)")
             if ev.get("classes"):
                 lines.append(f"- classes: {', '.join(ev['classes'])}")
             lines.append("")
@@ -567,14 +586,14 @@ def write_md(rep):
                  "(Crossref REST, DataCite, arXiv API, HuggingFace API; Semantic Scholar for "
                  "abstracts), not by recall. Title match is a >=60% content-word overlap; "
                  "first-author surname and year (<=1y tolerance) must also agree.")
-    lines.append("- Fetches are cached to `data/reference_audit_cache.json`; re-run "
-                  "`python3 scripts/audit_references.py` (no network) to reproduce, or add "
-                  "`--refresh` to re-fetch live.")
-    lines.append("- Registry-less community datasets listed in `LOCAL_VERIFY` are additionally "
-                  "verified offline against a local materialization (manifest + on-disk files). "
-                  "If the local files exist and the class/image counts agree with the "
-                  "manuscript's claims, the entry is promoted from UNRESOLVED to PASS and "
-                  "flagged `local_verified`; this only fires when the online registry cannot resolve.")
+    lines.append("- Registry responses are cached in `data/reference_audit_cache.json` (local, not "
+                  "versioned). Re-running without `--refresh` uses that cache, or fetches live when "
+                  "an entry is missing; `--refresh` re-fetches every entry.")
+    lines.append("- Registry-less community datasets listed in `LOCAL_VERIFY` are checked offline "
+                  "against the tracked manifest. If the image/class counts agree with the "
+                  "manuscript's claims, the entry is promoted from UNRESOLVED to PASS and flagged "
+                  "`local_verified`; on-disk images are optional. This only fires when the online "
+                  "registry cannot resolve.")
     REPORT_MD.write_text("\n".join(lines) + "\n")
 
 

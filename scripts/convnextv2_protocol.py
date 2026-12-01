@@ -18,6 +18,7 @@ from torch.utils.data import DataLoader
 import torchvision.transforms as T
 import torchvision.models as tv_models
 
+ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 REPO = ROOT
 sys.path.insert(0, os.path.join(REPO, "scripts"))
 from dataset import TPDDDataset  # noqa
@@ -54,7 +55,7 @@ def set_seed(seed):
 
 
 def worker_init_fn(wid):
-    np.random.seed((int(time.time()) + wid) % (2**32))
+    np.random.seed((torch.initial_seed() + wid) % (2**32))
 
 
 def build_model():

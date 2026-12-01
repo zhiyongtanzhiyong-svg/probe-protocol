@@ -14,7 +14,7 @@ import sys
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
-TEX = ROOT / "paper" / "probe-protocol.tex"
+TEX = ROOT / "manuscript" / "probe-protocol.tex"
 DATA = ROOT / "data"
 
 

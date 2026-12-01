@@ -15,7 +15,7 @@ best-validation selection, AMP, 15 seeds).
 Output: data/clip_lora_finetune.json
 """
 import os, sys, json, time, argparse
-os.environ["HF_ENDPOINT"] = "https://hf-mirror.com"
+os.environ.setdefault("HF_ENDPOINT", "https://hf-mirror.com")
 import numpy as np
 import torch
 import torch.nn as nn
@@ -23,6 +23,7 @@ from torch.utils.data import DataLoader
 import torchvision.transforms as T
 import open_clip
 
+ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 REPO = ROOT
 sys.path.insert(0, os.path.join(REPO, "scripts"))
 from dataset import TPDDDataset  # noqa
@@ -58,7 +59,7 @@ def set_seed(seed):
 
 
 def worker_init_fn(wid):
-    np.random.seed((int(time.time()) + wid) % (2**32))
+    np.random.seed((torch.initial_seed() + wid) % (2**32))
 
 
 def apply_lora(model_visual, r=LORA_R, alpha=LORA_ALPHA):

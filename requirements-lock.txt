@@ -1,6 +1,8 @@
 # Exact package versions from the run environment (2026-11-26).
 # Python 3.8.10; CUDA 12.1. Primary results on RTX 4070 Ti, DINOv2 control on A100-80GB.
-# `pip install -r requirements-lock.txt` reproduces the analysis environment.
+# Install with: pip install -r requirements-lock.txt
+# The PyTorch wheels require the CUDA wheel index declared below.
+--extra-index-url https://download.pytorch.org/whl/cu121
 torch==2.4.1+cu121
 torchvision==0.19.1+cu121
 open_clip_torch==2.32.0
@@ -10,3 +12,5 @@ numpy==1.24.3
 scipy==1.10.1
 matplotlib==3.1.2
 Pillow==10.4.0
+datasets==3.1.0
+huggingface_hub==0.36.2

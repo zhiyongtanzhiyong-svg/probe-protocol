@@ -90,7 +90,7 @@ def extract_patch_features(model, preprocess, dataset, bs=32):
 
 
 def sanity_check(n_imgs=32, ckpt_name='dfn_clip'):
-    """R001 sanity: shapes + CLS consistency with encode_image + patch-token stats."""
+    """Sanity check: shapes + CLS consistency with encode_image + patch-token stats."""
     ckpt = CKPT[ckpt_name]
     model, _, preprocess = open_clip.create_model_and_transforms('ViT-L-14', pretrained=ckpt)
     model = model.to(DEVICE).eval()

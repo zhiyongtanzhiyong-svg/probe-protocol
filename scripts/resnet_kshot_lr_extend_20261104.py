@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """
-M2 (Round-18 external review follow-up): ResNet-18 K-shot, EXTENDED low-LR sweep.
+M2: ResNet-18 K-shot, EXTENDED low-LR sweep.
 
 Why
 ---
@@ -105,7 +105,7 @@ def main():
             "date": time.strftime("%Y-%m-%d"),
             "gpu": rb.torch.cuda.get_device_name(0) if rb.torch.cuda.is_available() else "cpu",
             "torch": rb.torch.__version__,
-            "purpose": ("M2 exploratory follow-up (Round-18 review): extended low-LR sweep below "
+            "purpose": ("M2 exploratory extension: extended low-LR sweep below "
                         "the matched grid floor 3e-4; OUTSIDE the matched 9-config budget; "
                         "selection over the 15-config union uses the identical validation-only rule"),
             "K": K,

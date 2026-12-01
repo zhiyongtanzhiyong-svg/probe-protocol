@@ -1,4 +1,4 @@
-"""C-task verification probes (review items C1/C2 + ECE protocol check).
+"""C-task verification probes (ECE protocol check).
 
 1. Canonical-protocol ECE: fit C=1 and validation-selected C probes on the
    canonical npz features (20% stratified val, seed 42, refit on 100%),
@@ -15,6 +15,7 @@ import torch
 from sklearn.linear_model import LogisticRegression
 from sklearn.model_selection import train_test_split
 CKPT = 'checkpoints/dfn_clip_vitl14/open_clip_pytorch_model.bin'
+ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 NPZ = ROOT + '/data/clip_features_clean.npz'
 TPD_MAP = ROOT + '/data/tpd_to_kg_map.json'
 KG_DATA = ROOT + '/data/tobacco_records.json'

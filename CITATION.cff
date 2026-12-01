@@ -1,0 +1,25 @@
+cff-version: 1.2.0
+message: "If you use this software or the associated results, please cite it as below."
+type: software
+title: "Fine-Tuning or Frozen Probes? A Protocol-Controlled Comparison of CLIP and ResNet-18 for Tobacco Leaf-Disorder Classification"
+authors:
+  - family-names: Long
+    given-names: Chenfeng
+  - family-names: Tan
+    given-names: Zhiyong
+  - family-names: Deng
+    given-names: Yangjun
+  - family-names: Luo
+    given-names: Xiang
+  - family-names: Zhang
+    given-names: Lizhuo
+version: 1.0.0
+date-released: 2026-11-28
+license: MIT
+repository-code: "https://github.com/zhiyongtanzhiyong-svg/probe-protocol"
+keywords:
+  - CLIP
+  - plant disease classification
+  - linear probing
+  - fine-tuning
+  - reproducibility

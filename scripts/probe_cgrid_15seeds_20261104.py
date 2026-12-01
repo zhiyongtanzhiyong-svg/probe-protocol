@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """
-M3 (Round-18 external review follow-up): probe C-grid at K=1/2/5/10 with
-VALIDATION-SELECTED C, now over 15 support-set seeds (was single-seed seed-0).
+M3: probe C-grid at K=1/2/5/10 with VALIDATION-SELECTED C, now over 15
+support-set seeds (was single-seed seed-0).
 
 Why
 ---
@@ -88,7 +88,7 @@ def paired_t(diffs):
 def main():
     t0 = time.time()
     results = {
-        'purpose': ('M3 follow-up: validation-selected-C probe, 15 support seeds, K=1/2/5/10; '
+        'purpose': ('M3: validation-selected-C probe, 15 support seeds, K=1/2/5/10; '
                     'per-seed seed-paired with the ResNet matched-budget runs'),
         'c_grid': C_GRID,
         'seeds': SEEDS,

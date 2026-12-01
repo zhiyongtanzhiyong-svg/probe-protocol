@@ -1,4 +1,4 @@
-"""A5 (reviewer): singleton-class sensitivity of the balanced-accuracy gap.
+"""A5: singleton-class sensitivity of the balanced-accuracy gap.
 Computes, from the per-class results in data/canonical_results.json:
   * balanced accuracy (macro mean of per-class recall) over ALL classes,
   * balanced accuracy EXCLUDING the singleton test classes (n_test == 1),

@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """
-2026-10-25 second-round review fix -- full zero-shot recompute, CURRENT repo state.
+Full zero-shot recompute from the CURRENT repo state.
 
 Why: the manuscript's zero-shot table (data/zero_shot_clean.json, 2026-09-28) and the
 BioCLIP-2 control (data/domain_vlm_zeroshot.json) predate the final environment; they

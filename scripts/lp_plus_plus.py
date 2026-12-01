@@ -2,8 +2,8 @@
 LP++ (Huang et al. 2024, arXiv:2404.02285, "LP++: A Surprisingly Strong
 Linear Probe for Few-Shot CLIP") head comparison for this paper.
 
-Addresses the reviewer demand to benchmark against the known-stronger few-shot
-CLIP probe instead of only the naive linear probe.
+Benchmarks against the known-stronger few-shot CLIP probe instead of only the
+naive linear probe.
 
 Faithful port of the official code (reference_lpp/methods/linear_probe_p2.py,
 github.com/FereshteShakeri/FewShot-CLIP-Strong-Baseline):

@@ -1,8 +1,8 @@
 """
 R4b: Clean protocol - validation-based selection, test-only evaluation.
 
-The reviewer's #1 concern: C=30 and the "best prompt" were selected on the test set.
-This script implements the proper protocol:
+C=30 and the "best prompt" were selected on the test set. This script implements
+the proper validation-based protocol:
   1. Split training data into train_sub (80%) + validation (20%)
   2. Select best C from grid on validation
   3. Select best prompt from 14 templates on validation

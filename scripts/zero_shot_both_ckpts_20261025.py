@@ -1,17 +1,15 @@
 """
-2026-10-25 second-round review fix: zero-shot on TPDD under the EXACT
-zero_shot_clean protocol (raw PIL + ImageNet normalization), for BOTH
-checkpoints, with:
+Zero-shot on TPDD under the EXACT zero_shot_clean protocol (raw PIL +
+ImageNet normalization), for BOTH checkpoints, with:
   - per-template accuracy (DFN must reproduce data/zero_shot_clean.json:
     EN-Symptom 14.49% = 20/138, best-of-14 = EN-Symptom);
   - LAION-2B best template (currently ABSENT from the manuscript -- the
     abstract's 'no template beats the majority class' is stated for the
-    DFN checkpoint only; the second-round reviewers flagged this);
+    DFN checkpoint only);
   - ECE of each checkpoint's best template at tau=100 + tau sweep
     (replaces the misattributed 0.14 in data/calibration_results.json,
     which was computed on a superseded store with the KG-Symptom template);
-  - one-sided exact binomial p for best-vs-uniform (1/16), as requested
-    in the second-round review (C.1).
+  - one-sided exact binomial p for best-vs-uniform (1/16).
 
 Output: data/zero_shot_both_ckpts_20261025.json
 """

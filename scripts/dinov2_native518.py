@@ -1,9 +1,9 @@
 """
-DINOv2 ViT-L/14 @ NATIVE 518px (reviewer #7 fix).
+DINOv2 ViT-L/14 @ NATIVE 518px.
 
 The earlier DINOv2 result (77.5% best-C) was evaluated at 224px (Resize256->CenterCrop224),
-but DINOv2 ViT-L/14 is pretrained at 518px with a 37x37 pos-embed grid (518/14). Reviewer
-point #7 asks for the native-resolution evaluation.
+but DINOv2 ViT-L/14 is pretrained at 518px with a 37x37 pos-embed grid (518/14). This
+adds the native-resolution evaluation.
 
 This script feeds the ORIGINAL image (no prior downscale/crop) into
 Resize(518, bicubic) -> CenterCrop(518) -> ImageNet-normalize, so the patch grid is exactly

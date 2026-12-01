@@ -107,7 +107,7 @@ the same 428M architecture, so the same order is expected: **≈ 12 h GPU total.
 | DFN-CLIP output K=10 | `data/p3c_clip_finetune_kshot_dfn_k10.json` |
 | multiplicity (extended to 12) | `scripts/multiplicity_p3b.py` (updated) |
 
-Gate checks in `scripts/check_tex_vs_data.py` are extended **only after** the numbers exist and
+Gate checks in `tests/check_tex_vs_data.py` are extended **only after** the numbers exist and
 are written into the `.tex` — never before. No claim enters the manuscript ahead of its data.
 
 ## 9. Definition of done
