@@ -1,10 +1,10 @@
 # Fine-Tuning or Frozen Probes?
 
-Reproducibility release for the manuscript *"Fine-Tuning or Frozen Probes? A Protocol-Controlled Comparison of CLIP and ResNet-18 for Tobacco Leaf-Disorder Classification"* (Long, Tan, Deng, Luo, Zhang).
+Reproducibility release for the manuscript *"Fine-Tuning or Frozen Probes? A Matched-Search Comparison of CLIP and ResNet-18 for Tobacco Leaf-Disorder Classification"* (Long, Tan, Deng, Luo, Zhang).
 
 Code and data release: <https://github.com/zhiyongtanzhiyong-svg/probe-protocol>.
 
-**Core finding.** For fine-grained tobacco leaf-disorder classification, the CLIP-versus-ResNet-18 ordering is set by the adaptation protocol, not by the data regime. Under a matched-configuration search (matched search size and selection procedure, not equal compute), fine-tuned CLIP leads at every measured few-shot K; frozen probes at default regularization tie or trail. The boundary is within-crop: the field check is directional, not an external validation.
+**Core finding.** For fine-grained tobacco leaf-disorder classification, the CLIP-versus-ResNet-18 ordering is set by the adaptation protocol, not by the data regime. Under a matched-configuration search (matched search size and selection procedure, not equal compute), fine-tuned CLIP leads at K=1/2/5 and, for DFN-CLIP, at K=10; frozen probes at default regularization tie or trail. The boundary is within-crop: the field check is directional, not an external validation.
 
 ---
 

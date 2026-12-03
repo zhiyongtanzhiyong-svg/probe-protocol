@@ -1,5 +1,5 @@
 {
-  "date": "2026-10-25",
+  "date": "2026-12-03",
   "n_base": 232,
   "majority": {
     "no cercospora nicotianae or alternaria alternata present": 44
@@ -9,108 +9,108 @@
     "dfn_clip": {
       "templates": {
         "EN-Label": {
-          "acc_pct": 6.9,
-          "n_correct": 16
+          "acc_pct": 11.64,
+          "n_correct": 27
         },
         "CN-Label": {
-          "acc_pct": 0.0,
-          "n_correct": 0
+          "acc_pct": 15.95,
+          "n_correct": 37
         },
         "EN-Photo": {
-          "acc_pct": 0.86,
-          "n_correct": 2
+          "acc_pct": 9.48,
+          "n_correct": 22
         },
         "CN-Photo": {
-          "acc_pct": 0.0,
-          "n_correct": 0
+          "acc_pct": 19.83,
+          "n_correct": 46
         },
         "EN-Symptom": {
-          "acc_pct": 0.0,
-          "n_correct": 0
+          "acc_pct": 14.66,
+          "n_correct": 34
         },
         "CN-Symptom": {
-          "acc_pct": 0.0,
-          "n_correct": 0
+          "acc_pct": 14.66,
+          "n_correct": 34
         },
         "EN-Closeup": {
-          "acc_pct": 0.0,
-          "n_correct": 0
+          "acc_pct": 6.03,
+          "n_correct": 14
         },
         "CN-Closeup": {
-          "acc_pct": 0.0,
-          "n_correct": 0
+          "acc_pct": 18.53,
+          "n_correct": 43
         },
         "EN-Disease": {
-          "acc_pct": 0.86,
-          "n_correct": 2
+          "acc_pct": 17.24,
+          "n_correct": 40
         },
         "CN-Disease": {
-          "acc_pct": 0.0,
-          "n_correct": 0
+          "acc_pct": 12.5,
+          "n_correct": 29
         },
         "EN-Expert": {
-          "acc_pct": 3.02,
-          "n_correct": 7
+          "acc_pct": 24.57,
+          "n_correct": 57
         }
       },
-      "best_template": "EN-Label",
-      "best_acc_pct": 6.9,
+      "best_template": "EN-Expert",
+      "best_acc_pct": 24.57,
       "baseline_pct": 18.97,
-      "p_vs_uniform": 0.9600107753913765,
-      "p_vs_baseline": 0.9999999540642
+      "p_vs_uniform": 1.3415550484805554e-10,
+      "p_vs_baseline": 0.02055494135736215
     },
     "laion2b": {
       "templates": {
         "EN-Label": {
-          "acc_pct": 1.29,
-          "n_correct": 3
+          "acc_pct": 9.48,
+          "n_correct": 22
         },
         "CN-Label": {
-          "acc_pct": 0.0,
-          "n_correct": 0
+          "acc_pct": 9.05,
+          "n_correct": 21
         },
         "EN-Photo": {
-          "acc_pct": 0.43,
-          "n_correct": 1
+          "acc_pct": 8.19,
+          "n_correct": 19
         },
         "CN-Photo": {
-          "acc_pct": 0.0,
-          "n_correct": 0
+          "acc_pct": 9.48,
+          "n_correct": 22
         },
         "EN-Symptom": {
-          "acc_pct": 0.0,
-          "n_correct": 0
+          "acc_pct": 11.64,
+          "n_correct": 27
         },
         "CN-Symptom": {
-          "acc_pct": 3.02,
-          "n_correct": 7
+          "acc_pct": 8.19,
+          "n_correct": 19
         },
         "EN-Closeup": {
-          "acc_pct": 1.29,
-          "n_correct": 3
+          "acc_pct": 12.93,
+          "n_correct": 30
         },
         "CN-Closeup": {
-          "acc_pct": 1.29,
-          "n_correct": 3
+          "acc_pct": 10.78,
+          "n_correct": 25
         },
         "EN-Disease": {
-          "acc_pct": 0.0,
-          "n_correct": 0
+          "acc_pct": 8.62,
+          "n_correct": 20
         },
         "CN-Disease": {
-          "acc_pct": 3.45,
-          "n_correct": 8
+          "acc_pct": 6.9,
+          "n_correct": 16
         },
         "EN-Expert": {
-          "acc_pct": 5.6,
-          "n_correct": 13
+          "acc_pct": 15.09,
+          "n_correct": 35
         }
       },
       "best_template": "EN-Expert",
-      "best_acc_pct": 5.6,
+      "best_acc_pct": 15.09,
       "baseline_pct": 18.97,
-      "p_vs_uniform": 0.9940007367277568,
-      "p_vs_baseline": 0.9999999991405193
+      "p_vs_uniform": 0.009359073410385381,
+      "p_vs_baseline": 0.9475288126901629
     }
   }
 }

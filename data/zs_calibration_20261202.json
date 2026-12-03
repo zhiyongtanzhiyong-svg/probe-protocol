@@ -1,0 +1,282 @@
+{
+  "dfn_clip": {
+    "n_test": 138,
+    "majority": {
+      "class": "bacterial wilt",
+      "acc": 0.1304
+    },
+    "baseline": {
+      "acc": 0.0725,
+      "bal_acc": 0.0625
+    },
+    "prior": {
+      "acc": 0.1304,
+      "bal_acc": 0.0625
+    },
+    "centered": {
+      "acc": 0.0942,
+      "bal_acc": 0.0813
+    },
+    "centered_prior": {
+      "acc": 0.1304,
+      "bal_acc": 0.0625
+    },
+    "per_class": {
+      "healthy": {
+        "n": 1,
+        "r_base": 0.0,
+        "r_prior": 0.0,
+        "r_center": 0.0,
+        "r_center_prior": 0.0
+      },
+      "wildfire": {
+        "n": 1,
+        "r_base": 0.0,
+        "r_prior": 0.0,
+        "r_center": 0.0,
+        "r_center_prior": 0.0
+      },
+      "target spot": {
+        "n": 10,
+        "r_base": 0.7,
+        "r_prior": 0.0,
+        "r_center": 0.5,
+        "r_center_prior": 0.0
+      },
+      "frog-eye": {
+        "n": 10,
+        "r_base": 0.0,
+        "r_prior": 0.0,
+        "r_center": 0.0,
+        "r_center_prior": 0.0
+      },
+      "black shank": {
+        "n": 10,
+        "r_base": 0.0,
+        "r_prior": 0.0,
+        "r_center": 0.0,
+        "r_center_prior": 0.0
+      },
+      "leaf mold": {
+        "n": 1,
+        "r_base": 0.0,
+        "r_prior": 0.0,
+        "r_center": 0.0,
+        "r_center_prior": 0.0
+      },
+      "anthracnose": {
+        "n": 10,
+        "r_base": 0.0,
+        "r_prior": 0.0,
+        "r_center": 0.0,
+        "r_center_prior": 0.0
+      },
+      "angular leaf spot": {
+        "n": 8,
+        "r_base": 0.0,
+        "r_prior": 0.0,
+        "r_center": 0.0,
+        "r_center_prior": 0.0
+      },
+      "black spot": {
+        "n": 10,
+        "r_base": 0.3,
+        "r_prior": 0.0,
+        "r_center": 0.8,
+        "r_center_prior": 0.0
+      },
+      "PVY": {
+        "n": 8,
+        "r_base": 0.0,
+        "r_prior": 0.0,
+        "r_center": 0.0,
+        "r_center_prior": 0.0
+      },
+      "TMV": {
+        "n": 14,
+        "r_base": 0.0,
+        "r_prior": 0.0,
+        "r_center": 0.0,
+        "r_center_prior": 0.0
+      },
+      "TSWV": {
+        "n": 10,
+        "r_base": 0.0,
+        "r_prior": 0.0,
+        "r_center": 0.0,
+        "r_center_prior": 0.0
+      },
+      "CMV": {
+        "n": 14,
+        "r_base": 0.0,
+        "r_prior": 0.0,
+        "r_center": 0.0,
+        "r_center_prior": 0.0
+      },
+      "genetic abnormality": {
+        "n": 1,
+        "r_base": 0.0,
+        "r_prior": 0.0,
+        "r_center": 0.0,
+        "r_center_prior": 0.0
+      },
+      "red spot": {
+        "n": 12,
+        "r_base": 0.0,
+        "r_prior": 0.0,
+        "r_center": 0.0,
+        "r_center_prior": 0.0
+      },
+      "bacterial wilt": {
+        "n": 18,
+        "r_base": 0.0,
+        "r_prior": 1.0,
+        "r_center": 0.0,
+        "r_center_prior": 1.0
+      }
+    }
+  },
+  "laion2b": {
+    "n_test": 138,
+    "majority": {
+      "class": "bacterial wilt",
+      "acc": 0.1304
+    },
+    "baseline": {
+      "acc": 0.058,
+      "bal_acc": 0.05
+    },
+    "prior": {
+      "acc": 0.1304,
+      "bal_acc": 0.0625
+    },
+    "centered": {
+      "acc": 0.058,
+      "bal_acc": 0.05
+    },
+    "centered_prior": {
+      "acc": 0.1304,
+      "bal_acc": 0.0625
+    },
+    "per_class": {
+      "healthy": {
+        "n": 1,
+        "r_base": 0.0,
+        "r_prior": 0.0,
+        "r_center": 0.0,
+        "r_center_prior": 0.0
+      },
+      "wildfire": {
+        "n": 1,
+        "r_base": 0.0,
+        "r_prior": 0.0,
+        "r_center": 0.0,
+        "r_center_prior": 0.0
+      },
+      "target spot": {
+        "n": 10,
+        "r_base": 0.7,
+        "r_prior": 0.0,
+        "r_center": 0.7,
+        "r_center_prior": 0.0
+      },
+      "frog-eye": {
+        "n": 10,
+        "r_base": 0.0,
+        "r_prior": 0.0,
+        "r_center": 0.0,
+        "r_center_prior": 0.0
+      },
+      "black shank": {
+        "n": 10,
+        "r_base": 0.0,
+        "r_prior": 0.0,
+        "r_center": 0.0,
+        "r_center_prior": 0.0
+      },
+      "leaf mold": {
+        "n": 1,
+        "r_base": 0.0,
+        "r_prior": 0.0,
+        "r_center": 0.0,
+        "r_center_prior": 0.0
+      },
+      "anthracnose": {
+        "n": 10,
+        "r_base": 0.1,
+        "r_prior": 0.0,
+        "r_center": 0.1,
+        "r_center_prior": 0.0
+      },
+      "angular leaf spot": {
+        "n": 8,
+        "r_base": 0.0,
+        "r_prior": 0.0,
+        "r_center": 0.0,
+        "r_center_prior": 0.0
+      },
+      "black spot": {
+        "n": 10,
+        "r_base": 0.0,
+        "r_prior": 0.0,
+        "r_center": 0.0,
+        "r_center_prior": 0.0
+      },
+      "PVY": {
+        "n": 8,
+        "r_base": 0.0,
+        "r_prior": 0.0,
+        "r_center": 0.0,
+        "r_center_prior": 0.0
+      },
+      "TMV": {
+        "n": 14,
+        "r_base": 0.0,
+        "r_prior": 0.0,
+        "r_center": 0.0,
+        "r_center_prior": 0.0
+      },
+      "TSWV": {
+        "n": 10,
+        "r_base": 0.0,
+        "r_prior": 0.0,
+        "r_center": 0.0,
+        "r_center_prior": 0.0
+      },
+      "CMV": {
+        "n": 14,
+        "r_base": 0.0,
+        "r_prior": 0.0,
+        "r_center": 0.0,
+        "r_center_prior": 0.0
+      },
+      "genetic abnormality": {
+        "n": 1,
+        "r_base": 0.0,
+        "r_prior": 0.0,
+        "r_center": 0.0,
+        "r_center_prior": 0.0
+      },
+      "red spot": {
+        "n": 12,
+        "r_base": 0.0,
+        "r_prior": 0.0,
+        "r_center": 0.0,
+        "r_center_prior": 0.0
+      },
+      "bacterial wilt": {
+        "n": 18,
+        "r_base": 0.0,
+        "r_prior": 1.0,
+        "r_center": 0.0,
+        "r_center_prior": 1.0
+      }
+    }
+  },
+  "meta": {
+    "date": "2026-12-02",
+    "template": "A photo of a tobacco leaf with {}.",
+    "n_classes": 16,
+    "purpose": "Round 3 P1: zero-shot calibration experiment"
+  }
+}

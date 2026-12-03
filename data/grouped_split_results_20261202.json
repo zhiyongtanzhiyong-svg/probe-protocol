@@ -1,0 +1,28 @@
+{
+  "date": "2026-12-02",
+  "purpose": "Grouped split probe re-run (Round 3 P1)",
+  "split": {
+    "train": 1415,
+    "val": 83,
+    "test": 73,
+    "n_test_groups": 72,
+    "n_val_groups": 72
+  },
+  "dfn_clip_probe": {
+    "C1_acc": 0.7534,
+    "best_C": 300.0,
+    "best_C_acc": 0.8904,
+    "C_scores": {
+      "0.01": 0.1084,
+      "0.1": 0.1928,
+      "1.0": 0.6867,
+      "3.0": 0.759,
+      "10.0": 0.8434,
+      "30.0": 0.8795,
+      "100.0": 0.8795,
+      "300.0": 0.8916
+    }
+  },
+  "resnet_reference_current_split": 0.877,
+  "note": "ResNet not retrained on grouped split (requires GPU); probe-only comparison"
+}

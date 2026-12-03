@@ -80,7 +80,7 @@ for ck, path in CKPTS.items():
     imgf = np.vstack(feats)
     per, best = {}, (None, -1.0)
     for tname, tmpl in TEMPLATES:
-        ps = [tmpl.replace('{c}', c).replace('{cn}', CN[c]) for c, _ in items]
+        ps = [tmpl.replace('{c}', c).replace('{cn}', CN[c]) for c in CLASSES]
         with torch.no_grad():
             t = model.encode_text(tok(ps).to(DEVICE))
             t = t / t.norm(dim=-1, keepdim=True)

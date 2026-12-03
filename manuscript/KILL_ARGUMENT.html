@@ -1,0 +1,481 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Kill Argument Report — run03 (post-action-2 source)</title>
+
+<meta name="generator" content="ARIS render-html (academic, v1)">
+<meta name="aris:source-path" content="manuscript/KILL_ARGUMENT.md">
+<meta name="aris:source-sha256" content="14af8cdb4a8cf09e0f3843ead58060fe16441c355602ac14abe63d7d0162b62c">
+<meta name="aris:generated-at" content="2026-11-29 14:51 UTC">
+
+<!-- offline mode: MathJax + highlight.js skipped; math and code blocks render as plain text -->
+
+<style>
+:root {
+  --bg: #fdfcf7;
+  --bg-soft: #f4f1ea;
+  --bg-code: #f8f5ec;
+  --ink: #1a1a1a;
+  --ink-soft: #4a4a4a;
+  --ink-muted: #6b6b6b;
+  --primary: #1a4a8c;
+  --primary-soft: #2d6cb8;
+  --accent: #b8390e;
+  --warn: #b45309;
+  --warn-bg: #fef3c7;
+  --info-bg: #dbeafe;
+  --good-bg: #d1fae5;
+  --good: #065f46;
+  --bad-bg: #fee2e2;
+  --bad: #991b1b;
+  --border: #d6d0c0;
+  --border-soft: #e8e3d5;
+}
+
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+
+body {
+  font-family: "Source Serif Pro", "Source Serif 4", "Crimson Pro", "Georgia", "Songti SC", "STSong", serif;
+  line-height: 1.65;
+  color: var(--ink);
+  background: var(--bg);
+  margin: 0;
+  padding: 0;
+  font-size: 16px;
+}
+
+.layout {
+  max-width: 1280px;
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: 260px 1fr;
+  gap: 48px;
+  padding: 40px 32px;
+}
+
+nav.toc {
+  position: sticky;
+  top: 24px;
+  align-self: start;
+  font-size: 13px;
+  max-height: calc(100vh - 48px);
+  overflow-y: auto;
+  border-right: 1px solid var(--border-soft);
+  padding-right: 16px;
+}
+nav.toc h3 {
+  margin: 0 0 12px;
+  font-size: 12px;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--ink-muted);
+  font-weight: 600;
+}
+nav.toc ol { list-style: none; padding: 0; margin: 0; counter-reset: toc; }
+nav.toc ol li { margin: 5px 0; counter-increment: toc; }
+nav.toc ol li::before { content: counter(toc) ". "; color: var(--ink-muted); margin-right: 4px; }
+nav.toc a {
+  color: var(--ink-soft);
+  text-decoration: none;
+  border-bottom: 1px dotted transparent;
+}
+nav.toc a:hover { color: var(--primary); border-bottom-color: var(--primary); }
+nav.toc ul { list-style: none; padding-left: 14px; margin: 3px 0; font-size: 12px; }
+nav.toc ul li::before { content: "→ "; color: var(--border); }
+
+main { min-width: 0; }
+
+header.hero {
+  border-bottom: 3px double var(--primary);
+  padding-bottom: 24px;
+  margin-bottom: 32px;
+}
+header.hero .eyebrow {
+  color: var(--accent);
+  font-size: 13px;
+  text-transform: uppercase;
+  letter-spacing: 0.12em;
+  font-weight: 600;
+  margin-bottom: 8px;
+}
+header.hero h1 {
+  font-size: 32px;
+  line-height: 1.2;
+  margin: 0 0 12px;
+  color: var(--ink);
+  font-weight: 700;
+  letter-spacing: -0.01em;
+}
+header.hero .subtitle {
+  font-size: 16px;
+  color: var(--ink-soft);
+  margin: 0 0 8px;
+  font-style: italic;
+}
+header.hero .byline {
+  font-size: 14px;
+  color: var(--ink-soft);
+  margin: 0 0 20px;
+}
+header.hero .byline strong {
+  color: var(--ink);
+  font-weight: 600;
+}
+header.hero .meta {
+  display: flex;
+  gap: 20px;
+  flex-wrap: wrap;
+  font-size: 12px;
+  color: var(--ink-muted);
+  border-top: 1px solid var(--border-soft);
+  padding-top: 14px;
+}
+header.hero .meta span strong { color: var(--ink-soft); }
+header.hero .meta code {
+  font-family: "JetBrains Mono", "SF Mono", "Menlo", "Consolas", monospace;
+  font-size: 11px;
+  background: var(--bg-soft);
+  padding: 1px 5px;
+  border-radius: 3px;
+  border: 1px solid var(--border-soft);
+}
+
+h2 {
+  font-size: 24px;
+  margin: 44px 0 14px;
+  padding-bottom: 8px;
+  border-bottom: 1px solid var(--border);
+  color: var(--ink);
+  font-weight: 700;
+}
+h2 .num { color: var(--primary); font-weight: 600; margin-right: 8px; }
+h3 { font-size: 19px; margin: 28px 0 10px; color: var(--primary); font-weight: 600; }
+h4 { font-size: 16px; margin: 20px 0 8px; color: var(--ink); font-weight: 600; }
+
+p { margin: 10px 0; }
+ul, ol { padding-left: 22px; margin: 10px 0; }
+ul li, ol li { margin: 4px 0; }
+ul li::marker { color: var(--primary); }
+
+strong { color: var(--accent); font-weight: 600; }
+em { color: var(--ink-soft); }
+
+a { color: var(--primary); }
+a:hover { color: var(--accent); }
+
+code:not(.hljs) {
+  font-family: "JetBrains Mono", "SF Mono", "Menlo", "Consolas", monospace;
+  font-size: 0.86em;
+  background: var(--bg-code);
+  padding: 1px 5px;
+  border-radius: 3px;
+  border: 1px solid var(--border-soft);
+  color: var(--accent);
+}
+
+pre {
+  background: #fafaf6;
+  border: 1px solid var(--border);
+  border-left: 4px solid var(--primary);
+  padding: 0;
+  overflow-x: auto;
+  border-radius: 4px;
+  margin: 14px 0;
+}
+pre code, pre code.hljs {
+  background: transparent !important;
+  display: block;
+  padding: 14px 18px !important;
+  font-size: 13px;
+  line-height: 1.55;
+  font-family: "JetBrains Mono", "SF Mono", "Menlo", monospace;
+  color: var(--ink);
+}
+pre.diagram {
+  background: #f9f6ed;
+  border-left: 4px solid var(--accent);
+  font-size: 12.5px;
+  line-height: 1.4;
+}
+
+.callout {
+  margin: 16px 0;
+  padding: 12px 16px;
+  border-radius: 4px;
+  border-left: 4px solid;
+  font-size: 15px;
+}
+.callout-title {
+  font-weight: 600;
+  margin-bottom: 6px;
+  font-size: 12px;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+}
+.callout-info { background: var(--info-bg); border-left-color: var(--primary); }
+.callout-info .callout-title { color: var(--primary); }
+.callout-warn { background: var(--warn-bg); border-left-color: var(--warn); }
+.callout-warn .callout-title { color: var(--warn); }
+.callout-good { background: var(--good-bg); border-left-color: var(--good); }
+.callout-good .callout-title { color: var(--good); }
+.callout-bad { background: var(--bad-bg); border-left-color: var(--bad); }
+.callout-bad .callout-title { color: var(--bad); }
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+  margin: 16px 0;
+  font-size: 14px;
+  border: 1px solid var(--border);
+  border-radius: 4px;
+  overflow: hidden;
+}
+thead { background: var(--primary); color: white; }
+th, td {
+  text-align: left;
+  padding: 9px 12px;
+  border-bottom: 1px solid var(--border-soft);
+  vertical-align: top;
+}
+th { font-weight: 600; font-size: 13px; letter-spacing: 0.02em; }
+tr:last-child td { border-bottom: none; }
+tbody tr:nth-child(even) { background: var(--bg-soft); }
+
+details.qa, details {
+  background: white;
+  border: 1px solid var(--border-soft);
+  border-radius: 6px;
+  margin: 10px 0;
+  padding: 0;
+}
+details summary {
+  cursor: pointer;
+  padding: 10px 14px;
+  font-weight: 600;
+  font-size: 14px;
+  color: var(--primary);
+  list-style: none;
+  user-select: none;
+}
+details summary::-webkit-details-marker { display: none; }
+details summary::before {
+  content: "▸ ";
+  margin-right: 4px;
+  display: inline-block;
+  transition: transform 0.15s;
+}
+details[open] summary::before { transform: rotate(90deg); }
+details[open] summary { border-bottom: 1px solid var(--border-soft); }
+details > :not(summary) { padding: 10px 14px; }
+details p:first-of-type { margin-top: 8px; }
+
+mjx-container[display="true"] { margin: 12px 0 !important; }
+
+footer.aris-footer {
+  margin-top: 60px;
+  padding-top: 20px;
+  border-top: 1px solid var(--border);
+  font-size: 12px;
+  color: var(--ink-muted);
+}
+footer.aris-footer a { color: var(--ink-muted); border-bottom: 1px dotted var(--border); }
+
+@media (max-width: 900px) {
+  .layout { grid-template-columns: 1fr; gap: 20px; padding: 20px 16px; }
+  nav.toc {
+    position: static;
+    max-height: none;
+    border-right: none;
+    border-bottom: 1px solid var(--border-soft);
+    padding-right: 0;
+    padding-bottom: 14px;
+  }
+  header.hero h1 { font-size: 24px; }
+  h2 { font-size: 20px; }
+}
+@media print {
+  nav.toc { display: none; }
+  .layout { grid-template-columns: 1fr; padding: 0; }
+  body { background: white; }
+  header.hero { border-bottom-color: var(--ink); }
+}
+</style>
+</head>
+<body>
+<div class="layout">
+
+<nav class="toc">
+  <h3>Contents</h3>
+  <ol>
+<li><a href="#net-assessment">Net assessment</a>
+</li>
+<li><a href="#attack-memo-verbatim">Attack memo (verbatim)</a>
+</li>
+<li><a href="#adjudication-per-point-verbatim-from-thread-2">Adjudication (per-point, verbatim from Thread 2)</a>
+<ul>
+<li><a href="#point-p1-no-single-like-for-like-comparison-supports-the-headline">Point P_1: &quot;No single like-for-like comparison supports the headline&quot;</a></li>
+<li><a href="#point-p2-winning-resnet-at-grid-boundary--the-under-tuning-defect">Point P_2: &quot;Winning ResNet at grid boundary = the under-tuning defect&quot;</a></li>
+<li><a href="#point-p3-widening-lr-collapses-k10-and-makes-k5-upper-bounds">Point P_3: &quot;Widening LR collapses K=10 and makes K≥5 upper bounds&quot;</a></li>
+<li><a href="#point-p4-generalization-replicates-a-different-experiment">Point P_4: &quot;Generalization replicates a different experiment&quot;</a></li>
+<li><a href="#point-p5-full-data-pillar-below-detection-limit-cv-folds-overlapping">Point P_5: &quot;Full-data pillar below detection limit; CV folds overlapping&quot;</a></li>
+<li><a href="#point-p6-net-effect-is-ties-and-non-significant-gaps-on-an-underpowered-set">Point P_6: &quot;Net effect is ties and non-significant gaps on an underpowered set&quot;</a></li>
+</ul>
+</li>
+<li><a href="#summary">Summary</a>
+</li>
+<li><a href="#top-action-items">Top action items</a>
+</li>
+<li><a href="#recommendation">Recommendation</a>
+</li>
+<li><a href="#verdict-derivation-skill-computed-not-adjudicator-graded">Verdict derivation (skill-computed, not adjudicator-graded)</a>
+</li>
+</ol>
+</nav>
+
+<main>
+<header class="hero">
+  
+  <h1>Kill Argument Report — run03 (post-action-2 source)</h1>
+  
+  
+  <div class="meta">
+    <span><strong>Source:</strong> <code>manuscript/KILL_ARGUMENT.md</code></span>
+    <span><strong>SHA256:</strong> <code>14af8cdb4a8c</code></span>
+    <span><strong>Rendered:</strong> 2026-11-29 14:51 UTC</span>
+    
+  </div>
+</header>
+
+<h1 id="kill-argument-report--run03-post-action-2-source">Kill Argument Report — run03 (post-action-2 source)</h1>
+<p>Fine-Tuning or Frozen Probes? A Matched-Search Comparison of CLIP and ResNet-18 for Tobacco Leaf-Disorder Classification</p>
+<p><strong>Date</strong>: 2026-11-29 <strong>Run</strong>: 03. Prior runs preserved in <code>.aris/traces/kill-argument/2026-11-29_run01/</code> and <code>_run02/</code>. <strong>Reviewer setup</strong>: two fresh <code>general</code> subagents, zero prior context, no <code>send_input</code>. Runtime deviation: <code>spawn_agent</code> with selectable <code>gpt-5.5</code>/<code>xhigh</code> unavailable; recorded honestly, not fabricated. <strong>Attack agent</strong>: ses_dd8c56e58ffelPgld1IyjuphqZ <strong>Adjudicator agent</strong>: ses_dd8c42b47ffe7qfIze16J8m8f9 <strong>Verdict</strong>: WARN (<code>reason_code: partial_critical_or_repeated_major</code>) — computed from per-point counts by the skill, not self-graded. <strong>Audited hashes</strong>: tex <code>539728c0f82a…</code>, pdf <code>d21fbf3833fa…</code> (post-action-2 source, in <code>KILL_ARGUMENT.json</code>).</p>
+<h2 id="net-assessment">Net assessment</h2>
+<p>A senior area chair would find the attack substantively damaging but not fatal. The current text is unusually transparent: it concedes essentially every factual sub-claim (grid boundary, K=10 collapse, frozen-probe-only generalization, underpowered full data) and systematically narrows the claims to match. What survives is a single, narrow contribution — a seed-paired fine-tuned CLIP lead at K=1/2/5 on one 138-image test set, with the K≥5 evidence resting on an exploratory 15-config ResNet extension rather than the matched grid, and no cross-crop or full-data replication of the headline. Because every one of the six points is only partially answered, the paper survives the attack only in a much weaker form than its Abstract advertises; the "protocol-dependent ordering" is demonstrated narrowly, not broadly. The paper would likely be read as a careful, well-scoped negative/boundary result rather than the general ordering claim the title and Abstract currently imply.</p>
+<h2 id="attack-memo-verbatim">Attack memo (verbatim)</h2>
+<blockquote><p><strong>Reject.</strong> The paper's only contribution — a "protocol-dependent ordering" in which fine-tuning flips CLIP ahead of ResNet-18 — is never shown under one like-for-like comparison; it is assembled from arms using incompatible baselines and dissolves under the paper's own controls. The headline claim (Abstract; Finding 1, line 70) is that fine-tuned CLIP "leads at K=1/2/5." But Limitation 10 concedes the winning ResNet configuration sits at its grid boundary with validation accuracy still rising (lines 671, 949) — exactly the "under-tuned baseline" defect the paper invokes to dismiss its own legacy result (lines 72, 350). Widen the learning-rate range and the K=10 LAION margin collapses to +2.6 pp, p=0.251, while the K≥5 margins become "upper bounds on the true gap" (line 358). Generalization then replicates a different experiment: RQ3(ii) claims the pattern "recurs on two further crops" (line 501), yet the matched fine-tuning arm carrying the tobacco claim is explicitly not replicated (Limitation 8, line 667); only the frozen-probe arm is, against a single-config ResNet (Tables 2–3, lines 457, 482), with the matched runs excluded for using another split (line 957) — and the paper itself shows this baseline choice flips the K=1 direction on tobacco (line 503). The remaining full-data pillar is below the detection limit on 138 images (lines 210–212, 411) and its CV folds are 80%-overlapping and "descriptive" (line 420). Remove the mismatched baselines and the advertised effect is ties and non-significant gaps on an underpowered test set. No such ordering is demonstrated.</p></blockquote>
+<h2 id="adjudication-per-point-verbatim-from-thread-2">Adjudication (per-point, verbatim from Thread 2)</h2>
+<h3 id="point-p1-no-single-like-for-like-comparison-supports-the-headline">Point P_1: "No single like-for-like comparison supports the headline"</h3>
+<p><strong>Attack claim</strong>: The core ordering is never shown under one like-for-like comparison; it is assembled from arms with incompatible baselines and dissolves under the paper's own controls. <strong>Verdict</strong>: partially_answered <strong>Evidence (or lack of)</strong>: The paper does run a matched comparison: both backbones get the same 9-config grid, identical split and seed-paired support sets (<code>probe-protocol.tex:200</code>, <code>:311-313</code>), and the extended-LR control leaves 14/16 contrasts surviving (<code>:358</code>, <code>:70</code>). But it concedes the two grids are "not equally well tuned" (<code>:200</code>), and the extension is outside the matched budget. The like-for-like framing is weakened by the paper's own text. <strong>Severity if unresolved</strong>: critical <strong>If unresolved, recommended fix</strong>: Present a single primary table where both backbones receive an identical, validated tuning budget and the headline contrast is reported on that one comparison only.</p>
+<h3 id="point-p2-winning-resnet-at-grid-boundary--the-under-tuning-defect">Point P_2: "Winning ResNet at grid boundary = the under-tuning defect"</h3>
+<p><strong>Attack claim</strong>: Limitation 10 concedes the winning ResNet sits at its grid boundary with validation accuracy still rising — the same under-tuned-baseline defect used to dismiss the legacy result. <strong>Verdict</strong>: partially_answered <strong>Evidence (or lack of)</strong>: The defect is conceded verbatim (<code>:671</code>, <code>:949</code> caption), and the paper invokes "under-tuned-baseline" for the legacy arm (<code>:72</code>, <code>:350</code>). Its mitigation is an exploratory extension showing K=1/2 winners unchanged and K=5 still significant (<code>:671</code>, <code>:358</code>). Effective for K=1/2, but K≥5 original margins become upper bounds — so the concession is real and only partly neutralized. <strong>Severity if unresolved</strong>: major <strong>If unresolved, recommended fix</strong>: Re-run the ResNet grid with the LR range extended as the <em>primary</em> protocol (not exploratory), and report the headline from that protocol alone.</p>
+<h3 id="point-p3-widening-lr-collapses-k10-and-makes-k5-upper-bounds">Point P_3: "Widening LR collapses K=10 and makes K≥5 upper bounds"</h3>
+<p><strong>Attack claim</strong>: Widening the learning-rate range collapses the K=10 LAION margin to +2.6 pp (p=0.251) and turns K≥5 margins into upper bounds on the true gap. <strong>Verdict</strong>: partially_answered <strong>Evidence (or lack of)</strong>: The paper fully discloses this (<code>:358</code>: +2.6 pp, paired p=0.125, Holm p=0.251, CI [−0.5,+5.6]; "upper bounds on the true gap") and has narrowed the headline to K=1/2/5 (<code>:70</code>, <code>:678</code>: "we do not claim a lead at every K"). The narrowing is an intentional, sustainable scoping — the strongest all-K form does not survive, but a fresh significant K=5 extended-LR margin (+7.8/+9.0 pp) is reported (<code>:358</code>). <strong>Severity if unresolved</strong>: major <strong>If unresolved, recommended fix</strong>: State the K=10 result as "no demonstrated lead for LAION-2B" in the Abstract, and label K=5 as resting on a 15-config ResNet extension rather than the matched grid.</p>
+<h3 id="point-p4-generalization-replicates-a-different-experiment">Point P_4: "Generalization replicates a different experiment"</h3>
+<p><strong>Attack claim</strong>: RQ3(ii) claims the pattern recurs on two crops, yet the matched fine-tuning arm carrying the tobacco claim is not replicated; only the frozen-probe arm is, against a single-config ResNet, with matched runs excluded and K=1 direction flipping. <strong>Verdict</strong>: partially_answered <strong>Evidence (or lack of)</strong>: Every element is conceded: Finding 3 (<code>:76</code>) and RQ3(ii) (<code>:501</code>) say "frozen-probe form only"; Limitation 8 (<code>:667</code>) says the arms "carrying the tobacco primary claim were not replicated"; tables use single-config ResNet (<code>:457</code>, <code>:482</code>); matched runs excluded for a different split with no matched CLIP fine-tune (<code>:957</code>); K=1 baseline-dependence shown (<code>:503</code>). Intentional scoping, transparent, and sustainable — the paper no longer claims full-protocol generalization — but the headline fine-tuned ordering has zero cross-crop replication. <strong>Severity if unresolved</strong>: major <strong>If unresolved, recommended fix</strong>: Retitle RQ3(ii) as a frozen-probe-only replication and state in the Abstract that the headline fine-tuned ordering was not tested outside tobacco.</p>
+<h3 id="point-p5-full-data-pillar-below-detection-limit-cv-folds-overlapping">Point P_5: "Full-data pillar below detection limit; CV folds overlapping"</h3>
+<p><strong>Attack claim</strong>: The remaining full-data pillar is below the detection limit on 138 images and its CV folds are 80%-overlapping and merely "descriptive." <strong>Verdict</strong>: partially_answered <strong>Evidence (or lack of)</strong>: Fully disclosed: both gaps "below the detection limit" (<code>:210</code>, <code>:212</code>), held-out p=0.060 with CI containing zero (<code>:411</code>), folds "≈80% shared" and p=0.002 "descriptive" (<code>:420</code>). The paper explicitly declines to rest any conclusion on full data (<code>:222</code>, <code>:678</code>), so the "pillar" framing is contradicted by the current text. Intentional scoping, sustainable, and factually honest — the limitations are real and openly stated. <strong>Severity if unresolved</strong>: minor <strong>If unresolved, recommended fix</strong>: Remove the full-data comparison from the Abstract/Finding 1 summary entirely, keeping it only in a clearly labelled robustness subsection.</p>
+<h3 id="point-p6-net-effect-is-ties-and-non-significant-gaps-on-an-underpowered-set">Point P_6: "Net effect is ties and non-significant gaps on an underpowered set"</h3>
+<p><strong>Attack claim</strong>: Remove the mismatched baselines and the advertised effect reduces to ties and non-significant gaps on an underpowered test set; no ordering is demonstrated. <strong>Verdict</strong>: partially_answered <strong>Evidence (or lack of)</strong>: The paper reports specific significant, seed-paired contrasts that survive the extension aimed at the mismatch critique (<code>:358</code>: 14/16 survivors; K=5 +7.8/+9.0 Holm-significant; K=10 DFN +8.5 Holm) and notes these exceed the ~2.1 pp seed-level detection limit (<code>:212</code>), refuting a blanket "all ties" claim. But several contrasts are genuine ties under matched/legacy baselines (<code>:72</code>, <code>:350</code>), and the cross-crop and full-data supports collapse (P_4, P_5). <strong>Severity if unresolved</strong>: critical <strong>If unresolved, recommended fix</strong>: Restrict the advertised effect to the two or three contrasts that remain significant under the conservative extended-LR control, and report their exact test-set effect sizes and CIs in the Abstract.</p>
+<h2 id="summary">Summary</h2>
+<p>Total rejection points: 6</p>
+<ul><li>answered_by_current_text: 0</li><li>partially_answered: 6</li><li>still_unresolved: 0</li></ul>
+<h2 id="top-action-items">Top action items</h2>
+<ol><li>Re-anchor the Abstract and Finding 1 on the conservative extended-LR control alone — report only the contrasts that remain Holm-significant (K=1/2/5, DFN K=10), with exact effect sizes/CIs, and drop "leads at K=1/2/5" as an unqualified headline.</li><li>Explicitly state, in the Abstract and RQ3(ii), that the matched fine-tuning arm was not replicated cross-crop and that generalization is frozen-probe-only against a single-config baseline — so the headline ordering is asserted for one tobacco test set.</li><li>Remove full-data evidence from the load-bearing summary (it is below detection limit and descriptively overlapping-fold), and present it solely as a scoped robustness check with no deployment or ordering inference.</li></ol>
+<h2 id="recommendation">Recommendation</h2>
+<p>Detect-only: no paper files modified by this run. The attack is substantively damaging but not fatal — every factual sub-claim is already conceded in the source and the paper systematically narrows claims to match. What survives is a narrow, single-crop, seed-paired effect resting on a post-hoc extended-LR control; the paper is best read as a careful boundary result, not the general ordering claim the title/abstract imply. All three action items are writing-level reframings (no new experiments); the research-level items (budget-matched arm, cross-crop fine-tune replication) remain out of scope as previously assessed. The rights gate has been closed: the researcher does not redistribute the images, the public HF dataset is cited with attribution, and its terms explicitly permit non-commercial academic research — no permission is required. Only the revision-SHA pin (bookkeeping) and the internal grouped-split rebuild remain.</p>
+<h2 id="verdict-derivation-skill-computed-not-adjudicator-graded">Verdict derivation (skill-computed, not adjudicator-graded)</h2>
+<p>Counts: answered=0, partially=6 (P1 critical, P6 critical, P2/P3/P4 major, P5 minor), unresolved=0. Ordered mapping: <code>FAIL/unresolved_critical</code> not triggered (0 unresolved); <code>WARN/unresolved_major_or_minor</code> not triggered (0 unresolved); <code>WARN/partial_critical_or_repeated_major</code> triggered (2 partial at critical and ≥2 partial at major) → <strong>WARN</strong>. PASS rows require 0 partials — not satisfied.</p>
+<h2 id="sidecar-json">Sidecar — <code>KILL_ARGUMENT.json</code></h2>
+<details><summary>Sidecar JSON: <code>/home/lizhuo/Work/TobAI/probe-protocol/manuscript/KILL_ARGUMENT.json</code></summary><pre><code class="language-json">{
+  &quot;audit_skill&quot;: &quot;kill-argument&quot;,
+  &quot;verdict&quot;: &quot;WARN&quot;,
+  &quot;reason_code&quot;: &quot;partial_critical_or_repeated_major&quot;,
+  &quot;summary&quot;: &quot;0 unresolved; 6/6 partial incl. 2 critical — narrow single-crop claim survives only as boundary result.&quot;,
+  &quot;audited_input_hashes&quot;: {
+    &quot;probe-protocol.tex&quot;: &quot;sha256:539728c0f82a7054680298415d272704af08e6db4487fb036db2df6ef1a1277d&quot;,
+    &quot;probe-protocol.pdf&quot;: &quot;sha256:d21fbf3833f58e21f8a7004a4bfa42c63077f22627b2a9961967477544a66f32&quot;
+  },
+  &quot;trace_path&quot;: &quot;.aris/traces/kill-argument/2026-11-29_run03/&quot;,
+  &quot;agent_id&quot;: &quot;ses_dd8c42b47ffe7qfIze16J8m8f9&quot;,
+  &quot;reviewer_model&quot;: &quot;general-subagent (runtime deviation: spawn_agent/gpt-5.5-xhigh unavailable)&quot;,
+  &quot;reviewer_reasoning&quot;: &quot;default-subagent-reasoning (xhigh not selectable)&quot;,
+  &quot;generated_at&quot;: &quot;2026-11-29T12:14:28Z&quot;,
+  &quot;details&quot;: {
+    &quot;attack_agent_id&quot;: &quot;ses_dd8c56e58ffelPgld1IyjuphqZ&quot;,
+    &quot;defense_agent_id&quot;: &quot;ses_dd8c42b47ffe7qfIze16J8m8f9&quot;,
+    &quot;attack_memo&quot;: &quot;**Reject.** The paper&#x27;s only contribution — a \&quot;protocol-dependent ordering\&quot; in which fine-tuning flips CLIP ahead of ResNet-18 — is never shown under one like-for-like comparison; it is assembled from arms using incompatible baselines and dissolves under the paper&#x27;s own controls. The headline claim (Abstract; Finding 1, line 70) is that fine-tuned CLIP \&quot;leads at K=1/2/5.\&quot; But Limitation 10 concedes the winning ResNet configuration sits at its grid boundary with validation accuracy still rising (lines 671, 949) — exactly the \&quot;under-tuned baseline\&quot; defect the paper invokes to dismiss its own legacy result (lines 72, 350). Widen the learning-rate range and the K=10 LAION margin collapses to +2.6 pp, p=0.251, while the K≥5 margins become \&quot;upper bounds on the true gap\&quot; (line 358). Generalization then replicates a different experiment: RQ3(ii) claims the pattern \&quot;recurs on two further crops\&quot; (line 501), yet the matched fine-tuning arm carrying the tobacco claim is explicitly not replicated (Limitation 8, line 667); only the frozen-probe arm is, against a single-config ResNet (Tables 2–3, lines 457, 482), with the matched runs excluded for using another split (line 957) — and the paper itself shows this baseline choice flips the K=1 direction on tobacco (line 503). The remaining full-data pillar is below the detection limit on 138 images (lines 210–212, 411) and its CV folds are 80%-overlapping and \&quot;descriptive\&quot; (line 420). Remove the mismatched baselines and the advertised effect is ties and non-significant gaps on an underpowered test set. No such ordering is demonstrated.&quot;,
+    &quot;decomposed_points&quot;: [
+      {
+        &quot;id&quot;: &quot;P_1&quot;,
+        &quot;label&quot;: &quot;No single like-for-like comparison&quot;,
+        &quot;attack_claim&quot;: &quot;Headline ordering assembled from incompatible baselines; never shown in one like-for-like comparison.&quot;,
+        &quot;verdict&quot;: &quot;partially_answered&quot;,
+        &quot;evidence&quot;: &quot;probe-protocol.tex:200,311-313,358,70 — same 9-config grid/seed-paired support, 14/16 survive extended-LR; but :200 concedes grids not equally well tuned.&quot;,
+        &quot;severity_if_unresolved&quot;: &quot;critical&quot;,
+        &quot;recommended_fix&quot;: &quot;Present one primary table with identical validated tuning budget and headline contrast only there.&quot;
+      },
+      {
+        &quot;id&quot;: &quot;P_2&quot;,
+        &quot;label&quot;: &quot;Boundary ResNet = under-tuning defect&quot;,
+        &quot;attack_claim&quot;: &quot;Winning ResNet at grid boundary with val still rising is the under-tuning defect used to dismiss legacy.&quot;,
+        &quot;verdict&quot;: &quot;partially_answered&quot;,
+        &quot;evidence&quot;: &quot;probe-protocol.tex:671,949,72,350,358 — conceded; extension keeps K=1/2 winners and K=5 significant; K&gt;=5 original margins upper bounds.&quot;,
+        &quot;severity_if_unresolved&quot;: &quot;major&quot;,
+        &quot;recommended_fix&quot;: &quot;Make extended-LR grid the primary protocol and report headline from it alone.&quot;
+      },
+      {
+        &quot;id&quot;: &quot;P_3&quot;,
+        &quot;label&quot;: &quot;Widening LR collapses K=10 / upper bounds&quot;,
+        &quot;attack_claim&quot;: &quot;Width extension collapses K=10 LAION to +2.6pp p=0.251; K&gt;=5 become upper bounds.&quot;,
+        &quot;verdict&quot;: &quot;partially_answered&quot;,
+        &quot;evidence&quot;: &quot;probe-protocol.tex:358,70,678 — fully disclosed; narrowed to K=1/2/5; fresh K=5 +7.8/+9.0 Holm-significant.&quot;,
+        &quot;severity_if_unresolved&quot;: &quot;major&quot;,
+        &quot;recommended_fix&quot;: &quot;State K=10 as no demonstrated LAION lead in abstract; label K=5 as resting on 15-config extension.&quot;
+      },
+      {
+        &quot;id&quot;: &quot;P_4&quot;,
+        &quot;label&quot;: &quot;Generalization replicates different experiment&quot;,
+        &quot;attack_claim&quot;: &quot;RQ3 claims cross-crop recurrence but matched fine-tune arm not replicated; frozen-probe only vs single-config.&quot;,
+        &quot;verdict&quot;: &quot;partially_answered&quot;,
+        &quot;evidence&quot;: &quot;probe-protocol.tex:76,501,667,457,482,957,503 — all conceded; intentional scope; no cross-crop replication of headline.&quot;,
+        &quot;severity_if_unresolved&quot;: &quot;major&quot;,
+        &quot;recommended_fix&quot;: &quot;Retitle RQ3(ii) frozen-probe-only; state in abstract headline not tested outside tobacco.&quot;
+      },
+      {
+        &quot;id&quot;: &quot;P_5&quot;,
+        &quot;label&quot;: &quot;Full-data pillar below detection limit&quot;,
+        &quot;attack_claim&quot;: &quot;Full-data gap below 138-image detection limit; CV folds 80%-overlapping and descriptive.&quot;,
+        &quot;verdict&quot;: &quot;partially_answered&quot;,
+        &quot;evidence&quot;: &quot;probe-protocol.tex:210,212,411,420,222,678 — fully disclosed; paper declines to rest conclusions on full data; &#x27;pillar&#x27; framing contradicted by text.&quot;,
+        &quot;severity_if_unresolved&quot;: &quot;minor&quot;,
+        &quot;recommended_fix&quot;: &quot;Remove full-data from load-bearing summary; keep as scoped robustness only.&quot;
+      },
+      {
+        &quot;id&quot;: &quot;P_6&quot;,
+        &quot;label&quot;: &quot;Net effect = ties on underpowered set&quot;,
+        &quot;attack_claim&quot;: &quot;Remove mismatched baselines and effect reduces to ties/non-significant gaps on underpowered test set.&quot;,
+        &quot;verdict&quot;: &quot;partially_answered&quot;,
+        &quot;evidence&quot;: &quot;probe-protocol.tex:358,212,72,350 — 14/16 survivors, K=5 +7.8/+9.0 Holm; detection limit ~2.1pp; blanket &#x27;all ties&#x27; refuted but cross-crop/full-data collapse.&quot;,
+        &quot;severity_if_unresolved&quot;: &quot;critical&quot;,
+        &quot;recommended_fix&quot;: &quot;Restrict advertised effect to contrasts surviving conservative extended-LR control with exact CIs in abstract.&quot;
+      }
+    ],
+    &quot;counts&quot;: {
+      &quot;answered_by_current_text&quot;: 0,
+      &quot;partially_answered&quot;: 6,
+      &quot;still_unresolved&quot;: 0
+    },
+    &quot;net_assessment&quot;: &quot;A senior area chair would find the attack substantively damaging but not fatal. The current text is unusually transparent: it concedes essentially every factual sub-claim (grid boundary, K=10 collapse, frozen-probe-only generalization, underpowered full data) and systematically narrows the claims to match. What survives is a single, narrow contribution — a seed-paired fine-tuned CLIP lead at K=1/2/5 on one 138-image test set, with the K&gt;=5 evidence resting on an exploratory 15-config ResNet extension rather than the matched grid, and no cross-crop or full-data replication of the headline. Because every one of the six points is only partially answered, the paper survives the attack only in a much weaker form than its Abstract advertises; the &#x27;protocol-dependent ordering&#x27; is demonstrated narrowly, not broadly. The paper would likely be read as a careful, well-scoped negative/boundary result rather than the general ordering claim the title and Abstract currently imply.&quot;,
+    &quot;top_action_items&quot;: [
+      &quot;Re-anchor Abstract and Finding 1 on conservative extended-LR control alone — report only Holm-significant contrasts (K=1/2/5, DFN K=10) with effect sizes/CIs; drop unqualified &#x27;leads at K=1/2/5&#x27;.&quot;,
+      &quot;State explicitly in Abstract and RQ3(ii) that matched fine-tuning arm was not replicated cross-crop and generalization is frozen-probe-only against single-config baseline.&quot;,
+      &quot;Remove full-data evidence from load-bearing summary; present solely as scoped robustness with no ordering/deployment inference.&quot;
+    ]
+  }
+}</code></pre></details>
+
+<footer class="aris-footer">
+  Generated by <a href="https://github.com/wanshuiyin/Auto-claude-code-research-in-sleep/blob/main/skills/render-html/SKILL.md">ARIS <code>/render-html</code></a> ·
+  source path <code>manuscript/KILL_ARGUMENT.md</code> ·
+  SHA256 <code>14af8cdb4a8c</code> ·
+  generated at 2026-11-29 14:51 UTC.
+  This is a generated view — edit the source Markdown, then re-render.
+</footer>
+</main>
+
+</div>
+</body>
+</html>

@@ -1,5 +1,5 @@
-- Zero-shot CLIP falls below majority-class baselines on two tobacco datasets.
+- Zero-shot CLIP is at or below baseline on TPDD; on TLD DFN-CLIP modestly exceeds (24.6\% vs 19.0\%) while LAION-2B does not.
 - With C selected on validation (15 seeds), LAION-2B K=1/2 is a tie; DFN-CLIP trails.
-- Under matched fine-tuning budgets, fine-tuned CLIP leads ResNet-18 at every K.
+- Matched fine-tuning: CLIP leads ResNet-18 at K=1/2/5 and (DFN) K=10.
 - Validation-selected regularization improves frozen CLIP probes on tobacco.
 - ResNet-18 holds a small, sign-stable full-data edge under 5-fold cross-validation.

@@ -1,0 +1,100 @@
+{
+  "date": "2026-12-02",
+  "purpose": "ResNet-18 fine-tuning on grouped split (Round 3 P2)",
+  "gpu": "NVIDIA GeForce RTX 4070 Ti",
+  "torch": "2.4.1+cu121",
+  "arch": "ResNetBaseline (ResNet-18 + MLP head, ImageNet-pretrained)",
+  "split": {
+    "train": 1415,
+    "val": 83,
+    "test": 73
+  },
+  "protocol": {
+    "optimizer": "AdamW",
+    "weight_decay": 0.01,
+    "scheduler": "CosineAnnealingLR (per-epoch)",
+    "grad_clip": 1.0,
+    "batch": 32,
+    "val_every": 10,
+    "num_workers": 4,
+    "grid": [
+      {
+        "lr": 0.0003,
+        "epochs": 30
+      },
+      {
+        "lr": 0.0003,
+        "epochs": 100
+      },
+      {
+        "lr": 0.0003,
+        "epochs": 300
+      },
+      {
+        "lr": 0.001,
+        "epochs": 30
+      },
+      {
+        "lr": 0.001,
+        "epochs": 100
+      },
+      {
+        "lr": 0.001,
+        "epochs": 300
+      },
+      {
+        "lr": 0.003,
+        "epochs": 30
+      },
+      {
+        "lr": 0.003,
+        "epochs": 100
+      },
+      {
+        "lr": 0.003,
+        "epochs": 300
+      }
+    ]
+  },
+  "config_scores": {
+    "lr=0.0003,ep=30": 0.9639,
+    "lr=0.0003,ep=100": 0.9277,
+    "lr=0.0003,ep=300": 0.9558,
+    "lr=0.001,ep=30": 0.9277,
+    "lr=0.001,ep=100": 0.9317,
+    "lr=0.001,ep=300": 0.9438,
+    "lr=0.003,ep=30": 0.7871,
+    "lr=0.003,ep=100": 0.9157,
+    "lr=0.003,ep=300": 0.9317
+  },
+  "best_config": "lr=0.0003,ep=30",
+  "stage2": {
+    "mean_acc": 0.9306,
+    "sd": 0.0197,
+    "n_seeds": 15,
+    "per_seed": [
+      0.9452,
+      0.9315,
+      0.9315,
+      0.9452,
+      0.9315,
+      0.9452,
+      0.8767,
+      0.9315,
+      0.9452,
+      0.9452,
+      0.9452,
+      0.9178,
+      0.9178,
+      0.9452,
+      0.9041
+    ]
+  },
+  "comparison": {
+    "clip_probe_C1": 0.7534,
+    "clip_probe_bestC": 0.8904,
+    "resnet_finetuned": 0.9306,
+    "resnet_minus_clip_bestC_pp": 4.0
+  },
+  "elapsed_sec": 11525.9
+}

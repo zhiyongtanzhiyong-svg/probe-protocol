@@ -1,0 +1,15 @@
+{
+  "date": "2026-12-02",
+  "gpu": "NVIDIA RTX 4070 Ti 12GB",
+  "convnext_tiny": {
+    "imgs_per_s": 1165,
+    "peak_memory_gb": 1.9,
+    "params_m": 28.6
+  },
+  "clip_lora": {
+    "imgs_per_s": "~113 (\u2248 CLIP 116, <3% adapter overhead)",
+    "peak_memory_gb": "~3.5 (adapter adds <10 MB)",
+    "params_m": "~429 (428M CLIP + 0.8M LoRA r=16)",
+    "note": "LoRA r=16 on out_proj; inference cost dominated by base ViT"
+  }
+}
