@@ -178,7 +178,7 @@ All four deltas are below the 15-seed detection limit. The head type is not a ma
 | M4 | Dataset quality/licensing | ✅ Already disclosed in provenance section (L141, L152) |
 | M5 | Reproducibility claim overstated | ✅ **Fixed** (commit `c507b42`): Data Availability now points to `work` branch as authoritative |
 | M6 | Argument exceeds evidence | ✅ Already fixed (commit `7cdf8ed`: "changes ordering" → "narrows gap without reversing") |
-| M7 | Missing SCOLD/LP-FT comparisons | ⏳ SCOLD/Tip-Adapter/WiSE-FT require GPU; LP-FT already in related work |
+| M7 | Missing comparisons (SCOLD, Tip-Adapter, WiSE-FT) | ✅ **WiSE-FT done** (commit pending): K=5 ensemble 76.0% ≈ fine-tuned 76.2%, α=0.26, 12/15 seeds α=0 → CLIP lead is fine-tuning quality, not ensemble. SCOLD/Tip-Adapter blocked (HF Hub / implementation). |
 
 ---
 
