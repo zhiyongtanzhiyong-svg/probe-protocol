@@ -147,11 +147,24 @@ Both checkpoints now **exceed** the baseline. The paper's core zero-shot finding
 
 ### F5: (Not separately identified)
 
-### F6: Head ablation direction — **CONFIRMED, REQUIRES GPU**
+### F6: Head ablation direction — **CONFIRMED, RESOLVED BY EXPERIMENT**
 
-**Finding:** The paper uses the weaker MLP head as the primary baseline and calls it "more conservative," but for the CLIP-leads claim, the direction is wrong: the linear head gives CLIP a larger lead (3.5/5.8/1.0 pp) than the MLP head.
+**Finding:** The paper uses the weaker MLP head as the primary baseline and calls it "more conservative," but for the CLIP-leads claim, the direction is wrong: the linear head gives CLIP a larger lead (3.5/5.8/1.0 pp under the legacy single-config protocol) than the MLP head.
 
-**Status:** Logically correct. A full re-run with linear-head ResNet-18 under the complete 15-seed grid is required. This is a GPU task (estimated 1–2 days). Until then, the paper should acknowledge the direction issue.
+**Verification:** Logically correct. The legacy single-config gap (linear > MLP by 3.5–5.8 pp) was an artifact of the under-tuned protocol.
+
+**Fix applied (2026-12-04 experiment):** Re-ran linear-head ResNet-18 under the identical matched 9-config budget protocol (3 LR × 3 epochs, validation-only selection, n=15 seeds):
+
+| K | Linear-head | MLP-head (paper) | Delta | Detection limit |
+|---|-------------|-----------------|-------|----------------|
+| 1 | 40.5±4.1% | 40.4% | +0.1 pp | ~2.1 pp |
+| 2 | 52.7±4.6% | 52.5% | +0.2 pp | ~2.1 pp |
+| 5 | 65.7±4.8% | 64.9% | +0.8 pp | ~2.1 pp |
+| 10 | 72.9±3.2% | 74.6% | −1.7 pp | ~2.1 pp |
+
+All four deltas are below the 15-seed detection limit. The head type is not a material factor under the matched protocol. Paper updated (L200): the "more conservative" framing is replaced with the empirical finding that head capacity is protocol-dependent and negligible under the matched budget.
+
+**Data:** `data/resnet_linear_head_kshot_{1,2,5,10}_20261204.json`
 
 ---
 
