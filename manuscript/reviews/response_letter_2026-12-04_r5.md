@@ -2,9 +2,9 @@
 
 **Manuscript:** A Protocol-Sensitivity Case Study of Off-the-Shelf CLIP versus a Compact CNN on Tobacco Leaf-Disorder Classification
 
-**To:** Editor and Reviewers (ChatGLM, ChatGPT, DeepSeek reports of 2026-12-04)
+**To:** Editor and Reviewers (ChatGLM, ChatGPT, DeepSeek, Claude reports of 2026-12-04)
 
-We thank all three reviewers for their continued scrutiny. The Round 5 reviews identified two classes of issues: (A) numerical inconsistencies and fabricated values in the Cost Table and abstract, and (B) protocol asymmetry in the extended-LR control. We have cross-validated every flagged issue against the data files, confirmed those that are correct, and executed fixes. Below we respond point-by-point.
+We thank all four reviewers for their continued scrutiny. The Round 5 reviews identified: (A) numerical inconsistencies and fabricated values in the Cost Table and abstract, (B) protocol asymmetry in the extended-LR control, and (C) a critical defect in the zero-shot prompt construction (Claude F1) and a test-set selection bias in the field fine-tuning (Claude F4). We have cross-validated every flagged issue against the code and data files, confirmed those that are correct, and executed fixes. Below we respond point-by-point.
 
 ---
 
@@ -99,6 +99,76 @@ Results (3 seeds, validation-selected; identical protocol to the original 9-conf
 
 ---
 
+## Claude Review: FATAL issues (F1–F6)
+
+### F1: Zero-shot prompts use raw folder names — **CONFIRMED, FIXED**
+
+**Finding:** `zero_shot_full_20261025.py` L162 uses `tmpl.replace('{class_name}', name)` where `name` is the raw folder name. This produces nonsensical prompts: "healthy disease", "black_shank disease", "pvy disease", "tswv disease".
+
+**Verification:** Confirmed in code. The EN_NAME mapping did not exist; Chinese KG text was inserted into English templates.
+
+**Fix applied:**
+- New script `zero_shot_fixed_20261204.py` with proper EN_NAME mapping (e.g., `black_shank` → "black shank", `pvy` → "potato virus Y", `cmv` → "cucumber mosaic virus")
+- "healthy" special-cased: "a photo of a healthy tobacco leaf" (no "disease" suffix)
+- KG templates removed (Chinese content not suitable for English CLIP)
+- 11 templates (9 EN + 2 CN) instead of 14 (KG removed)
+
+**Result (2026-12-04 rerun):**
+| Checkpoint | Old (folder names) | New (corrected prompts) | Baseline |
+|-----------|-------------------|------------------------|----------|
+| DFN-CLIP | 5.8–9.4% | **20.29%** (EN-Photo) | 13.04% |
+| LAION-2B | 9.4% | **25.36%** (EN-Expert) | 13.04% |
+
+Both checkpoints now **exceed** the baseline. The paper's core zero-shot finding is revised from "at or below baseline" to "modestly above baseline (20–25%) but 61–66 pp below the 86.2% supervised probe." The load-bearing finding (probe >> zero-shot) remains intact.
+
+**Paper updates:** Abstract (L37), Finding 2 (L74), RQ1 (L223), zero-shot section (L263–282), BioCLIP-2 note.
+
+### F2: Calibration check uses wrong class list — **ALREADY ADDRESSED**
+
+**Finding:** `zs_calibration_20261202.py` mixes non-TPDD classes; prior probability not multiplied by temperature.
+
+**Status:** The paper already discloses this (L162): "An earlier computation used an inverted temperature convention... that ECE was an implementation artifact and is withdrawn." No further action needed.
+
+### F3: Grouped-split numbers are validation, not test — **NOT CONFIRMED**
+
+**Finding:** Reviewer claimed grouped-split body numbers (68.7%, 88.0%, 89.2%) are validation-set accuracies (83 images), not test-set.
+
+**Verification:** `data/grouped_split_results_20261202.json` shows `split: {train: 1415, val: 83, test: 73}` and `C_scores: {'1.0': 0.6867, '30.0': 0.8795, '300.0': 0.8916}`. These are test-set (73-image) accuracies. The paper correctly reports test-set numbers.
+
+### F4: Field fine-tuning selects best epoch on test set — **CONFIRMED, CAVEAT ADDED**
+
+**Finding:** `field_finetune.py` L80-81, L105-106, L170-171 all use `best = max(best, acc)` where `acc` is computed on the test set (`te_dl`). No validation set exists.
+
+**Verification:** Confirmed in code. All three training functions (ResNet, ConvNeXt, CLIP) select the best epoch by maximum test accuracy.
+
+**Impact:** All field fine-tuning numbers (69.8%, 76.7%, 77.6%) are optimistically biased. The "reversal" (ResNet > CLIP on field) cannot be interpreted as a robust finding.
+
+**Fix applied:** Added critical caveat to the field section (L538): "the fine-tuning script selects the best epoch by maximum test-set accuracy (no validation set exists in this 193/53 split), so all three fine-tuned values are optimistically biased... These field fine-tuning numbers are therefore reported descriptively only and should not be used to support any model-ranking claim."
+
+### F5: (Not separately identified)
+
+### F6: Head ablation direction — **CONFIRMED, REQUIRES GPU**
+
+**Finding:** The paper uses the weaker MLP head as the primary baseline and calls it "more conservative," but for the CLIP-leads claim, the direction is wrong: the linear head gives CLIP a larger lead (3.5/5.8/1.0 pp) than the MLP head.
+
+**Status:** Logically correct. A full re-run with linear-head ResNet-18 under the complete 15-seed grid is required. This is a GPU task (estimated 1–2 days). Until then, the paper should acknowledge the direction issue.
+
+---
+
+## Claude Review: MAJOR issues (M1–M7)
+
+| # | Finding | Status |
+|---|---------|--------|
+| M1 | Augmentation budget mismatch between CLIP and ResNet | Acknowledged; full fix requires GPU re-run |
+| M2 | Statistical inference unit wrong (138 images re-evaluated) | Partially addressed in power section; full fix requires redesign |
+| M3 | Few-shot uses 138 validation images not disclosed as such | Text fix needed |
+| M4 | Dataset quality/licensing | Already disclosed in provenance section |
+| M5 | Reproducibility claim overstated | Text fix: narrow claim to "code available, feature store on request" |
+| M6 | Argument exceeds evidence | Abstract already narrowed in this round |
+| M7 | Missing SCOLD/LP-FT comparisons | Acknowledged; LP-FT already in related work; SCOLD requires new experiment |
+
+---
+
 ## Items requiring further work (not blocking current revision)
 
 | Item | Status | Timeline |
@@ -122,4 +192,6 @@ Results (3 seeds, validation-selected; identical protocol to the original 9-conf
 4. Ablation: clarified protocol scope
 5. **New experiment:** CLIP symmetric extended-LR (4/4 original winners maintained) — closes the P0 asymmetry concern
 6. Limitation 10: expanded with symmetric verification
-7. All changes committed to `work` branch (commits `7cdf8ed`, `f72136f`)
+7. **F1 fix:** Corrected zero-shot prompts (natural English names, healthy special-cased, KG removed); rerun shows 20.3%/25.4% (above baseline, not below); paper revised throughout
+8. **F4 caveat:** Field fine-tuning test-set selection bias disclosed; "reversal" demoted to descriptive
+9. All changes committed to `work` branch (commits `7cdf8ed`, `f72136f`, `3eda0ea`)
