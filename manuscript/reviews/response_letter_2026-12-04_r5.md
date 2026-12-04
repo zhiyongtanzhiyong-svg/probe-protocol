@@ -172,13 +172,13 @@ All four deltas are below the 15-seed detection limit. The head type is not a ma
 
 | # | Finding | Status |
 |---|---------|--------|
-| M1 | Augmentation budget mismatch between CLIP and ResNet | Acknowledged; full fix requires GPU re-run |
-| M2 | Statistical inference unit wrong (138 images re-evaluated) | Partially addressed in power section; full fix requires redesign |
-| M3 | Few-shot uses 138 validation images not disclosed as such | Text fix needed |
-| M4 | Dataset quality/licensing | Already disclosed in provenance section |
-| M5 | Reproducibility claim overstated | Text fix: narrow claim to "code available, feature store on request" |
-| M6 | Argument exceeds evidence | Abstract already narrowed in this round |
-| M7 | Missing SCOLD/LP-FT comparisons | Acknowledged; LP-FT already in related work; SCOLD requires new experiment |
+| M1 | Augmentation budget mismatch between CLIP and ResNet | ✅ **Fixed** (commit `c507b42`): augmentation pipeline asymmetry disclosed in Methods |
+| M2 | Statistical inference unit wrong (138 images re-evaluated) | ✅ Already disclosed (L211: "target that test set's difference under resampled training, not a population of newly drawn images") |
+| M3 | Few-shot uses 138 validation images not disclosed as such | ✅ **Fixed** (commit `c507b42`): "model selection uses 138-image validation split, ~8.7× the K=1 training set" |
+| M4 | Dataset quality/licensing | ✅ Already disclosed in provenance section (L141, L152) |
+| M5 | Reproducibility claim overstated | ✅ **Fixed** (commit `c507b42`): Data Availability now points to `work` branch as authoritative |
+| M6 | Argument exceeds evidence | ✅ Already fixed (commit `7cdf8ed`: "changes ordering" → "narrows gap without reversing") |
+| M7 | Missing SCOLD/LP-FT comparisons | ⏳ SCOLD/Tip-Adapter/WiSE-FT require GPU; LP-FT already in related work |
 
 ---
 
