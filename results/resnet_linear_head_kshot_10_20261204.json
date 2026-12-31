@@ -1,0 +1,51 @@
+{
+  "K": 10,
+  "head": "linear (nn.Linear(512, 16))",
+  "backbone": "ResNet-18 (ImageNet-pretrained)",
+  "protocol": "matched 9-config budget (3 LR x 3 epochs), 15 seeds",
+  "stage1_val_scores": {
+    "lr=0.0003,ep=30": 76.09,
+    "lr=0.0003,ep=100": 79.23,
+    "lr=0.0003,ep=300": 77.78,
+    "lr=0.001,ep=30": 58.21,
+    "lr=0.001,ep=100": 68.12,
+    "lr=0.001,ep=300": 72.95,
+    "lr=0.003,ep=30": 47.1,
+    "lr=0.003,ep=100": 60.39,
+    "lr=0.003,ep=300": 66.67
+  },
+  "stage1_test_scores": {
+    "lr=0.0003,ep=30": 72.71,
+    "lr=0.0003,ep=100": 73.67,
+    "lr=0.0003,ep=300": 73.19,
+    "lr=0.001,ep=30": 62.08,
+    "lr=0.001,ep=100": 63.29,
+    "lr=0.001,ep=300": 65.46,
+    "lr=0.003,ep=30": 45.65,
+    "lr=0.003,ep=100": 58.45,
+    "lr=0.003,ep=300": 58.7
+  },
+  "winner": "lr=0.0003,ep=100",
+  "stage2_mean_pct": 72.9,
+  "stage2_std_pct": 3.2,
+  "per_seed_test_acc_pct": [
+    74.6,
+    72.5,
+    73.2,
+    68.8,
+    71.0,
+    75.4,
+    76.8,
+    68.8,
+    71.7,
+    67.4,
+    76.8,
+    76.8,
+    76.1,
+    74.6,
+    69.6
+  ],
+  "n_seeds": 15,
+  "elapsed_s": 4397.0,
+  "note": "F6 fix: linear head instead of MLP head. Protocol identical to resnet_kshot_matched_budget.py."
+}

@@ -1,0 +1,133 @@
+{
+  "date": "2026-12-06",
+  "purpose": "Forensics: identify driver of two mirrored t-SNE blobs",
+  "features": "data/canonical_clip_features_dfn.npz (test, L2-normalised)",
+  "tsne_params": {
+    "perplexity": 30,
+    "init": "pca",
+    "random_state": 42,
+    "max_iter": 1000
+  },
+  "n_test": 138,
+  "split": {
+    "n_left": 69,
+    "n_right": 69,
+    "left_x1_range": [
+      -8.529547691345215,
+      1.783106803894043
+    ],
+    "right_x1_range": [
+      1.863126516342163,
+      7.528192520141602
+    ]
+  },
+  "tv6": {
+    "n_tv6_total": 67,
+    "tv6_frac_left": 0.029,
+    "tv6_frac_right": 0.942,
+    "tv6_count_left": 2,
+    "tv6_count_right": 65,
+    "x1_mean_tv3": -3.212,
+    "x1_mean_tv6": 4.549,
+    "point_biserial_r": 0.843
+  },
+  "per_class_split": {
+    "anthracnose": {
+      "n": 1,
+      "left": 1,
+      "right": 0,
+      "tv6": 0
+    },
+    "black_shank": {
+      "n": 1,
+      "left": 1,
+      "right": 0,
+      "tv6": 0
+    },
+    "brown_spot": {
+      "n": 10,
+      "left": 5,
+      "right": 5,
+      "tv6": 5
+    },
+    "cmv": {
+      "n": 10,
+      "left": 5,
+      "right": 5,
+      "tv6": 5
+    },
+    "frog_eye": {
+      "n": 10,
+      "left": 6,
+      "right": 4,
+      "tv6": 5
+    },
+    "genetic_abnormality": {
+      "n": 1,
+      "left": 1,
+      "right": 0,
+      "tv6": 0
+    },
+    "healthy": {
+      "n": 10,
+      "left": 1,
+      "right": 9,
+      "tv6": 5
+    },
+    "nematodes": {
+      "n": 8,
+      "left": 4,
+      "right": 4,
+      "tv6": 4
+    },
+    "potato_tuber_moth": {
+      "n": 10,
+      "left": 5,
+      "right": 5,
+      "tv6": 5
+    },
+    "pvy": {
+      "n": 8,
+      "left": 4,
+      "right": 4,
+      "tv6": 4
+    },
+    "sunscald": {
+      "n": 14,
+      "left": 7,
+      "right": 7,
+      "tv6": 7
+    },
+    "target_spot": {
+      "n": 10,
+      "left": 5,
+      "right": 5,
+      "tv6": 5
+    },
+    "tmv": {
+      "n": 14,
+      "left": 7,
+      "right": 7,
+      "tv6": 7
+    },
+    "tswv": {
+      "n": 1,
+      "left": 1,
+      "right": 0,
+      "tv6": 0
+    },
+    "weather_fleck": {
+      "n": 12,
+      "left": 6,
+      "right": 6,
+      "tv6": 6
+    },
+    "wildfire": {
+      "n": 18,
+      "left": 10,
+      "right": 8,
+      "tv6": 9
+    }
+  },
+  "conclusion": "The two blobs are driven by capture view type: TV3 whole-leaf images form the left blob, TV6 leaf crops the right blob. Class membership does not drive the split (most classes appear in both blobs roughly equally). This is the same source-leaf/view confound, visible in feature space."
+}

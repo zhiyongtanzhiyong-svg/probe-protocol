@@ -1,0 +1,129 @@
+{
+  "date": "2026-12-05",
+  "purpose": "source-leaf-grouped 5-fold CV with CORRECTED grouping key (class, IMG#)",
+  "grouping_key": "(label, IMG_NNNN) from filename; TV prefix excluded; synthetics travel with base photo",
+  "n_images": 1571,
+  "n_groups": 782,
+  "n_folds": 5,
+  "seed": 42,
+  "zero_crossing_assertion": "passed (no group crosses fit/test or val/test in any fold)",
+  "dfn_clip_probe": {
+    "per_fold_test_acc": [
+      0.8482,
+      0.7929,
+      0.8511,
+      0.8459,
+      0.8462
+    ],
+    "mean_test_acc": 0.8369,
+    "sd_test_acc": 0.0247,
+    "per_fold_test_acc_c1": [
+      0.6898,
+      0.6893,
+      0.6413,
+      0.6761,
+      0.7244
+    ],
+    "mean_test_acc_c1": 0.6842,
+    "sd_test_acc_c1": 0.0299,
+    "folds": [
+      {
+        "fold": 0,
+        "best_C": 100.0,
+        "test_acc": 0.8482,
+        "test_acc_c1": 0.6898,
+        "c_val_scores": {
+          "0.01": 0.1833,
+          "0.1": 0.275,
+          "1.0": 0.6875,
+          "3.0": 0.7667,
+          "10.0": 0.8125,
+          "30.0": 0.8333,
+          "100.0": 0.8417,
+          "300.0": 0.8375
+        },
+        "n_fit": 1028,
+        "n_val": 240,
+        "n_test": 303
+      },
+      {
+        "fold": 1,
+        "best_C": 100.0,
+        "test_acc": 0.7929,
+        "test_acc_c1": 0.6893,
+        "c_val_scores": {
+          "0.01": 0.1149,
+          "0.1": 0.2414,
+          "1.0": 0.728,
+          "3.0": 0.8008,
+          "10.0": 0.8506,
+          "30.0": 0.8621,
+          "100.0": 0.8697,
+          "300.0": 0.8621
+        },
+        "n_fit": 1001,
+        "n_val": 261,
+        "n_test": 309
+      },
+      {
+        "fold": 2,
+        "best_C": 300.0,
+        "test_acc": 0.8511,
+        "test_acc_c1": 0.6413,
+        "c_val_scores": {
+          "0.01": 0.097,
+          "0.1": 0.1978,
+          "1.0": 0.6082,
+          "3.0": 0.7164,
+          "10.0": 0.8097,
+          "30.0": 0.8396,
+          "100.0": 0.8396,
+          "300.0": 0.8507
+        },
+        "n_fit": 974,
+        "n_val": 268,
+        "n_test": 329
+      },
+      {
+        "fold": 3,
+        "best_C": 300.0,
+        "test_acc": 0.8459,
+        "test_acc_c1": 0.6761,
+        "c_val_scores": {
+          "0.01": 0.1149,
+          "0.1": 0.1992,
+          "1.0": 0.6628,
+          "3.0": 0.7586,
+          "10.0": 0.7893,
+          "30.0": 0.8161,
+          "100.0": 0.8238,
+          "300.0": 0.8276
+        },
+        "n_fit": 992,
+        "n_val": 261,
+        "n_test": 318
+      },
+      {
+        "fold": 4,
+        "best_C": 300.0,
+        "test_acc": 0.8462,
+        "test_acc_c1": 0.7244,
+        "c_val_scores": {
+          "0.01": 0.1382,
+          "0.1": 0.2561,
+          "1.0": 0.6992,
+          "3.0": 0.7724,
+          "10.0": 0.8089,
+          "30.0": 0.813,
+          "100.0": 0.8293,
+          "300.0": 0.8333
+        },
+        "n_fit": 1013,
+        "n_val": 246,
+        "n_test": 312
+      }
+    ]
+  },
+  "note": "LAION-2B probe and fine-tuned ResNet-18 arms run separately (resnet_grouped5fold_20261205.py); LAION val features require extraction.",
+  "elapsed_s": 320.1
+}

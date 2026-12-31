@@ -1,0 +1,16 @@
+{
+  "canary": true,
+  "arm": "vitl_supervised",
+  "arch": "torchvision vit_l_16 (ImageNet-1k supervised) full FT + 16-class head",
+  "K": 1,
+  "config": {
+    "lr": 1e-05,
+    "epochs": 30
+  },
+  "seed": 0,
+  "best_val": 0.4638,
+  "test": 0.4565,
+  "elapsed_s": 12.0,
+  "torch": "2.4.1+cu121",
+  "gpu": "NVIDIA GeForce RTX 4070 Ti"
+}

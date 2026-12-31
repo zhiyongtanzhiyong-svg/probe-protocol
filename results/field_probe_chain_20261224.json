@@ -1,0 +1,54 @@
+{
+ "design": "pre-specified 6-label mapping; validation-selected-C probes on frozen TPDD features; field subset never used for TPDD development; exploratory, probe arms only; no source-leaf grouping on field images",
+ "field_subset_n": 139,
+ "field_majority_class": [
+  6,
+  94
+ ],
+ "field_majority_acc": 0.6763,
+ "arms": {
+  "dfn_clip": {
+   "C_selected": 30,
+   "tpdd_val_acc6": 0.9714,
+   "tpdd_test_acc6": 0.9444,
+   "field_acc": 0.8345
+  },
+  "laion_clip": {
+   "C_selected": 10,
+   "tpdd_val_acc6": 0.9714,
+   "tpdd_test_acc6": 0.9815,
+   "field_acc": 0.5683
+  },
+  "resnet18": {
+   "C_selected": 30,
+   "tpdd_val_acc6": 0.9238,
+   "tpdd_test_acc6": 0.9074,
+   "field_acc": 0.5324
+  }
+ },
+ "pairwise_mcnemar_field": {
+  "dfn_clip_vs_laion_clip": {
+   "b": 43,
+   "c": 6,
+   "exact_p": 5.72777e-08
+  },
+  "dfn_clip_vs_resnet18": {
+   "b": 47,
+   "c": 5,
+   "exact_p": 1.28482e-09
+  },
+  "laion_clip_vs_resnet18": {
+   "b": 20,
+   "c": 15,
+   "exact_p": 0.49956
+  }
+ },
+ "per_class_field_support": {
+  "anthracnose": 9,
+  "black_shank": 8,
+  "frog_eye": 6,
+  "healthy": 94,
+  "tmv": 15,
+  "wildfire": 7
+ }
+}

@@ -1,0 +1,3516 @@
+{
+ "date": "2026-12-27",
+ "corrected": "2026-12-29",
+ "correction_note": "Fold-role recording fixed the 2026-12-27 run stamped every synthetic file with fold 4's role (a single-entry dict overwritten across folds), so the old field in_grouped_val_or_test_any_fold=66 was fold-4-local (32 val + 34 test), not a five-fold aggregate. Replaced by per-fold roles in per_file, per-fold synthetic side counts, and cross-set candidate-pair counts. Grouping logic, seed, and manifest fidelity assertions are unchanged.",
+ "purpose": "Synthetic-file provenance reconciliation: actual match results under the (class, IMG-number) group key, vs the design claim that synthetics travel with the base photograph.",
+ "script": "scripts/analysis/synthetic_provenance_reconciliation_20261227.py",
+ "grouping_logic": "EXACT copy of grouped5fold_probe_20261205.py get_group_key + StratifiedGroupKFold(5, shuffle=True, random_state=42) + per-fold 20% validation groups (RandomState(42+fold)); faithfulness verified against data/grouped5fold_manifest_20261205.json (782 groups; per-fold n_fit/n_val/n_test all match).",
+ "totals": {
+  "n_images": 1571,
+  "n_groups": 782,
+  "n_synthetics": 173,
+  "n_aug": 99,
+  "n_paste": 74
+ },
+ "by_type": {
+  "aug|base_img": 82,
+  "aug|matched": 83,
+  "aug|no_img(fallback singleton key)": 17,
+  "aug|synth_only": 16,
+  "aug|total": 99,
+  "paste|donor_img(tv-only host)": 44,
+  "paste|host_img": 30,
+  "paste|matched": 34,
+  "paste|synth_only": 40,
+  "paste|total": 74
+ },
+ "summary": {
+  "aug_total": 99,
+  "paste_total": 74,
+  "aug_matched_to_real_parent": 83,
+  "aug_synth_only_group": 16,
+  "paste_matched_to_real_parent": 34,
+  "paste_synth_only_group": 40,
+  "paste_keyed_to_host_img": 30,
+  "paste_keyed_to_donor_img_tv_only_host": 44,
+  "in_image_level_validation_or_test": 0,
+  "grouped_synth_on_test_side_any_fold": 173,
+  "grouped_synth_on_val_side_any_fold": 107,
+  "grouped_synth_val_or_test_fold_appearances": 312,
+  "synth_side_per_fold": {
+   "0": {
+    "fit": 143,
+    "test": 20,
+    "val": 10
+   },
+   "1": {
+    "fit": 114,
+    "val": 26,
+    "test": 33
+   },
+   "2": {
+    "test": 45,
+    "fit": 92,
+    "val": 36
+   },
+   "3": {
+    "fit": 97,
+    "test": 41,
+    "val": 35
+   },
+   "4": {
+    "val": 32,
+    "test": 34,
+    "fit": 107
+   }
+  },
+  "fold4_local_val_or_test": 66,
+  "cross_set_candidate_pairs_per_fold": {
+   "0": 7,
+   "1": 7,
+   "2": 7,
+   "3": 5,
+   "4": 4
+  },
+  "cross_set_candidate_pairs_total": 30,
+  "cross_set_candidate_pair_directions": {
+   "aug_in_fitval_parent_in_test": 15,
+   "aug_in_test_parent_in_fitval": 15
+  }
+ },
+ "per_file": [
+  {
+   "file": "anthracnose/TV3_4_IMG_0139_aug1.jpg",
+   "split": "train",
+   "type": "aug",
+   "keying": "base_img",
+   "group_key": "anthracnose|0139",
+   "group_size": 2,
+   "n_real_in_group": 1,
+   "matched_to_real_parent": true,
+   "grouped_test_fold": 2,
+   "grouped_val_folds": [
+    4
+   ],
+   "grouped_fit_folds": [
+    0,
+    1,
+    3
+   ]
+  },
+  {
+   "file": "anthracnose/TV3_4_IMG_1124_aug2.jpg",
+   "split": "train",
+   "type": "aug",
+   "keying": "base_img",
+   "group_key": "anthracnose|1124",
+   "group_size": 2,
+   "n_real_in_group": 1,
+   "matched_to_real_parent": true,
+   "grouped_test_fold": 4,
+   "grouped_val_folds": [],
+   "grouped_fit_folds": [
+    0,
+    1,
+    2,
+    3
+   ]
+  },
+  {
+   "file": "anthracnose/TV3_4_IMG_8958_aug3.jpg",
+   "split": "train",
+   "type": "aug",
+   "keying": "base_img",
+   "group_key": "anthracnose|8958",
+   "group_size": 3,
+   "n_real_in_group": 1,
+   "matched_to_real_parent": true,
+   "grouped_test_fold": 3,
+   "grouped_val_folds": [],
+   "grouped_fit_folds": [
+    0,
+    1,
+    2,
+    4
+   ]
+  },
+  {
+   "file": "anthracnose/TV3_4_IMG_9136_aug4.jpg",
+   "split": "train",
+   "type": "aug",
+   "keying": "base_img",
+   "group_key": "anthracnose|9136",
+   "group_size": 2,
+   "n_real_in_group": 1,
+   "matched_to_real_parent": true,
+   "grouped_test_fold": 2,
+   "grouped_val_folds": [],
+   "grouped_fit_folds": [
+    0,
+    1,
+    3,
+    4
+   ]
+  },
+  {
+   "file": "anthracnose/TV3_4_IMG_9164_aug5.jpg",
+   "split": "train",
+   "type": "aug",
+   "keying": "base_img",
+   "group_key": "anthracnose|9164",
+   "group_size": 2,
+   "n_real_in_group": 1,
+   "matched_to_real_parent": true,
+   "grouped_test_fold": 4,
+   "grouped_val_folds": [
+    3
+   ],
+   "grouped_fit_folds": [
+    0,
+    1,
+    2
+   ]
+  },
+  {
+   "file": "anthracnose/TV3_4_IMG_9771_aug6.jpg",
+   "split": "train",
+   "type": "aug",
+   "keying": "base_img",
+   "group_key": "anthracnose|9771",
+   "group_size": 2,
+   "n_real_in_group": 1,
+   "matched_to_real_parent": true,
+   "grouped_test_fold": 3,
+   "grouped_val_folds": [
+    1
+   ],
+   "grouped_fit_folds": [
+    0,
+    2,
+    4
+   ]
+  },
+  {
+   "file": "anthracnose/TV6_8_12__on__TV3_4_IMG_8958_paste13.jpg",
+   "split": "train",
+   "type": "paste",
+   "keying": "donor_img(tv-only host)",
+   "group_key": "anthracnose|8958",
+   "group_size": 3,
+   "n_real_in_group": 1,
+   "matched_to_real_parent": true,
+   "grouped_test_fold": 3,
+   "grouped_val_folds": [],
+   "grouped_fit_folds": [
+    0,
+    1,
+    2,
+    4
+   ]
+  },
+  {
+   "file": "anthracnose/TV6_8_12_aug7.jpg",
+   "split": "train",
+   "type": "aug",
+   "keying": "no_img(fallback singleton key)",
+   "group_key": "anthracnose|TV6_8_12_aug7",
+   "group_size": 1,
+   "n_real_in_group": 0,
+   "matched_to_real_parent": false,
+   "grouped_test_fold": 2,
+   "grouped_val_folds": [
+    4
+   ],
+   "grouped_fit_folds": [
+    0,
+    1,
+    3
+   ]
+  },
+  {
+   "file": "anthracnose/TV6_8_15__on__TV3_16_IMG_1250_paste6.jpg",
+   "split": "train",
+   "type": "paste",
+   "keying": "donor_img(tv-only host)",
+   "group_key": "anthracnose|1250",
+   "group_size": 1,
+   "n_real_in_group": 0,
+   "matched_to_real_parent": false,
+   "grouped_test_fold": 2,
+   "grouped_val_folds": [
+    4
+   ],
+   "grouped_fit_folds": [
+    0,
+    1,
+    3
+   ]
+  },
+  {
+   "file": "anthracnose/TV6_8_15_aug8.jpg",
+   "split": "train",
+   "type": "aug",
+   "keying": "no_img(fallback singleton key)",
+   "group_key": "anthracnose|TV6_8_15_aug8",
+   "group_size": 1,
+   "n_real_in_group": 0,
+   "matched_to_real_parent": false,
+   "grouped_test_fold": 1,
+   "grouped_val_folds": [
+    3
+   ],
+   "grouped_fit_folds": [
+    0,
+    2,
+    4
+   ]
+  },
+  {
+   "file": "anthracnose/TV6_8_17_aug9.jpg",
+   "split": "train",
+   "type": "aug",
+   "keying": "no_img(fallback singleton key)",
+   "group_key": "anthracnose|TV6_8_17_aug9",
+   "group_size": 1,
+   "n_real_in_group": 0,
+   "matched_to_real_parent": false,
+   "grouped_test_fold": 0,
+   "grouped_val_folds": [],
+   "grouped_fit_folds": [
+    1,
+    2,
+    3,
+    4
+   ]
+  },
+  {
+   "file": "anthracnose/TV6_8_18__on__TV3_16_IMG_0375_paste1.jpg",
+   "split": "train",
+   "type": "paste",
+   "keying": "donor_img(tv-only host)",
+   "group_key": "anthracnose|0375",
+   "group_size": 1,
+   "n_real_in_group": 0,
+   "matched_to_real_parent": false,
+   "grouped_test_fold": 0,
+   "grouped_val_folds": [],
+   "grouped_fit_folds": [
+    1,
+    2,
+    3,
+    4
+   ]
+  },
+  {
+   "file": "anthracnose/TV6_8_18__on__TV3_16_IMG_1414_paste17.jpg",
+   "split": "train",
+   "type": "paste",
+   "keying": "donor_img(tv-only host)",
+   "group_key": "anthracnose|1414",
+   "group_size": 1,
+   "n_real_in_group": 0,
+   "matched_to_real_parent": false,
+   "grouped_test_fold": 1,
+   "grouped_val_folds": [
+    3,
+    4
+   ],
+   "grouped_fit_folds": [
+    0,
+    2
+   ]
+  },
+  {
+   "file": "anthracnose/TV6_8_18_aug10.jpg",
+   "split": "train",
+   "type": "aug",
+   "keying": "no_img(fallback singleton key)",
+   "group_key": "anthracnose|TV6_8_18_aug10",
+   "group_size": 1,
+   "n_real_in_group": 0,
+   "matched_to_real_parent": false,
+   "grouped_test_fold": 4,
+   "grouped_val_folds": [
+    0
+   ],
+   "grouped_fit_folds": [
+    1,
+    2,
+    3
+   ]
+  },
+  {
+   "file": "anthracnose/TV6_8_23__on__TV3_16_IMG_0384_paste10.jpg",
+   "split": "train",
+   "type": "paste",
+   "keying": "donor_img(tv-only host)",
+   "group_key": "anthracnose|0384",
+   "group_size": 1,
+   "n_real_in_group": 0,
+   "matched_to_real_parent": false,
+   "grouped_test_fold": 1,
+   "grouped_val_folds": [
+    3,
+    4
+   ],
+   "grouped_fit_folds": [
+    0,
+    2
+   ]
+  },
+  {
+   "file": "anthracnose/TV6_8_33__on__TV3_16_IMG_0646_paste15.jpg",
+   "split": "train",
+   "type": "paste",
+   "keying": "donor_img(tv-only host)",
+   "group_key": "anthracnose|0646",
+   "group_size": 2,
+   "n_real_in_group": 0,
+   "matched_to_real_parent": false,
+   "grouped_test_fold": 3,
+   "grouped_val_folds": [
+    2
+   ],
+   "grouped_fit_folds": [
+    0,
+    1,
+    4
+   ]
+  },
+  {
+   "file": "anthracnose/TV6_8_35__on__TV3_16_IMG_0548_paste14.jpg",
+   "split": "train",
+   "type": "paste",
+   "keying": "donor_img(tv-only host)",
+   "group_key": "anthracnose|0548",
+   "group_size": 1,
+   "n_real_in_group": 0,
+   "matched_to_real_parent": false,
+   "grouped_test_fold": 0,
+   "grouped_val_folds": [
+    3
+   ],
+   "grouped_fit_folds": [
+    1,
+    2,
+    4
+   ]
+  },
+  {
+   "file": "anthracnose/TV6_8_36__on__TV3_16_IMG_0354_paste3.jpg",
+   "split": "train",
+   "type": "paste",
+   "keying": "donor_img(tv-only host)",
+   "group_key": "anthracnose|0354",
+   "group_size": 1,
+   "n_real_in_group": 0,
+   "matched_to_real_parent": false,
+   "grouped_test_fold": 2,
+   "grouped_val_folds": [],
+   "grouped_fit_folds": [
+    0,
+    1,
+    3,
+    4
+   ]
+  },
+  {
+   "file": "anthracnose/TV6_8_38__on__TV3_16_IMG_0767_paste12.jpg",
+   "split": "train",
+   "type": "paste",
+   "keying": "donor_img(tv-only host)",
+   "group_key": "anthracnose|0767",
+   "group_size": 1,
+   "n_real_in_group": 0,
+   "matched_to_real_parent": false,
+   "grouped_test_fold": 1,
+   "grouped_val_folds": [],
+   "grouped_fit_folds": [
+    0,
+    2,
+    3,
+    4
+   ]
+  },
+  {
+   "file": "anthracnose/TV6_8_39__on__TV3_16_IMG_0410_paste11.jpg",
+   "split": "train",
+   "type": "paste",
+   "keying": "donor_img(tv-only host)",
+   "group_key": "anthracnose|0410",
+   "group_size": 1,
+   "n_real_in_group": 0,
+   "matched_to_real_parent": false,
+   "grouped_test_fold": 4,
+   "grouped_val_folds": [
+    2
+   ],
+   "grouped_fit_folds": [
+    0,
+    1,
+    3
+   ]
+  },
+  {
+   "file": "anthracnose/TV6_8_39__on__TV3_16_IMG_0905_paste7.jpg",
+   "split": "train",
+   "type": "paste",
+   "keying": "donor_img(tv-only host)",
+   "group_key": "anthracnose|0905",
+   "group_size": 1,
+   "n_real_in_group": 0,
+   "matched_to_real_parent": false,
+   "grouped_test_fold": 0,
+   "grouped_val_folds": [
+    3
+   ],
+   "grouped_fit_folds": [
+    1,
+    2,
+    4
+   ]
+  },
+  {
+   "file": "anthracnose/TV6_8_40__on__TV3_16_IMG_0363_paste2.jpg",
+   "split": "train",
+   "type": "paste",
+   "keying": "donor_img(tv-only host)",
+   "group_key": "anthracnose|0363",
+   "group_size": 1,
+   "n_real_in_group": 0,
+   "matched_to_real_parent": false,
+   "grouped_test_fold": 4,
+   "grouped_val_folds": [
+    0
+   ],
+   "grouped_fit_folds": [
+    1,
+    2,
+    3
+   ]
+  },
+  {
+   "file": "anthracnose/TV6_8_40__on__TV3_16_IMG_1253_paste8.jpg",
+   "split": "train",
+   "type": "paste",
+   "keying": "donor_img(tv-only host)",
+   "group_key": "anthracnose|1253",
+   "group_size": 1,
+   "n_real_in_group": 0,
+   "matched_to_real_parent": false,
+   "grouped_test_fold": 3,
+   "grouped_val_folds": [
+    1
+   ],
+   "grouped_fit_folds": [
+    0,
+    2,
+    4
+   ]
+  },
+  {
+   "file": "anthracnose/TV6_8_42__on__TV3_16_IMG_0549_paste9.jpg",
+   "split": "train",
+   "type": "paste",
+   "keying": "donor_img(tv-only host)",
+   "group_key": "anthracnose|0549",
+   "group_size": 1,
+   "n_real_in_group": 0,
+   "matched_to_real_parent": false,
+   "grouped_test_fold": 2,
+   "grouped_val_folds": [],
+   "grouped_fit_folds": [
+    0,
+    1,
+    3,
+    4
+   ]
+  },
+  {
+   "file": "anthracnose/TV6_8_43__on__TV3_16_IMG_1441_paste4.jpg",
+   "split": "train",
+   "type": "paste",
+   "keying": "donor_img(tv-only host)",
+   "group_key": "anthracnose|1441",
+   "group_size": 1,
+   "n_real_in_group": 0,
+   "matched_to_real_parent": false,
+   "grouped_test_fold": 4,
+   "grouped_val_folds": [
+    1,
+    3
+   ],
+   "grouped_fit_folds": [
+    0,
+    2
+   ]
+  },
+  {
+   "file": "anthracnose/TV6_8_48__on__TV3_16_IMG_0646_paste16.jpg",
+   "split": "train",
+   "type": "paste",
+   "keying": "donor_img(tv-only host)",
+   "group_key": "anthracnose|0646",
+   "group_size": 2,
+   "n_real_in_group": 0,
+   "matched_to_real_parent": false,
+   "grouped_test_fold": 3,
+   "grouped_val_folds": [
+    2
+   ],
+   "grouped_fit_folds": [
+    0,
+    1,
+    4
+   ]
+  },
+  {
+   "file": "anthracnose/TV6_8_5__on__TV3_16_IMG_1252_paste5.jpg",
+   "split": "train",
+   "type": "paste",
+   "keying": "donor_img(tv-only host)",
+   "group_key": "anthracnose|1252",
+   "group_size": 1,
+   "n_real_in_group": 0,
+   "matched_to_real_parent": false,
+   "grouped_test_fold": 1,
+   "grouped_val_folds": [
+    0,
+    4
+   ],
+   "grouped_fit_folds": [
+    2,
+    3
+   ]
+  },
+  {
+   "file": "black_shank/TV3_6_IMG_2223_aug1.jpg",
+   "split": "train",
+   "type": "aug",
+   "keying": "base_img",
+   "group_key": "black_shank|2223",
+   "group_size": 9,
+   "n_real_in_group": 1,
+   "matched_to_real_parent": true,
+   "grouped_test_fold": 2,
+   "grouped_val_folds": [],
+   "grouped_fit_folds": [
+    0,
+    1,
+    3,
+    4
+   ]
+  },
+  {
+   "file": "black_shank/TV3_6_IMG_2223_aug15.jpg",
+   "split": "train",
+   "type": "aug",
+   "keying": "base_img",
+   "group_key": "black_shank|2223",
+   "group_size": 9,
+   "n_real_in_group": 1,
+   "matched_to_real_parent": true,
+   "grouped_test_fold": 2,
+   "grouped_val_folds": [],
+   "grouped_fit_folds": [
+    0,
+    1,
+    3,
+    4
+   ]
+  },
+  {
+   "file": "black_shank/TV3_6_IMG_2223_aug22.jpg",
+   "split": "train",
+   "type": "aug",
+   "keying": "base_img",
+   "group_key": "black_shank|2223",
+   "group_size": 9,
+   "n_real_in_group": 1,
+   "matched_to_real_parent": true,
+   "grouped_test_fold": 2,
+   "grouped_val_folds": [],
+   "grouped_fit_folds": [
+    0,
+    1,
+    3,
+    4
+   ]
+  },
+  {
+   "file": "black_shank/TV3_6_IMG_2223_aug29.jpg",
+   "split": "train",
+   "type": "aug",
+   "keying": "base_img",
+   "group_key": "black_shank|2223",
+   "group_size": 9,
+   "n_real_in_group": 1,
+   "matched_to_real_parent": true,
+   "grouped_test_fold": 2,
+   "grouped_val_folds": [],
+   "grouped_fit_folds": [
+    0,
+    1,
+    3,
+    4
+   ]
+  },
+  {
+   "file": "black_shank/TV3_6_IMG_2223_aug36.jpg",
+   "split": "train",
+   "type": "aug",
+   "keying": "base_img",
+   "group_key": "black_shank|2223",
+   "group_size": 9,
+   "n_real_in_group": 1,
+   "matched_to_real_parent": true,
+   "grouped_test_fold": 2,
+   "grouped_val_folds": [],
+   "grouped_fit_folds": [
+    0,
+    1,
+    3,
+    4
+   ]
+  },
+  {
+   "file": "black_shank/TV3_6_IMG_2223_aug43.jpg",
+   "split": "train",
+   "type": "aug",
+   "keying": "base_img",
+   "group_key": "black_shank|2223",
+   "group_size": 9,
+   "n_real_in_group": 1,
+   "matched_to_real_parent": true,
+   "grouped_test_fold": 2,
+   "grouped_val_folds": [],
+   "grouped_fit_folds": [
+    0,
+    1,
+    3,
+    4
+   ]
+  },
+  {
+   "file": "black_shank/TV3_6_IMG_2223_aug50.jpg",
+   "split": "train",
+   "type": "aug",
+   "keying": "base_img",
+   "group_key": "black_shank|2223",
+   "group_size": 9,
+   "n_real_in_group": 1,
+   "matched_to_real_parent": true,
+   "grouped_test_fold": 2,
+   "grouped_val_folds": [],
+   "grouped_fit_folds": [
+    0,
+    1,
+    3,
+    4
+   ]
+  },
+  {
+   "file": "black_shank/TV3_6_IMG_2223_aug8.jpg",
+   "split": "train",
+   "type": "aug",
+   "keying": "base_img",
+   "group_key": "black_shank|2223",
+   "group_size": 9,
+   "n_real_in_group": 1,
+   "matched_to_real_parent": true,
+   "grouped_test_fold": 2,
+   "grouped_val_folds": [],
+   "grouped_fit_folds": [
+    0,
+    1,
+    3,
+    4
+   ]
+  },
+  {
+   "file": "black_shank/TV3_6_IMG_2224_aug16.jpg",
+   "split": "train",
+   "type": "aug",
+   "keying": "base_img",
+   "group_key": "black_shank|2224",
+   "group_size": 9,
+   "n_real_in_group": 1,
+   "matched_to_real_parent": true,
+   "grouped_test_fold": 3,
+   "grouped_val_folds": [
+    4
+   ],
+   "grouped_fit_folds": [
+    0,
+    1,
+    2
+   ]
+  },
+  {
+   "file": "black_shank/TV3_6_IMG_2224_aug2.jpg",
+   "split": "train",
+   "type": "aug",
+   "keying": "base_img",
+   "group_key": "black_shank|2224",
+   "group_size": 9,
+   "n_real_in_group": 1,
+   "matched_to_real_parent": true,
+   "grouped_test_fold": 3,
+   "grouped_val_folds": [
+    4
+   ],
+   "grouped_fit_folds": [
+    0,
+    1,
+    2
+   ]
+  },
+  {
+   "file": "black_shank/TV3_6_IMG_2224_aug23.jpg",
+   "split": "train",
+   "type": "aug",
+   "keying": "base_img",
+   "group_key": "black_shank|2224",
+   "group_size": 9,
+   "n_real_in_group": 1,
+   "matched_to_real_parent": true,
+   "grouped_test_fold": 3,
+   "grouped_val_folds": [
+    4
+   ],
+   "grouped_fit_folds": [
+    0,
+    1,
+    2
+   ]
+  },
+  {
+   "file": "black_shank/TV3_6_IMG_2224_aug30.jpg",
+   "split": "train",
+   "type": "aug",
+   "keying": "base_img",
+   "group_key": "black_shank|2224",
+   "group_size": 9,
+   "n_real_in_group": 1,
+   "matched_to_real_parent": true,
+   "grouped_test_fold": 3,
+   "grouped_val_folds": [
+    4
+   ],
+   "grouped_fit_folds": [
+    0,
+    1,
+    2
+   ]
+  },
+  {
+   "file": "black_shank/TV3_6_IMG_2224_aug37.jpg",
+   "split": "train",
+   "type": "aug",
+   "keying": "base_img",
+   "group_key": "black_shank|2224",
+   "group_size": 9,
+   "n_real_in_group": 1,
+   "matched_to_real_parent": true,
+   "grouped_test_fold": 3,
+   "grouped_val_folds": [
+    4
+   ],
+   "grouped_fit_folds": [
+    0,
+    1,
+    2
+   ]
+  },
+  {
+   "file": "black_shank/TV3_6_IMG_2224_aug44.jpg",
+   "split": "train",
+   "type": "aug",
+   "keying": "base_img",
+   "group_key": "black_shank|2224",
+   "group_size": 9,
+   "n_real_in_group": 1,
+   "matched_to_real_parent": true,
+   "grouped_test_fold": 3,
+   "grouped_val_folds": [
+    4
+   ],
+   "grouped_fit_folds": [
+    0,
+    1,
+    2
+   ]
+  },
+  {
+   "file": "black_shank/TV3_6_IMG_2224_aug51.jpg",
+   "split": "train",
+   "type": "aug",
+   "keying": "base_img",
+   "group_key": "black_shank|2224",
+   "group_size": 9,
+   "n_real_in_group": 1,
+   "matched_to_real_parent": true,
+   "grouped_test_fold": 3,
+   "grouped_val_folds": [
+    4
+   ],
+   "grouped_fit_folds": [
+    0,
+    1,
+    2
+   ]
+  },
+  {
+   "file": "black_shank/TV3_6_IMG_2224_aug9.jpg",
+   "split": "train",
+   "type": "aug",
+   "keying": "base_img",
+   "group_key": "black_shank|2224",
+   "group_size": 9,
+   "n_real_in_group": 1,
+   "matched_to_real_parent": true,
+   "grouped_test_fold": 3,
+   "grouped_val_folds": [
+    4
+   ],
+   "grouped_fit_folds": [
+    0,
+    1,
+    2
+   ]
+  },
+  {
+   "file": "black_shank/TV3_6_IMG_2238_aug10.jpg",
+   "split": "train",
+   "type": "aug",
+   "keying": "base_img",
+   "group_key": "black_shank|2238",
+   "group_size": 9,
+   "n_real_in_group": 1,
+   "matched_to_real_parent": true,
+   "grouped_test_fold": 1,
+   "grouped_val_folds": [
+    2
+   ],
+   "grouped_fit_folds": [
+    0,
+    3,
+    4
+   ]
+  },
+  {
+   "file": "black_shank/TV3_6_IMG_2238_aug17.jpg",
+   "split": "train",
+   "type": "aug",
+   "keying": "base_img",
+   "group_key": "black_shank|2238",
+   "group_size": 9,
+   "n_real_in_group": 1,
+   "matched_to_real_parent": true,
+   "grouped_test_fold": 1,
+   "grouped_val_folds": [
+    2
+   ],
+   "grouped_fit_folds": [
+    0,
+    3,
+    4
+   ]
+  },
+  {
+   "file": "black_shank/TV3_6_IMG_2238_aug24.jpg",
+   "split": "train",
+   "type": "aug",
+   "keying": "base_img",
+   "group_key": "black_shank|2238",
+   "group_size": 9,
+   "n_real_in_group": 1,
+   "matched_to_real_parent": true,
+   "grouped_test_fold": 1,
+   "grouped_val_folds": [
+    2
+   ],
+   "grouped_fit_folds": [
+    0,
+    3,
+    4
+   ]
+  },
+  {
+   "file": "black_shank/TV3_6_IMG_2238_aug3.jpg",
+   "split": "train",
+   "type": "aug",
+   "keying": "base_img",
+   "group_key": "black_shank|2238",
+   "group_size": 9,
+   "n_real_in_group": 1,
+   "matched_to_real_parent": true,
+   "grouped_test_fold": 1,
+   "grouped_val_folds": [
+    2
+   ],
+   "grouped_fit_folds": [
+    0,
+    3,
+    4
+   ]
+  },
+  {
+   "file": "black_shank/TV3_6_IMG_2238_aug31.jpg",
+   "split": "train",
+   "type": "aug",
+   "keying": "base_img",
+   "group_key": "black_shank|2238",
+   "group_size": 9,
+   "n_real_in_group": 1,
+   "matched_to_real_parent": true,
+   "grouped_test_fold": 1,
+   "grouped_val_folds": [
+    2
+   ],
+   "grouped_fit_folds": [
+    0,
+    3,
+    4
+   ]
+  },
+  {
+   "file": "black_shank/TV3_6_IMG_2238_aug38.jpg",
+   "split": "train",
+   "type": "aug",
+   "keying": "base_img",
+   "group_key": "black_shank|2238",
+   "group_size": 9,
+   "n_real_in_group": 1,
+   "matched_to_real_parent": true,
+   "grouped_test_fold": 1,
+   "grouped_val_folds": [
+    2
+   ],
+   "grouped_fit_folds": [
+    0,
+    3,
+    4
+   ]
+  },
+  {
+   "file": "black_shank/TV3_6_IMG_2238_aug45.jpg",
+   "split": "train",
+   "type": "aug",
+   "keying": "base_img",
+   "group_key": "black_shank|2238",
+   "group_size": 9,
+   "n_real_in_group": 1,
+   "matched_to_real_parent": true,
+   "grouped_test_fold": 1,
+   "grouped_val_folds": [
+    2
+   ],
+   "grouped_fit_folds": [
+    0,
+    3,
+    4
+   ]
+  },
+  {
+   "file": "black_shank/TV3_6_IMG_2238_aug52.jpg",
+   "split": "train",
+   "type": "aug",
+   "keying": "base_img",
+   "group_key": "black_shank|2238",
+   "group_size": 9,
+   "n_real_in_group": 1,
+   "matched_to_real_parent": true,
+   "grouped_test_fold": 1,
+   "grouped_val_folds": [
+    2
+   ],
+   "grouped_fit_folds": [
+    0,
+    3,
+    4
+   ]
+  },
+  {
+   "file": "black_shank/TV3_6_IMG_5919_aug11.jpg",
+   "split": "train",
+   "type": "aug",
+   "keying": "base_img",
+   "group_key": "black_shank|5919",
+   "group_size": 9,
+   "n_real_in_group": 1,
+   "matched_to_real_parent": true,
+   "grouped_test_fold": 2,
+   "grouped_val_folds": [
+    3
+   ],
+   "grouped_fit_folds": [
+    0,
+    1,
+    4
+   ]
+  },
+  {
+   "file": "black_shank/TV3_6_IMG_5919_aug18.jpg",
+   "split": "train",
+   "type": "aug",
+   "keying": "base_img",
+   "group_key": "black_shank|5919",
+   "group_size": 9,
+   "n_real_in_group": 1,
+   "matched_to_real_parent": true,
+   "grouped_test_fold": 2,
+   "grouped_val_folds": [
+    3
+   ],
+   "grouped_fit_folds": [
+    0,
+    1,
+    4
+   ]
+  },
+  {
+   "file": "black_shank/TV3_6_IMG_5919_aug25.jpg",
+   "split": "train",
+   "type": "aug",
+   "keying": "base_img",
+   "group_key": "black_shank|5919",
+   "group_size": 9,
+   "n_real_in_group": 1,
+   "matched_to_real_parent": true,
+   "grouped_test_fold": 2,
+   "grouped_val_folds": [
+    3
+   ],
+   "grouped_fit_folds": [
+    0,
+    1,
+    4
+   ]
+  },
+  {
+   "file": "black_shank/TV3_6_IMG_5919_aug32.jpg",
+   "split": "train",
+   "type": "aug",
+   "keying": "base_img",
+   "group_key": "black_shank|5919",
+   "group_size": 9,
+   "n_real_in_group": 1,
+   "matched_to_real_parent": true,
+   "grouped_test_fold": 2,
+   "grouped_val_folds": [
+    3
+   ],
+   "grouped_fit_folds": [
+    0,
+    1,
+    4
+   ]
+  },
+  {
+   "file": "black_shank/TV3_6_IMG_5919_aug39.jpg",
+   "split": "train",
+   "type": "aug",
+   "keying": "base_img",
+   "group_key": "black_shank|5919",
+   "group_size": 9,
+   "n_real_in_group": 1,
+   "matched_to_real_parent": true,
+   "grouped_test_fold": 2,
+   "grouped_val_folds": [
+    3
+   ],
+   "grouped_fit_folds": [
+    0,
+    1,
+    4
+   ]
+  },
+  {
+   "file": "black_shank/TV3_6_IMG_5919_aug4.jpg",
+   "split": "train",
+   "type": "aug",
+   "keying": "base_img",
+   "group_key": "black_shank|5919",
+   "group_size": 9,
+   "n_real_in_group": 1,
+   "matched_to_real_parent": true,
+   "grouped_test_fold": 2,
+   "grouped_val_folds": [
+    3
+   ],
+   "grouped_fit_folds": [
+    0,
+    1,
+    4
+   ]
+  },
+  {
+   "file": "black_shank/TV3_6_IMG_5919_aug46.jpg",
+   "split": "train",
+   "type": "aug",
+   "keying": "base_img",
+   "group_key": "black_shank|5919",
+   "group_size": 9,
+   "n_real_in_group": 1,
+   "matched_to_real_parent": true,
+   "grouped_test_fold": 2,
+   "grouped_val_folds": [
+    3
+   ],
+   "grouped_fit_folds": [
+    0,
+    1,
+    4
+   ]
+  },
+  {
+   "file": "black_shank/TV3_6_IMG_5919_aug53.jpg",
+   "split": "train",
+   "type": "aug",
+   "keying": "base_img",
+   "group_key": "black_shank|5919",
+   "group_size": 9,
+   "n_real_in_group": 1,
+   "matched_to_real_parent": true,
+   "grouped_test_fold": 2,
+   "grouped_val_folds": [
+    3
+   ],
+   "grouped_fit_folds": [
+    0,
+    1,
+    4
+   ]
+  },
+  {
+   "file": "black_shank/TV3_6_IMG_8407_aug12.jpg",
+   "split": "train",
+   "type": "aug",
+   "keying": "base_img",
+   "group_key": "black_shank|8407",
+   "group_size": 8,
+   "n_real_in_group": 1,
+   "matched_to_real_parent": true,
+   "grouped_test_fold": 3,
+   "grouped_val_folds": [
+    1,
+    2
+   ],
+   "grouped_fit_folds": [
+    0,
+    4
+   ]
+  },
+  {
+   "file": "black_shank/TV3_6_IMG_8407_aug19.jpg",
+   "split": "train",
+   "type": "aug",
+   "keying": "base_img",
+   "group_key": "black_shank|8407",
+   "group_size": 8,
+   "n_real_in_group": 1,
+   "matched_to_real_parent": true,
+   "grouped_test_fold": 3,
+   "grouped_val_folds": [
+    1,
+    2
+   ],
+   "grouped_fit_folds": [
+    0,
+    4
+   ]
+  },
+  {
+   "file": "black_shank/TV3_6_IMG_8407_aug26.jpg",
+   "split": "train",
+   "type": "aug",
+   "keying": "base_img",
+   "group_key": "black_shank|8407",
+   "group_size": 8,
+   "n_real_in_group": 1,
+   "matched_to_real_parent": true,
+   "grouped_test_fold": 3,
+   "grouped_val_folds": [
+    1,
+    2
+   ],
+   "grouped_fit_folds": [
+    0,
+    4
+   ]
+  },
+  {
+   "file": "black_shank/TV3_6_IMG_8407_aug33.jpg",
+   "split": "train",
+   "type": "aug",
+   "keying": "base_img",
+   "group_key": "black_shank|8407",
+   "group_size": 8,
+   "n_real_in_group": 1,
+   "matched_to_real_parent": true,
+   "grouped_test_fold": 3,
+   "grouped_val_folds": [
+    1,
+    2
+   ],
+   "grouped_fit_folds": [
+    0,
+    4
+   ]
+  },
+  {
+   "file": "black_shank/TV3_6_IMG_8407_aug40.jpg",
+   "split": "train",
+   "type": "aug",
+   "keying": "base_img",
+   "group_key": "black_shank|8407",
+   "group_size": 8,
+   "n_real_in_group": 1,
+   "matched_to_real_parent": true,
+   "grouped_test_fold": 3,
+   "grouped_val_folds": [
+    1,
+    2
+   ],
+   "grouped_fit_folds": [
+    0,
+    4
+   ]
+  },
+  {
+   "file": "black_shank/TV3_6_IMG_8407_aug47.jpg",
+   "split": "train",
+   "type": "aug",
+   "keying": "base_img",
+   "group_key": "black_shank|8407",
+   "group_size": 8,
+   "n_real_in_group": 1,
+   "matched_to_real_parent": true,
+   "grouped_test_fold": 3,
+   "grouped_val_folds": [
+    1,
+    2
+   ],
+   "grouped_fit_folds": [
+    0,
+    4
+   ]
+  },
+  {
+   "file": "black_shank/TV3_6_IMG_8407_aug5.jpg",
+   "split": "train",
+   "type": "aug",
+   "keying": "base_img",
+   "group_key": "black_shank|8407",
+   "group_size": 8,
+   "n_real_in_group": 1,
+   "matched_to_real_parent": true,
+   "grouped_test_fold": 3,
+   "grouped_val_folds": [
+    1,
+    2
+   ],
+   "grouped_fit_folds": [
+    0,
+    4
+   ]
+  },
+  {
+   "file": "black_shank/TV3_6_IMG_9920_aug13.jpg",
+   "split": "train",
+   "type": "aug",
+   "keying": "base_img",
+   "group_key": "black_shank|9920",
+   "group_size": 8,
+   "n_real_in_group": 1,
+   "matched_to_real_parent": true,
+   "grouped_test_fold": 4,
+   "grouped_val_folds": [
+    2
+   ],
+   "grouped_fit_folds": [
+    0,
+    1,
+    3
+   ]
+  },
+  {
+   "file": "black_shank/TV3_6_IMG_9920_aug20.jpg",
+   "split": "train",
+   "type": "aug",
+   "keying": "base_img",
+   "group_key": "black_shank|9920",
+   "group_size": 8,
+   "n_real_in_group": 1,
+   "matched_to_real_parent": true,
+   "grouped_test_fold": 4,
+   "grouped_val_folds": [
+    2
+   ],
+   "grouped_fit_folds": [
+    0,
+    1,
+    3
+   ]
+  },
+  {
+   "file": "black_shank/TV3_6_IMG_9920_aug27.jpg",
+   "split": "train",
+   "type": "aug",
+   "keying": "base_img",
+   "group_key": "black_shank|9920",
+   "group_size": 8,
+   "n_real_in_group": 1,
+   "matched_to_real_parent": true,
+   "grouped_test_fold": 4,
+   "grouped_val_folds": [
+    2
+   ],
+   "grouped_fit_folds": [
+    0,
+    1,
+    3
+   ]
+  },
+  {
+   "file": "black_shank/TV3_6_IMG_9920_aug34.jpg",
+   "split": "train",
+   "type": "aug",
+   "keying": "base_img",
+   "group_key": "black_shank|9920",
+   "group_size": 8,
+   "n_real_in_group": 1,
+   "matched_to_real_parent": true,
+   "grouped_test_fold": 4,
+   "grouped_val_folds": [
+    2
+   ],
+   "grouped_fit_folds": [
+    0,
+    1,
+    3
+   ]
+  },
+  {
+   "file": "black_shank/TV3_6_IMG_9920_aug41.jpg",
+   "split": "train",
+   "type": "aug",
+   "keying": "base_img",
+   "group_key": "black_shank|9920",
+   "group_size": 8,
+   "n_real_in_group": 1,
+   "matched_to_real_parent": true,
+   "grouped_test_fold": 4,
+   "grouped_val_folds": [
+    2
+   ],
+   "grouped_fit_folds": [
+    0,
+    1,
+    3
+   ]
+  },
+  {
+   "file": "black_shank/TV3_6_IMG_9920_aug48.jpg",
+   "split": "train",
+   "type": "aug",
+   "keying": "base_img",
+   "group_key": "black_shank|9920",
+   "group_size": 8,
+   "n_real_in_group": 1,
+   "matched_to_real_parent": true,
+   "grouped_test_fold": 4,
+   "grouped_val_folds": [
+    2
+   ],
+   "grouped_fit_folds": [
+    0,
+    1,
+    3
+   ]
+  },
+  {
+   "file": "black_shank/TV3_6_IMG_9920_aug6.jpg",
+   "split": "train",
+   "type": "aug",
+   "keying": "base_img",
+   "group_key": "black_shank|9920",
+   "group_size": 8,
+   "n_real_in_group": 1,
+   "matched_to_real_parent": true,
+   "grouped_test_fold": 4,
+   "grouped_val_folds": [
+    2
+   ],
+   "grouped_fit_folds": [
+    0,
+    1,
+    3
+   ]
+  },
+  {
+   "file": "black_shank/TV3_6_IMG_9927_aug14.jpg",
+   "split": "train",
+   "type": "aug",
+   "keying": "base_img",
+   "group_key": "black_shank|9927",
+   "group_size": 8,
+   "n_real_in_group": 1,
+   "matched_to_real_parent": true,
+   "grouped_test_fold": 4,
+   "grouped_val_folds": [],
+   "grouped_fit_folds": [
+    0,
+    1,
+    2,
+    3
+   ]
+  },
+  {
+   "file": "black_shank/TV3_6_IMG_9927_aug21.jpg",
+   "split": "train",
+   "type": "aug",
+   "keying": "base_img",
+   "group_key": "black_shank|9927",
+   "group_size": 8,
+   "n_real_in_group": 1,
+   "matched_to_real_parent": true,
+   "grouped_test_fold": 4,
+   "grouped_val_folds": [],
+   "grouped_fit_folds": [
+    0,
+    1,
+    2,
+    3
+   ]
+  },
+  {
+   "file": "black_shank/TV3_6_IMG_9927_aug28.jpg",
+   "split": "train",
+   "type": "aug",
+   "keying": "base_img",
+   "group_key": "black_shank|9927",
+   "group_size": 8,
+   "n_real_in_group": 1,
+   "matched_to_real_parent": true,
+   "grouped_test_fold": 4,
+   "grouped_val_folds": [],
+   "grouped_fit_folds": [
+    0,
+    1,
+    2,
+    3
+   ]
+  },
+  {
+   "file": "black_shank/TV3_6_IMG_9927_aug35.jpg",
+   "split": "train",
+   "type": "aug",
+   "keying": "base_img",
+   "group_key": "black_shank|9927",
+   "group_size": 8,
+   "n_real_in_group": 1,
+   "matched_to_real_parent": true,
+   "grouped_test_fold": 4,
+   "grouped_val_folds": [],
+   "grouped_fit_folds": [
+    0,
+    1,
+    2,
+    3
+   ]
+  },
+  {
+   "file": "black_shank/TV3_6_IMG_9927_aug42.jpg",
+   "split": "train",
+   "type": "aug",
+   "keying": "base_img",
+   "group_key": "black_shank|9927",
+   "group_size": 8,
+   "n_real_in_group": 1,
+   "matched_to_real_parent": true,
+   "grouped_test_fold": 4,
+   "grouped_val_folds": [],
+   "grouped_fit_folds": [
+    0,
+    1,
+    2,
+    3
+   ]
+  },
+  {
+   "file": "black_shank/TV3_6_IMG_9927_aug49.jpg",
+   "split": "train",
+   "type": "aug",
+   "keying": "base_img",
+   "group_key": "black_shank|9927",
+   "group_size": 8,
+   "n_real_in_group": 1,
+   "matched_to_real_parent": true,
+   "grouped_test_fold": 4,
+   "grouped_val_folds": [],
+   "grouped_fit_folds": [
+    0,
+    1,
+    2,
+    3
+   ]
+  },
+  {
+   "file": "black_shank/TV3_6_IMG_9927_aug7.jpg",
+   "split": "train",
+   "type": "aug",
+   "keying": "base_img",
+   "group_key": "black_shank|9927",
+   "group_size": 8,
+   "n_real_in_group": 1,
+   "matched_to_real_parent": true,
+   "grouped_test_fold": 4,
+   "grouped_val_folds": [],
+   "grouped_fit_folds": [
+    0,
+    1,
+    2,
+    3
+   ]
+  },
+  {
+   "file": "genetic_abnormality/TV3_13_IMG_8209_aug1.jpg",
+   "split": "train",
+   "type": "aug",
+   "keying": "base_img",
+   "group_key": "genetic_abnormality|8209",
+   "group_size": 8,
+   "n_real_in_group": 2,
+   "matched_to_real_parent": true,
+   "grouped_test_fold": 1,
+   "grouped_val_folds": [
+    3
+   ],
+   "grouped_fit_folds": [
+    0,
+    2,
+    4
+   ]
+  },
+  {
+   "file": "genetic_abnormality/TV3_13_IMG_8210_aug2.jpg",
+   "split": "train",
+   "type": "aug",
+   "keying": "base_img",
+   "group_key": "genetic_abnormality|8210",
+   "group_size": 6,
+   "n_real_in_group": 2,
+   "matched_to_real_parent": true,
+   "grouped_test_fold": 1,
+   "grouped_val_folds": [],
+   "grouped_fit_folds": [
+    0,
+    2,
+    3,
+    4
+   ]
+  },
+  {
+   "file": "genetic_abnormality/TV3_13_IMG_8212_aug3.jpg",
+   "split": "train",
+   "type": "aug",
+   "keying": "base_img",
+   "group_key": "genetic_abnormality|8212",
+   "group_size": 7,
+   "n_real_in_group": 2,
+   "matched_to_real_parent": true,
+   "grouped_test_fold": 0,
+   "grouped_val_folds": [
+    2,
+    4
+   ],
+   "grouped_fit_folds": [
+    1,
+    3
+   ]
+  },
+  {
+   "file": "genetic_abnormality/TV3_13_IMG_8213_aug4.jpg",
+   "split": "train",
+   "type": "aug",
+   "keying": "base_img",
+   "group_key": "genetic_abnormality|8213",
+   "group_size": 9,
+   "n_real_in_group": 3,
+   "matched_to_real_parent": true,
+   "grouped_test_fold": 2,
+   "grouped_val_folds": [
+    3
+   ],
+   "grouped_fit_folds": [
+    0,
+    1,
+    4
+   ]
+  },
+  {
+   "file": "genetic_abnormality/TV3_13_IMG_8214_aug5.jpg",
+   "split": "train",
+   "type": "aug",
+   "keying": "base_img",
+   "group_key": "genetic_abnormality|8214",
+   "group_size": 5,
+   "n_real_in_group": 2,
+   "matched_to_real_parent": true,
+   "grouped_test_fold": 0,
+   "grouped_val_folds": [],
+   "grouped_fit_folds": [
+    1,
+    2,
+    3,
+    4
+   ]
+  },
+  {
+   "file": "genetic_abnormality/TV3_13_IMG_8215_aug6.jpg",
+   "split": "train",
+   "type": "aug",
+   "keying": "base_img",
+   "group_key": "genetic_abnormality|8215",
+   "group_size": 8,
+   "n_real_in_group": 2,
+   "matched_to_real_parent": true,
+   "grouped_test_fold": 3,
+   "grouped_val_folds": [
+    1
+   ],
+   "grouped_fit_folds": [
+    0,
+    2,
+    4
+   ]
+  },
+  {
+   "file": "genetic_abnormality/TV3_13_IMG_8216_aug7.jpg",
+   "split": "train",
+   "type": "aug",
+   "keying": "base_img",
+   "group_key": "genetic_abnormality|8216",
+   "group_size": 9,
+   "n_real_in_group": 2,
+   "matched_to_real_parent": true,
+   "grouped_test_fold": 2,
+   "grouped_val_folds": [],
+   "grouped_fit_folds": [
+    0,
+    1,
+    3,
+    4
+   ]
+  },
+  {
+   "file": "genetic_abnormality/TV6_17_IMG_8209__on__TV3_13_IMG_8210_paste8.jpg",
+   "split": "train",
+   "type": "paste",
+   "keying": "host_img",
+   "group_key": "genetic_abnormality|8209",
+   "group_size": 8,
+   "n_real_in_group": 2,
+   "matched_to_real_parent": true,
+   "grouped_test_fold": 1,
+   "grouped_val_folds": [
+    3
+   ],
+   "grouped_fit_folds": [
+    0,
+    2,
+    4
+   ]
+  },
+  {
+   "file": "genetic_abnormality/TV6_17_IMG_8209__on__TV3_16_IMG_0359_paste1.jpg",
+   "split": "train",
+   "type": "paste",
+   "keying": "host_img",
+   "group_key": "genetic_abnormality|8209",
+   "group_size": 8,
+   "n_real_in_group": 2,
+   "matched_to_real_parent": true,
+   "grouped_test_fold": 1,
+   "grouped_val_folds": [
+    3
+   ],
+   "grouped_fit_folds": [
+    0,
+    2,
+    4
+   ]
+  },
+  {
+   "file": "genetic_abnormality/TV6_17_IMG_8209__on__TV3_16_IMG_1415_paste26.jpg",
+   "split": "train",
+   "type": "paste",
+   "keying": "host_img",
+   "group_key": "genetic_abnormality|8209",
+   "group_size": 8,
+   "n_real_in_group": 2,
+   "matched_to_real_parent": true,
+   "grouped_test_fold": 1,
+   "grouped_val_folds": [
+    3
+   ],
+   "grouped_fit_folds": [
+    0,
+    2,
+    4
+   ]
+  },
+  {
+   "file": "genetic_abnormality/TV6_17_IMG_8209__on__TV3_16_IMG_1453_paste3.jpg",
+   "split": "train",
+   "type": "paste",
+   "keying": "host_img",
+   "group_key": "genetic_abnormality|8209",
+   "group_size": 8,
+   "n_real_in_group": 2,
+   "matched_to_real_parent": true,
+   "grouped_test_fold": 1,
+   "grouped_val_folds": [
+    3
+   ],
+   "grouped_fit_folds": [
+    0,
+    2,
+    4
+   ]
+  },
+  {
+   "file": "genetic_abnormality/TV6_17_IMG_8209_aug8.jpg",
+   "split": "train",
+   "type": "aug",
+   "keying": "base_img",
+   "group_key": "genetic_abnormality|8209",
+   "group_size": 8,
+   "n_real_in_group": 2,
+   "matched_to_real_parent": true,
+   "grouped_test_fold": 1,
+   "grouped_val_folds": [
+    3
+   ],
+   "grouped_fit_folds": [
+    0,
+    2,
+    4
+   ]
+  },
+  {
+   "file": "genetic_abnormality/TV6_17_IMG_8210__on__TV3_16_IMG_1248_paste18.jpg",
+   "split": "train",
+   "type": "paste",
+   "keying": "host_img",
+   "group_key": "genetic_abnormality|8210",
+   "group_size": 6,
+   "n_real_in_group": 2,
+   "matched_to_real_parent": true,
+   "grouped_test_fold": 1,
+   "grouped_val_folds": [],
+   "grouped_fit_folds": [
+    0,
+    2,
+    3,
+    4
+   ]
+  },
+  {
+   "file": "genetic_abnormality/TV6_17_IMG_8210__on__TV3_16_IMG_1414_paste11.jpg",
+   "split": "train",
+   "type": "paste",
+   "keying": "host_img",
+   "group_key": "genetic_abnormality|8210",
+   "group_size": 6,
+   "n_real_in_group": 2,
+   "matched_to_real_parent": true,
+   "grouped_test_fold": 1,
+   "grouped_val_folds": [],
+   "grouped_fit_folds": [
+    0,
+    2,
+    3,
+    4
+   ]
+  },
+  {
+   "file": "genetic_abnormality/TV6_17_IMG_8210_aug9.jpg",
+   "split": "train",
+   "type": "aug",
+   "keying": "base_img",
+   "group_key": "genetic_abnormality|8210",
+   "group_size": 6,
+   "n_real_in_group": 2,
+   "matched_to_real_parent": true,
+   "grouped_test_fold": 1,
+   "grouped_val_folds": [],
+   "grouped_fit_folds": [
+    0,
+    2,
+    3,
+    4
+   ]
+  },
+  {
+   "file": "genetic_abnormality/TV6_17_IMG_8211__on__TV3_16_IMG_0545_paste9.jpg",
+   "split": "train",
+   "type": "paste",
+   "keying": "host_img",
+   "group_key": "genetic_abnormality|8211",
+   "group_size": 5,
+   "n_real_in_group": 2,
+   "matched_to_real_parent": true,
+   "grouped_test_fold": 4,
+   "grouped_val_folds": [
+    0,
+    1
+   ],
+   "grouped_fit_folds": [
+    2,
+    3
+   ]
+  },
+  {
+   "file": "genetic_abnormality/TV6_17_IMG_8211__on__TV3_16_IMG_1248_paste19.jpg",
+   "split": "train",
+   "type": "paste",
+   "keying": "host_img",
+   "group_key": "genetic_abnormality|8211",
+   "group_size": 5,
+   "n_real_in_group": 2,
+   "matched_to_real_parent": true,
+   "grouped_test_fold": 4,
+   "grouped_val_folds": [
+    0,
+    1
+   ],
+   "grouped_fit_folds": [
+    2,
+    3
+   ]
+  },
+  {
+   "file": "genetic_abnormality/TV6_17_IMG_8211_aug10.jpg",
+   "split": "train",
+   "type": "aug",
+   "keying": "base_img",
+   "group_key": "genetic_abnormality|8211",
+   "group_size": 5,
+   "n_real_in_group": 2,
+   "matched_to_real_parent": true,
+   "grouped_test_fold": 4,
+   "grouped_val_folds": [
+    0,
+    1
+   ],
+   "grouped_fit_folds": [
+    2,
+    3
+   ]
+  },
+  {
+   "file": "genetic_abnormality/TV6_17_IMG_8212__on__TV3_16_IMG_0381_paste13.jpg",
+   "split": "train",
+   "type": "paste",
+   "keying": "host_img",
+   "group_key": "genetic_abnormality|8212",
+   "group_size": 7,
+   "n_real_in_group": 2,
+   "matched_to_real_parent": true,
+   "grouped_test_fold": 0,
+   "grouped_val_folds": [
+    2,
+    4
+   ],
+   "grouped_fit_folds": [
+    1,
+    3
+   ]
+  },
+  {
+   "file": "genetic_abnormality/TV6_17_IMG_8212__on__TV3_16_IMG_0549_paste10.jpg",
+   "split": "train",
+   "type": "paste",
+   "keying": "host_img",
+   "group_key": "genetic_abnormality|8212",
+   "group_size": 7,
+   "n_real_in_group": 2,
+   "matched_to_real_parent": true,
+   "grouped_test_fold": 0,
+   "grouped_val_folds": [
+    2,
+    4
+   ],
+   "grouped_fit_folds": [
+    1,
+    3
+   ]
+  },
+  {
+   "file": "genetic_abnormality/TV6_17_IMG_8212__on__TV3_16_IMG_0767_paste16.jpg",
+   "split": "train",
+   "type": "paste",
+   "keying": "host_img",
+   "group_key": "genetic_abnormality|8212",
+   "group_size": 7,
+   "n_real_in_group": 2,
+   "matched_to_real_parent": true,
+   "grouped_test_fold": 0,
+   "grouped_val_folds": [
+    2,
+    4
+   ],
+   "grouped_fit_folds": [
+    1,
+    3
+   ]
+  },
+  {
+   "file": "genetic_abnormality/TV6_17_IMG_8212_aug11.jpg",
+   "split": "train",
+   "type": "aug",
+   "keying": "base_img",
+   "group_key": "genetic_abnormality|8212",
+   "group_size": 7,
+   "n_real_in_group": 2,
+   "matched_to_real_parent": true,
+   "grouped_test_fold": 0,
+   "grouped_val_folds": [
+    2,
+    4
+   ],
+   "grouped_fit_folds": [
+    1,
+    3
+   ]
+  },
+  {
+   "file": "genetic_abnormality/TV6_17_IMG_8213_1__on__TV3_16_IMG_0410_paste21.jpg",
+   "split": "train",
+   "type": "paste",
+   "keying": "donor_img(tv-only host)",
+   "group_key": "genetic_abnormality|8213",
+   "group_size": 9,
+   "n_real_in_group": 3,
+   "matched_to_real_parent": true,
+   "grouped_test_fold": 2,
+   "grouped_val_folds": [
+    3
+   ],
+   "grouped_fit_folds": [
+    0,
+    1,
+    4
+   ]
+  },
+  {
+   "file": "genetic_abnormality/TV6_17_IMG_8213_1_aug13.jpg",
+   "split": "train",
+   "type": "aug",
+   "keying": "no_img(fallback singleton key)",
+   "group_key": "genetic_abnormality|8213",
+   "group_size": 9,
+   "n_real_in_group": 3,
+   "matched_to_real_parent": true,
+   "grouped_test_fold": 2,
+   "grouped_val_folds": [
+    3
+   ],
+   "grouped_fit_folds": [
+    0,
+    1,
+    4
+   ]
+  },
+  {
+   "file": "genetic_abnormality/TV6_17_IMG_8213__on__TV3_16_IMG_0359_paste5.jpg",
+   "split": "train",
+   "type": "paste",
+   "keying": "host_img",
+   "group_key": "genetic_abnormality|8213",
+   "group_size": 9,
+   "n_real_in_group": 3,
+   "matched_to_real_parent": true,
+   "grouped_test_fold": 2,
+   "grouped_val_folds": [
+    3
+   ],
+   "grouped_fit_folds": [
+    0,
+    1,
+    4
+   ]
+  },
+  {
+   "file": "genetic_abnormality/TV6_17_IMG_8213__on__TV3_16_IMG_0385_paste17.jpg",
+   "split": "train",
+   "type": "paste",
+   "keying": "host_img",
+   "group_key": "genetic_abnormality|8213",
+   "group_size": 9,
+   "n_real_in_group": 3,
+   "matched_to_real_parent": true,
+   "grouped_test_fold": 2,
+   "grouped_val_folds": [
+    3
+   ],
+   "grouped_fit_folds": [
+    0,
+    1,
+    4
+   ]
+  },
+  {
+   "file": "genetic_abnormality/TV6_17_IMG_8213_aug12.jpg",
+   "split": "train",
+   "type": "aug",
+   "keying": "base_img",
+   "group_key": "genetic_abnormality|8213",
+   "group_size": 9,
+   "n_real_in_group": 3,
+   "matched_to_real_parent": true,
+   "grouped_test_fold": 2,
+   "grouped_val_folds": [
+    3
+   ],
+   "grouped_fit_folds": [
+    0,
+    1,
+    4
+   ]
+  },
+  {
+   "file": "genetic_abnormality/TV6_17_IMG_8214__on__TV3_16_IMG_0548_paste12.jpg",
+   "split": "train",
+   "type": "paste",
+   "keying": "host_img",
+   "group_key": "genetic_abnormality|8214",
+   "group_size": 5,
+   "n_real_in_group": 2,
+   "matched_to_real_parent": true,
+   "grouped_test_fold": 0,
+   "grouped_val_folds": [],
+   "grouped_fit_folds": [
+    1,
+    2,
+    3,
+    4
+   ]
+  },
+  {
+   "file": "genetic_abnormality/TV6_17_IMG_8214_aug14.jpg",
+   "split": "train",
+   "type": "aug",
+   "keying": "base_img",
+   "group_key": "genetic_abnormality|8214",
+   "group_size": 5,
+   "n_real_in_group": 2,
+   "matched_to_real_parent": true,
+   "grouped_test_fold": 0,
+   "grouped_val_folds": [],
+   "grouped_fit_folds": [
+    1,
+    2,
+    3,
+    4
+   ]
+  },
+  {
+   "file": "genetic_abnormality/TV6_17_IMG_8215__on__TV3_16_IMG_0359_paste14.jpg",
+   "split": "train",
+   "type": "paste",
+   "keying": "host_img",
+   "group_key": "genetic_abnormality|8215",
+   "group_size": 8,
+   "n_real_in_group": 2,
+   "matched_to_real_parent": true,
+   "grouped_test_fold": 3,
+   "grouped_val_folds": [
+    1
+   ],
+   "grouped_fit_folds": [
+    0,
+    2,
+    4
+   ]
+  },
+  {
+   "file": "genetic_abnormality/TV6_17_IMG_8215__on__TV3_16_IMG_0548_paste23.jpg",
+   "split": "train",
+   "type": "paste",
+   "keying": "host_img",
+   "group_key": "genetic_abnormality|8215",
+   "group_size": 8,
+   "n_real_in_group": 2,
+   "matched_to_real_parent": true,
+   "grouped_test_fold": 3,
+   "grouped_val_folds": [
+    1
+   ],
+   "grouped_fit_folds": [
+    0,
+    2,
+    4
+   ]
+  },
+  {
+   "file": "genetic_abnormality/TV6_17_IMG_8215__on__TV3_16_IMG_1439_paste6.jpg",
+   "split": "train",
+   "type": "paste",
+   "keying": "host_img",
+   "group_key": "genetic_abnormality|8215",
+   "group_size": 8,
+   "n_real_in_group": 2,
+   "matched_to_real_parent": true,
+   "grouped_test_fold": 3,
+   "grouped_val_folds": [
+    1
+   ],
+   "grouped_fit_folds": [
+    0,
+    2,
+    4
+   ]
+  },
+  {
+   "file": "genetic_abnormality/TV6_17_IMG_8215__on__TV3_16_IMG_1567_paste25.jpg",
+   "split": "train",
+   "type": "paste",
+   "keying": "host_img",
+   "group_key": "genetic_abnormality|8215",
+   "group_size": 8,
+   "n_real_in_group": 2,
+   "matched_to_real_parent": true,
+   "grouped_test_fold": 3,
+   "grouped_val_folds": [
+    1
+   ],
+   "grouped_fit_folds": [
+    0,
+    2,
+    4
+   ]
+  },
+  {
+   "file": "genetic_abnormality/TV6_17_IMG_8215_aug15.jpg",
+   "split": "train",
+   "type": "aug",
+   "keying": "base_img",
+   "group_key": "genetic_abnormality|8215",
+   "group_size": 8,
+   "n_real_in_group": 2,
+   "matched_to_real_parent": true,
+   "grouped_test_fold": 3,
+   "grouped_val_folds": [
+    1
+   ],
+   "grouped_fit_folds": [
+    0,
+    2,
+    4
+   ]
+  },
+  {
+   "file": "genetic_abnormality/TV6_17_IMG_8216__on__TV3_16_IMG_0410_paste22.jpg",
+   "split": "train",
+   "type": "paste",
+   "keying": "host_img",
+   "group_key": "genetic_abnormality|8216",
+   "group_size": 9,
+   "n_real_in_group": 2,
+   "matched_to_real_parent": true,
+   "grouped_test_fold": 2,
+   "grouped_val_folds": [],
+   "grouped_fit_folds": [
+    0,
+    1,
+    3,
+    4
+   ]
+  },
+  {
+   "file": "genetic_abnormality/TV6_17_IMG_8216__on__TV3_16_IMG_0545_paste4.jpg",
+   "split": "train",
+   "type": "paste",
+   "keying": "host_img",
+   "group_key": "genetic_abnormality|8216",
+   "group_size": 9,
+   "n_real_in_group": 2,
+   "matched_to_real_parent": true,
+   "grouped_test_fold": 2,
+   "grouped_val_folds": [],
+   "grouped_fit_folds": [
+    0,
+    1,
+    3,
+    4
+   ]
+  },
+  {
+   "file": "genetic_abnormality/TV6_17_IMG_8216__on__TV3_16_IMG_0548_paste20.jpg",
+   "split": "train",
+   "type": "paste",
+   "keying": "host_img",
+   "group_key": "genetic_abnormality|8216",
+   "group_size": 9,
+   "n_real_in_group": 2,
+   "matched_to_real_parent": true,
+   "grouped_test_fold": 2,
+   "grouped_val_folds": [],
+   "grouped_fit_folds": [
+    0,
+    1,
+    3,
+    4
+   ]
+  },
+  {
+   "file": "genetic_abnormality/TV6_17_IMG_8216__on__TV3_16_IMG_0767_paste7.jpg",
+   "split": "train",
+   "type": "paste",
+   "keying": "host_img",
+   "group_key": "genetic_abnormality|8216",
+   "group_size": 9,
+   "n_real_in_group": 2,
+   "matched_to_real_parent": true,
+   "grouped_test_fold": 2,
+   "grouped_val_folds": [],
+   "grouped_fit_folds": [
+    0,
+    1,
+    3,
+    4
+   ]
+  },
+  {
+   "file": "genetic_abnormality/TV6_17_IMG_8216__on__TV3_16_IMG_1566_paste2.jpg",
+   "split": "train",
+   "type": "paste",
+   "keying": "host_img",
+   "group_key": "genetic_abnormality|8216",
+   "group_size": 9,
+   "n_real_in_group": 2,
+   "matched_to_real_parent": true,
+   "grouped_test_fold": 2,
+   "grouped_val_folds": [],
+   "grouped_fit_folds": [
+    0,
+    1,
+    3,
+    4
+   ]
+  },
+  {
+   "file": "genetic_abnormality/TV6_17_IMG_8216_aug16.jpg",
+   "split": "train",
+   "type": "aug",
+   "keying": "base_img",
+   "group_key": "genetic_abnormality|8216",
+   "group_size": 9,
+   "n_real_in_group": 2,
+   "matched_to_real_parent": true,
+   "grouped_test_fold": 2,
+   "grouped_val_folds": [],
+   "grouped_fit_folds": [
+    0,
+    1,
+    3,
+    4
+   ]
+  },
+  {
+   "file": "genetic_abnormality/TV6_17_IMG_8217__on__TV3_16_IMG_0375_paste24.jpg",
+   "split": "train",
+   "type": "paste",
+   "keying": "host_img",
+   "group_key": "genetic_abnormality|8217",
+   "group_size": 5,
+   "n_real_in_group": 2,
+   "matched_to_real_parent": true,
+   "grouped_test_fold": 4,
+   "grouped_val_folds": [
+    1,
+    2,
+    3
+   ],
+   "grouped_fit_folds": [
+    0
+   ]
+  },
+  {
+   "file": "genetic_abnormality/TV6_17_IMG_8217__on__TV3_16_IMG_0767_paste15.jpg",
+   "split": "train",
+   "type": "paste",
+   "keying": "host_img",
+   "group_key": "genetic_abnormality|8217",
+   "group_size": 5,
+   "n_real_in_group": 2,
+   "matched_to_real_parent": true,
+   "grouped_test_fold": 4,
+   "grouped_val_folds": [
+    1,
+    2,
+    3
+   ],
+   "grouped_fit_folds": [
+    0
+   ]
+  },
+  {
+   "file": "genetic_abnormality/TV6_17_IMG_8217_aug17.jpg",
+   "split": "train",
+   "type": "aug",
+   "keying": "base_img",
+   "group_key": "genetic_abnormality|8217",
+   "group_size": 5,
+   "n_real_in_group": 2,
+   "matched_to_real_parent": true,
+   "grouped_test_fold": 4,
+   "grouped_val_folds": [
+    1,
+    2,
+    3
+   ],
+   "grouped_fit_folds": [
+    0
+   ]
+  },
+  {
+   "file": "pvy/TV3_9_IMG_0113_aug1.jpg",
+   "split": "train",
+   "type": "aug",
+   "keying": "base_img",
+   "group_key": "pvy|0113",
+   "group_size": 3,
+   "n_real_in_group": 2,
+   "matched_to_real_parent": true,
+   "grouped_test_fold": 1,
+   "grouped_val_folds": [
+    2
+   ],
+   "grouped_fit_folds": [
+    0,
+    3,
+    4
+   ]
+  },
+  {
+   "file": "pvy/TV3_9_IMG_0178_aug2.jpg",
+   "split": "train",
+   "type": "aug",
+   "keying": "base_img",
+   "group_key": "pvy|0178",
+   "group_size": 3,
+   "n_real_in_group": 2,
+   "matched_to_real_parent": true,
+   "grouped_test_fold": 2,
+   "grouped_val_folds": [],
+   "grouped_fit_folds": [
+    0,
+    1,
+    3,
+    4
+   ]
+  },
+  {
+   "file": "pvy/TV3_9_IMG_0182_aug3.jpg",
+   "split": "train",
+   "type": "aug",
+   "keying": "base_img",
+   "group_key": "pvy|0182",
+   "group_size": 3,
+   "n_real_in_group": 2,
+   "matched_to_real_parent": true,
+   "grouped_test_fold": 3,
+   "grouped_val_folds": [],
+   "grouped_fit_folds": [
+    0,
+    1,
+    2,
+    4
+   ]
+  },
+  {
+   "file": "pvy/TV6_13_IMG_1603__on__TV3_16_IMG_0382_paste3.jpg",
+   "split": "train",
+   "type": "paste",
+   "keying": "host_img",
+   "group_key": "pvy|1603",
+   "group_size": 3,
+   "n_real_in_group": 2,
+   "matched_to_real_parent": true,
+   "grouped_test_fold": 2,
+   "grouped_val_folds": [],
+   "grouped_fit_folds": [
+    0,
+    1,
+    3,
+    4
+   ]
+  },
+  {
+   "file": "pvy/TV6_13_IMG_1776__on__TV3_16_IMG_1415_paste5.jpg",
+   "split": "train",
+   "type": "paste",
+   "keying": "host_img",
+   "group_key": "pvy|1776",
+   "group_size": 3,
+   "n_real_in_group": 2,
+   "matched_to_real_parent": true,
+   "grouped_test_fold": 2,
+   "grouped_val_folds": [],
+   "grouped_fit_folds": [
+    0,
+    1,
+    3,
+    4
+   ]
+  },
+  {
+   "file": "pvy/TV6_13_IMG_6593__on__TV3_9_IMG_9101_paste4.jpg",
+   "split": "train",
+   "type": "paste",
+   "keying": "host_img",
+   "group_key": "pvy|6593",
+   "group_size": 3,
+   "n_real_in_group": 2,
+   "matched_to_real_parent": true,
+   "grouped_test_fold": 0,
+   "grouped_val_folds": [
+    1,
+    3
+   ],
+   "grouped_fit_folds": [
+    2,
+    4
+   ]
+  },
+  {
+   "file": "pvy/TV6_13_IMG_6811__on__TV3_9_IMG_9534_paste2.jpg",
+   "split": "train",
+   "type": "paste",
+   "keying": "host_img",
+   "group_key": "pvy|6811",
+   "group_size": 3,
+   "n_real_in_group": 2,
+   "matched_to_real_parent": true,
+   "grouped_test_fold": 3,
+   "grouped_val_folds": [],
+   "grouped_fit_folds": [
+    0,
+    1,
+    2,
+    4
+   ]
+  },
+  {
+   "file": "pvy/TV6_13_IMG_9183__on__TV3_16_IMG_0548_paste1.jpg",
+   "split": "train",
+   "type": "paste",
+   "keying": "host_img",
+   "group_key": "pvy|9183",
+   "group_size": 3,
+   "n_real_in_group": 2,
+   "matched_to_real_parent": true,
+   "grouped_test_fold": 3,
+   "grouped_val_folds": [],
+   "grouped_fit_folds": [
+    0,
+    1,
+    2,
+    4
+   ]
+  },
+  {
+   "file": "tswv/TV3_10_IMG20210719155116_aug1.jpg",
+   "split": "train",
+   "type": "aug",
+   "keying": "no_img(fallback singleton key)",
+   "group_key": "tswv|TV3_10_IMG20210719155116_aug1",
+   "group_size": 1,
+   "n_real_in_group": 0,
+   "matched_to_real_parent": false,
+   "grouped_test_fold": 0,
+   "grouped_val_folds": [
+    1,
+    4
+   ],
+   "grouped_fit_folds": [
+    2,
+    3
+   ]
+  },
+  {
+   "file": "tswv/TV3_10_IMG20210719155124_aug2.jpg",
+   "split": "train",
+   "type": "aug",
+   "keying": "no_img(fallback singleton key)",
+   "group_key": "tswv|TV3_10_IMG20210719155124_aug2",
+   "group_size": 1,
+   "n_real_in_group": 0,
+   "matched_to_real_parent": false,
+   "grouped_test_fold": 2,
+   "grouped_val_folds": [],
+   "grouped_fit_folds": [
+    0,
+    1,
+    3,
+    4
+   ]
+  },
+  {
+   "file": "tswv/TV3_10_IMG_1067_aug3.jpg",
+   "split": "train",
+   "type": "aug",
+   "keying": "base_img",
+   "group_key": "tswv|1067",
+   "group_size": 2,
+   "n_real_in_group": 1,
+   "matched_to_real_parent": true,
+   "grouped_test_fold": 0,
+   "grouped_val_folds": [
+    4
+   ],
+   "grouped_fit_folds": [
+    1,
+    2,
+    3
+   ]
+  },
+  {
+   "file": "tswv/TV3_10_IMG_8682_aug4.jpg",
+   "split": "train",
+   "type": "aug",
+   "keying": "base_img",
+   "group_key": "tswv|8682",
+   "group_size": 3,
+   "n_real_in_group": 1,
+   "matched_to_real_parent": true,
+   "grouped_test_fold": 1,
+   "grouped_val_folds": [
+    0,
+    3
+   ],
+   "grouped_fit_folds": [
+    2,
+    4
+   ]
+  },
+  {
+   "file": "tswv/TV3_10_IMG_8689_aug5.jpg",
+   "split": "train",
+   "type": "aug",
+   "keying": "base_img",
+   "group_key": "tswv|8689",
+   "group_size": 2,
+   "n_real_in_group": 1,
+   "matched_to_real_parent": true,
+   "grouped_test_fold": 4,
+   "grouped_val_folds": [],
+   "grouped_fit_folds": [
+    0,
+    1,
+    2,
+    3
+   ]
+  },
+  {
+   "file": "tswv/TV3_10_IMG_8690_aug6.jpg",
+   "split": "train",
+   "type": "aug",
+   "keying": "base_img",
+   "group_key": "tswv|8690",
+   "group_size": 3,
+   "n_real_in_group": 1,
+   "matched_to_real_parent": true,
+   "grouped_test_fold": 0,
+   "grouped_val_folds": [],
+   "grouped_fit_folds": [
+    1,
+    2,
+    3,
+    4
+   ]
+  },
+  {
+   "file": "tswv/TV6_14_10_aug8.jpg",
+   "split": "train",
+   "type": "aug",
+   "keying": "no_img(fallback singleton key)",
+   "group_key": "tswv|TV6_14_10_aug8",
+   "group_size": 1,
+   "n_real_in_group": 0,
+   "matched_to_real_parent": false,
+   "grouped_test_fold": 2,
+   "grouped_val_folds": [],
+   "grouped_fit_folds": [
+    0,
+    1,
+    3,
+    4
+   ]
+  },
+  {
+   "file": "tswv/TV6_14_11__on__TV3_16_IMG_0349_paste5.jpg",
+   "split": "train",
+   "type": "paste",
+   "keying": "donor_img(tv-only host)",
+   "group_key": "tswv|0349",
+   "group_size": 2,
+   "n_real_in_group": 0,
+   "matched_to_real_parent": false,
+   "grouped_test_fold": 3,
+   "grouped_val_folds": [],
+   "grouped_fit_folds": [
+    0,
+    1,
+    2,
+    4
+   ]
+  },
+  {
+   "file": "tswv/TV6_14_11__on__TV3_16_IMG_1252_paste18.jpg",
+   "split": "train",
+   "type": "paste",
+   "keying": "donor_img(tv-only host)",
+   "group_key": "tswv|1252",
+   "group_size": 2,
+   "n_real_in_group": 0,
+   "matched_to_real_parent": false,
+   "grouped_test_fold": 2,
+   "grouped_val_folds": [
+    4
+   ],
+   "grouped_fit_folds": [
+    0,
+    1,
+    3
+   ]
+  },
+  {
+   "file": "tswv/TV6_14_11__on__TV3_16_IMG_1567_paste4.jpg",
+   "split": "train",
+   "type": "paste",
+   "keying": "donor_img(tv-only host)",
+   "group_key": "tswv|1567",
+   "group_size": 1,
+   "n_real_in_group": 0,
+   "matched_to_real_parent": false,
+   "grouped_test_fold": 1,
+   "grouped_val_folds": [
+    3,
+    4
+   ],
+   "grouped_fit_folds": [
+    0,
+    2
+   ]
+  },
+  {
+   "file": "tswv/TV6_14_11_aug9.jpg",
+   "split": "train",
+   "type": "aug",
+   "keying": "no_img(fallback singleton key)",
+   "group_key": "tswv|TV6_14_11_aug9",
+   "group_size": 1,
+   "n_real_in_group": 0,
+   "matched_to_real_parent": false,
+   "grouped_test_fold": 1,
+   "grouped_val_folds": [],
+   "grouped_fit_folds": [
+    0,
+    2,
+    3,
+    4
+   ]
+  },
+  {
+   "file": "tswv/TV6_14_12__on__TV3_16_IMG_0415_paste6.jpg",
+   "split": "train",
+   "type": "paste",
+   "keying": "donor_img(tv-only host)",
+   "group_key": "tswv|0415",
+   "group_size": 1,
+   "n_real_in_group": 0,
+   "matched_to_real_parent": false,
+   "grouped_test_fold": 4,
+   "grouped_val_folds": [
+    1,
+    2
+   ],
+   "grouped_fit_folds": [
+    0,
+    3
+   ]
+  },
+  {
+   "file": "tswv/TV6_14_12_aug10.jpg",
+   "split": "train",
+   "type": "aug",
+   "keying": "no_img(fallback singleton key)",
+   "group_key": "tswv|TV6_14_12_aug10",
+   "group_size": 1,
+   "n_real_in_group": 0,
+   "matched_to_real_parent": false,
+   "grouped_test_fold": 3,
+   "grouped_val_folds": [],
+   "grouped_fit_folds": [
+    0,
+    1,
+    2,
+    4
+   ]
+  },
+  {
+   "file": "tswv/TV6_14_1__on__TV3_16_IMG_0354_paste13.jpg",
+   "split": "train",
+   "type": "paste",
+   "keying": "donor_img(tv-only host)",
+   "group_key": "tswv|0354",
+   "group_size": 1,
+   "n_real_in_group": 0,
+   "matched_to_real_parent": false,
+   "grouped_test_fold": 4,
+   "grouped_val_folds": [],
+   "grouped_fit_folds": [
+    0,
+    1,
+    2,
+    3
+   ]
+  },
+  {
+   "file": "tswv/TV6_14_1__on__TV3_16_IMG_0549_paste2.jpg",
+   "split": "train",
+   "type": "paste",
+   "keying": "donor_img(tv-only host)",
+   "group_key": "tswv|0549",
+   "group_size": 2,
+   "n_real_in_group": 0,
+   "matched_to_real_parent": false,
+   "grouped_test_fold": 1,
+   "grouped_val_folds": [],
+   "grouped_fit_folds": [
+    0,
+    2,
+    3,
+    4
+   ]
+  },
+  {
+   "file": "tswv/TV6_14_1__on__TV3_16_IMG_1252_paste19.jpg",
+   "split": "train",
+   "type": "paste",
+   "keying": "donor_img(tv-only host)",
+   "group_key": "tswv|1252",
+   "group_size": 2,
+   "n_real_in_group": 0,
+   "matched_to_real_parent": false,
+   "grouped_test_fold": 2,
+   "grouped_val_folds": [
+    4
+   ],
+   "grouped_fit_folds": [
+    0,
+    1,
+    3
+   ]
+  },
+  {
+   "file": "tswv/TV6_14_1_aug7.jpg",
+   "split": "train",
+   "type": "aug",
+   "keying": "no_img(fallback singleton key)",
+   "group_key": "tswv|TV6_14_1_aug7",
+   "group_size": 1,
+   "n_real_in_group": 0,
+   "matched_to_real_parent": false,
+   "grouped_test_fold": 4,
+   "grouped_val_folds": [],
+   "grouped_fit_folds": [
+    0,
+    1,
+    2,
+    3
+   ]
+  },
+  {
+   "file": "tswv/TV6_14_2__on__TV3_16_IMG_0410_paste12.jpg",
+   "split": "train",
+   "type": "paste",
+   "keying": "donor_img(tv-only host)",
+   "group_key": "tswv|0410",
+   "group_size": 2,
+   "n_real_in_group": 0,
+   "matched_to_real_parent": false,
+   "grouped_test_fold": 3,
+   "grouped_val_folds": [
+    4
+   ],
+   "grouped_fit_folds": [
+    0,
+    1,
+    2
+   ]
+  },
+  {
+   "file": "tswv/TV6_14_2_aug11.jpg",
+   "split": "train",
+   "type": "aug",
+   "keying": "no_img(fallback singleton key)",
+   "group_key": "tswv|TV6_14_2_aug11",
+   "group_size": 1,
+   "n_real_in_group": 0,
+   "matched_to_real_parent": false,
+   "grouped_test_fold": 4,
+   "grouped_val_folds": [],
+   "grouped_fit_folds": [
+    0,
+    1,
+    2,
+    3
+   ]
+  },
+  {
+   "file": "tswv/TV6_14_3__on__TV3_16_IMG_0410_paste11.jpg",
+   "split": "train",
+   "type": "paste",
+   "keying": "donor_img(tv-only host)",
+   "group_key": "tswv|0410",
+   "group_size": 2,
+   "n_real_in_group": 0,
+   "matched_to_real_parent": false,
+   "grouped_test_fold": 3,
+   "grouped_val_folds": [
+    4
+   ],
+   "grouped_fit_folds": [
+    0,
+    1,
+    2
+   ]
+  },
+  {
+   "file": "tswv/TV6_14_3__on__TV3_16_IMG_0549_paste24.jpg",
+   "split": "train",
+   "type": "paste",
+   "keying": "donor_img(tv-only host)",
+   "group_key": "tswv|0549",
+   "group_size": 2,
+   "n_real_in_group": 0,
+   "matched_to_real_parent": false,
+   "grouped_test_fold": 1,
+   "grouped_val_folds": [],
+   "grouped_fit_folds": [
+    0,
+    2,
+    3,
+    4
+   ]
+  },
+  {
+   "file": "tswv/TV6_14_3_aug12.jpg",
+   "split": "train",
+   "type": "aug",
+   "keying": "no_img(fallback singleton key)",
+   "group_key": "tswv|TV6_14_3_aug12",
+   "group_size": 1,
+   "n_real_in_group": 0,
+   "matched_to_real_parent": false,
+   "grouped_test_fold": 2,
+   "grouped_val_folds": [],
+   "grouped_fit_folds": [
+    0,
+    1,
+    3,
+    4
+   ]
+  },
+  {
+   "file": "tswv/TV6_14_4_aug13.jpg",
+   "split": "train",
+   "type": "aug",
+   "keying": "no_img(fallback singleton key)",
+   "group_key": "tswv|TV6_14_4_aug13",
+   "group_size": 1,
+   "n_real_in_group": 0,
+   "matched_to_real_parent": false,
+   "grouped_test_fold": 3,
+   "grouped_val_folds": [
+    4
+   ],
+   "grouped_fit_folds": [
+    0,
+    1,
+    2
+   ]
+  },
+  {
+   "file": "tswv/TV6_14_5__on__TV3_10_IMG_8682_paste23.jpg",
+   "split": "train",
+   "type": "paste",
+   "keying": "donor_img(tv-only host)",
+   "group_key": "tswv|8682",
+   "group_size": 3,
+   "n_real_in_group": 1,
+   "matched_to_real_parent": true,
+   "grouped_test_fold": 1,
+   "grouped_val_folds": [
+    0,
+    3
+   ],
+   "grouped_fit_folds": [
+    2,
+    4
+   ]
+  },
+  {
+   "file": "tswv/TV6_14_5__on__TV3_10_IMG_8690_paste10.jpg",
+   "split": "train",
+   "type": "paste",
+   "keying": "donor_img(tv-only host)",
+   "group_key": "tswv|8690",
+   "group_size": 3,
+   "n_real_in_group": 1,
+   "matched_to_real_parent": true,
+   "grouped_test_fold": 0,
+   "grouped_val_folds": [],
+   "grouped_fit_folds": [
+    1,
+    2,
+    3,
+    4
+   ]
+  },
+  {
+   "file": "tswv/TV6_14_5__on__TV3_16_IMG_0349_paste22.jpg",
+   "split": "train",
+   "type": "paste",
+   "keying": "donor_img(tv-only host)",
+   "group_key": "tswv|0349",
+   "group_size": 2,
+   "n_real_in_group": 0,
+   "matched_to_real_parent": false,
+   "grouped_test_fold": 3,
+   "grouped_val_folds": [],
+   "grouped_fit_folds": [
+    0,
+    1,
+    2,
+    4
+   ]
+  },
+  {
+   "file": "tswv/TV6_14_5__on__TV3_16_IMG_0385_paste9.jpg",
+   "split": "train",
+   "type": "paste",
+   "keying": "donor_img(tv-only host)",
+   "group_key": "tswv|0385",
+   "group_size": 1,
+   "n_real_in_group": 0,
+   "matched_to_real_parent": false,
+   "grouped_test_fold": 3,
+   "grouped_val_folds": [
+    2,
+    4
+   ],
+   "grouped_fit_folds": [
+    0,
+    1
+   ]
+  },
+  {
+   "file": "tswv/TV6_14_5__on__TV3_16_IMG_0760_paste17.jpg",
+   "split": "train",
+   "type": "paste",
+   "keying": "donor_img(tv-only host)",
+   "group_key": "tswv|0760",
+   "group_size": 1,
+   "n_real_in_group": 0,
+   "matched_to_real_parent": false,
+   "grouped_test_fold": 3,
+   "grouped_val_folds": [],
+   "grouped_fit_folds": [
+    0,
+    1,
+    2,
+    4
+   ]
+  },
+  {
+   "file": "tswv/TV6_14_5__on__TV3_16_IMG_1248_paste16.jpg",
+   "split": "train",
+   "type": "paste",
+   "keying": "donor_img(tv-only host)",
+   "group_key": "tswv|1248",
+   "group_size": 2,
+   "n_real_in_group": 0,
+   "matched_to_real_parent": false,
+   "grouped_test_fold": 0,
+   "grouped_val_folds": [],
+   "grouped_fit_folds": [
+    1,
+    2,
+    3,
+    4
+   ]
+  },
+  {
+   "file": "tswv/TV6_14_5__on__TV3_16_IMG_1414_paste21.jpg",
+   "split": "train",
+   "type": "paste",
+   "keying": "donor_img(tv-only host)",
+   "group_key": "tswv|1414",
+   "group_size": 3,
+   "n_real_in_group": 0,
+   "matched_to_real_parent": false,
+   "grouped_test_fold": 3,
+   "grouped_val_folds": [
+    4
+   ],
+   "grouped_fit_folds": [
+    0,
+    1,
+    2
+   ]
+  },
+  {
+   "file": "tswv/TV6_14_5_aug14.jpg",
+   "split": "train",
+   "type": "aug",
+   "keying": "no_img(fallback singleton key)",
+   "group_key": "tswv|TV6_14_5_aug14",
+   "group_size": 1,
+   "n_real_in_group": 0,
+   "matched_to_real_parent": false,
+   "grouped_test_fold": 4,
+   "grouped_val_folds": [],
+   "grouped_fit_folds": [
+    0,
+    1,
+    2,
+    3
+   ]
+  },
+  {
+   "file": "tswv/TV6_14_6__on__TV3_16_IMG_1248_paste15.jpg",
+   "split": "train",
+   "type": "paste",
+   "keying": "donor_img(tv-only host)",
+   "group_key": "tswv|1248",
+   "group_size": 2,
+   "n_real_in_group": 0,
+   "matched_to_real_parent": false,
+   "grouped_test_fold": 0,
+   "grouped_val_folds": [],
+   "grouped_fit_folds": [
+    1,
+    2,
+    3,
+    4
+   ]
+  },
+  {
+   "file": "tswv/TV6_14_6_aug15.jpg",
+   "split": "train",
+   "type": "aug",
+   "keying": "no_img(fallback singleton key)",
+   "group_key": "tswv|TV6_14_6_aug15",
+   "group_size": 1,
+   "n_real_in_group": 0,
+   "matched_to_real_parent": false,
+   "grouped_test_fold": 1,
+   "grouped_val_folds": [
+    3
+   ],
+   "grouped_fit_folds": [
+    0,
+    2,
+    4
+   ]
+  },
+  {
+   "file": "tswv/TV6_14_7__on__TV3_16_IMG_0375_paste1.jpg",
+   "split": "train",
+   "type": "paste",
+   "keying": "donor_img(tv-only host)",
+   "group_key": "tswv|0375",
+   "group_size": 1,
+   "n_real_in_group": 0,
+   "matched_to_real_parent": false,
+   "grouped_test_fold": 0,
+   "grouped_val_folds": [
+    4
+   ],
+   "grouped_fit_folds": [
+    1,
+    2,
+    3
+   ]
+  },
+  {
+   "file": "tswv/TV6_14_7__on__TV3_16_IMG_0646_paste25.jpg",
+   "split": "train",
+   "type": "paste",
+   "keying": "donor_img(tv-only host)",
+   "group_key": "tswv|0646",
+   "group_size": 1,
+   "n_real_in_group": 0,
+   "matched_to_real_parent": false,
+   "grouped_test_fold": 4,
+   "grouped_val_folds": [],
+   "grouped_fit_folds": [
+    0,
+    1,
+    2,
+    3
+   ]
+  },
+  {
+   "file": "tswv/TV6_14_7__on__TV3_16_IMG_1414_paste7.jpg",
+   "split": "train",
+   "type": "paste",
+   "keying": "donor_img(tv-only host)",
+   "group_key": "tswv|1414",
+   "group_size": 3,
+   "n_real_in_group": 0,
+   "matched_to_real_parent": false,
+   "grouped_test_fold": 3,
+   "grouped_val_folds": [
+    4
+   ],
+   "grouped_fit_folds": [
+    0,
+    1,
+    2
+   ]
+  },
+  {
+   "file": "tswv/TV6_14_7_aug16.jpg",
+   "split": "train",
+   "type": "aug",
+   "keying": "no_img(fallback singleton key)",
+   "group_key": "tswv|TV6_14_7_aug16",
+   "group_size": 1,
+   "n_real_in_group": 0,
+   "matched_to_real_parent": false,
+   "grouped_test_fold": 1,
+   "grouped_val_folds": [],
+   "grouped_fit_folds": [
+    0,
+    2,
+    3,
+    4
+   ]
+  },
+  {
+   "file": "tswv/TV6_14_8__on__TV3_16_IMG_1255_paste8.jpg",
+   "split": "train",
+   "type": "paste",
+   "keying": "donor_img(tv-only host)",
+   "group_key": "tswv|1255",
+   "group_size": 1,
+   "n_real_in_group": 0,
+   "matched_to_real_parent": false,
+   "grouped_test_fold": 1,
+   "grouped_val_folds": [
+    0
+   ],
+   "grouped_fit_folds": [
+    2,
+    3,
+    4
+   ]
+  },
+  {
+   "file": "tswv/TV6_14_8__on__TV3_16_IMG_1414_paste14.jpg",
+   "split": "train",
+   "type": "paste",
+   "keying": "donor_img(tv-only host)",
+   "group_key": "tswv|1414",
+   "group_size": 3,
+   "n_real_in_group": 0,
+   "matched_to_real_parent": false,
+   "grouped_test_fold": 3,
+   "grouped_val_folds": [
+    4
+   ],
+   "grouped_fit_folds": [
+    0,
+    1,
+    2
+   ]
+  },
+  {
+   "file": "tswv/TV6_14_8__on__TV3_16_IMG_1439_paste20.jpg",
+   "split": "train",
+   "type": "paste",
+   "keying": "donor_img(tv-only host)",
+   "group_key": "tswv|1439",
+   "group_size": 1,
+   "n_real_in_group": 0,
+   "matched_to_real_parent": false,
+   "grouped_test_fold": 2,
+   "grouped_val_folds": [],
+   "grouped_fit_folds": [
+    0,
+    1,
+    3,
+    4
+   ]
+  },
+  {
+   "file": "tswv/TV6_14_9__on__TV3_16_IMG_0357_paste26.jpg",
+   "split": "train",
+   "type": "paste",
+   "keying": "donor_img(tv-only host)",
+   "group_key": "tswv|0357",
+   "group_size": 1,
+   "n_real_in_group": 0,
+   "matched_to_real_parent": false,
+   "grouped_test_fold": 2,
+   "grouped_val_folds": [
+    1
+   ],
+   "grouped_fit_folds": [
+    0,
+    3,
+    4
+   ]
+  },
+  {
+   "file": "tswv/TV6_14_9__on__TV3_16_IMG_1415_paste3.jpg",
+   "split": "train",
+   "type": "paste",
+   "keying": "donor_img(tv-only host)",
+   "group_key": "tswv|1415",
+   "group_size": 1,
+   "n_real_in_group": 0,
+   "matched_to_real_parent": false,
+   "grouped_test_fold": 4,
+   "grouped_val_folds": [
+    0
+   ],
+   "grouped_fit_folds": [
+    1,
+    2,
+    3
+   ]
+  }
+ ],
+ "cross_set_candidate_pair_files": [
+  {
+   "aug": "TV6_8_12_aug7.jpg",
+   "parent": "TV6_8_12.jpg",
+   "fold": 0,
+   "aug_side": "fit",
+   "parent_side": "test"
+  },
+  {
+   "aug": "TV6_8_12_aug7.jpg",
+   "parent": "TV6_8_12.jpg",
+   "fold": 2,
+   "aug_side": "test",
+   "parent_side": "fit"
+  },
+  {
+   "aug": "TV6_8_15_aug8.jpg",
+   "parent": "TV6_8_15.jpg",
+   "fold": 1,
+   "aug_side": "test",
+   "parent_side": "fit"
+  },
+  {
+   "aug": "TV6_8_15_aug8.jpg",
+   "parent": "TV6_8_15.jpg",
+   "fold": 2,
+   "aug_side": "fit",
+   "parent_side": "test"
+  },
+  {
+   "aug": "TV6_8_17_aug9.jpg",
+   "parent": "TV6_8_17.jpg",
+   "fold": 0,
+   "aug_side": "test",
+   "parent_side": "fit"
+  },
+  {
+   "aug": "TV6_8_17_aug9.jpg",
+   "parent": "TV6_8_17.jpg",
+   "fold": 4,
+   "aug_side": "fit",
+   "parent_side": "test"
+  },
+  {
+   "aug": "TV6_8_18_aug10.jpg",
+   "parent": "TV6_8_18.jpg",
+   "fold": 1,
+   "aug_side": "fit",
+   "parent_side": "test"
+  },
+  {
+   "aug": "TV6_8_18_aug10.jpg",
+   "parent": "TV6_8_18.jpg",
+   "fold": 4,
+   "aug_side": "test",
+   "parent_side": "fit"
+  },
+  {
+   "aug": "TV3_10_IMG20210719155116_aug1.jpg",
+   "parent": "TV3_10_IMG20210719155116.jpg",
+   "fold": 0,
+   "aug_side": "test",
+   "parent_side": "val"
+  },
+  {
+   "aug": "TV3_10_IMG20210719155116_aug1.jpg",
+   "parent": "TV3_10_IMG20210719155116.jpg",
+   "fold": 3,
+   "aug_side": "fit",
+   "parent_side": "test"
+  },
+  {
+   "aug": "TV3_10_IMG20210719155124_aug2.jpg",
+   "parent": "TV3_10_IMG20210719155124.jpg",
+   "fold": 0,
+   "aug_side": "fit",
+   "parent_side": "test"
+  },
+  {
+   "aug": "TV3_10_IMG20210719155124_aug2.jpg",
+   "parent": "TV3_10_IMG20210719155124.jpg",
+   "fold": 2,
+   "aug_side": "test",
+   "parent_side": "fit"
+  },
+  {
+   "aug": "TV6_14_10_aug8.jpg",
+   "parent": "TV6_14_10.jpg",
+   "fold": 0,
+   "aug_side": "fit",
+   "parent_side": "test"
+  },
+  {
+   "aug": "TV6_14_10_aug8.jpg",
+   "parent": "TV6_14_10.jpg",
+   "fold": 2,
+   "aug_side": "test",
+   "parent_side": "fit"
+  },
+  {
+   "aug": "TV6_14_11_aug9.jpg",
+   "parent": "TV6_14_11.jpg",
+   "fold": 1,
+   "aug_side": "test",
+   "parent_side": "fit"
+  },
+  {
+   "aug": "TV6_14_11_aug9.jpg",
+   "parent": "TV6_14_11.jpg",
+   "fold": 3,
+   "aug_side": "fit",
+   "parent_side": "test"
+  },
+  {
+   "aug": "TV6_14_12_aug10.jpg",
+   "parent": "TV6_14_12.jpg",
+   "fold": 0,
+   "aug_side": "fit",
+   "parent_side": "test"
+  },
+  {
+   "aug": "TV6_14_12_aug10.jpg",
+   "parent": "TV6_14_12.jpg",
+   "fold": 3,
+   "aug_side": "test",
+   "parent_side": "fit"
+  },
+  {
+   "aug": "TV6_14_2_aug11.jpg",
+   "parent": "TV6_14_2.jpg",
+   "fold": 2,
+   "aug_side": "fit",
+   "parent_side": "test"
+  },
+  {
+   "aug": "TV6_14_2_aug11.jpg",
+   "parent": "TV6_14_2.jpg",
+   "fold": 4,
+   "aug_side": "test",
+   "parent_side": "val"
+  },
+  {
+   "aug": "TV6_14_3_aug12.jpg",
+   "parent": "TV6_14_3.jpg",
+   "fold": 1,
+   "aug_side": "fit",
+   "parent_side": "test"
+  },
+  {
+   "aug": "TV6_14_3_aug12.jpg",
+   "parent": "TV6_14_3.jpg",
+   "fold": 2,
+   "aug_side": "test",
+   "parent_side": "fit"
+  },
+  {
+   "aug": "TV6_14_4_aug13.jpg",
+   "parent": "TV6_14_4.jpg",
+   "fold": 1,
+   "aug_side": "fit",
+   "parent_side": "test"
+  },
+  {
+   "aug": "TV6_14_4_aug13.jpg",
+   "parent": "TV6_14_4.jpg",
+   "fold": 3,
+   "aug_side": "test",
+   "parent_side": "fit"
+  },
+  {
+   "aug": "TV6_14_5_aug14.jpg",
+   "parent": "TV6_14_5.jpg",
+   "fold": 3,
+   "aug_side": "fit",
+   "parent_side": "test"
+  },
+  {
+   "aug": "TV6_14_5_aug14.jpg",
+   "parent": "TV6_14_5.jpg",
+   "fold": 4,
+   "aug_side": "test",
+   "parent_side": "fit"
+  },
+  {
+   "aug": "TV6_14_6_aug15.jpg",
+   "parent": "TV6_14_6.jpg",
+   "fold": 0,
+   "aug_side": "fit",
+   "parent_side": "test"
+  },
+  {
+   "aug": "TV6_14_6_aug15.jpg",
+   "parent": "TV6_14_6.jpg",
+   "fold": 1,
+   "aug_side": "test",
+   "parent_side": "fit"
+  },
+  {
+   "aug": "TV6_14_7_aug16.jpg",
+   "parent": "TV6_14_7.jpg",
+   "fold": 1,
+   "aug_side": "test",
+   "parent_side": "fit"
+  },
+  {
+   "aug": "TV6_14_7_aug16.jpg",
+   "parent": "TV6_14_7.jpg",
+   "fold": 2,
+   "aug_side": "fit",
+   "parent_side": "test"
+  }
+ ]
+}

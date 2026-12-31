@@ -1,0 +1,183 @@
+{
+  "rng_seed": 20261208,
+  "n_boot": 10000,
+  "method": "cluster (seed-level) bootstrap over 15 shared support draws",
+  "result": {
+    "K=1": {
+      "SCALE (larger wins)": {
+        "axis": "SCALE (larger wins)",
+        "a": "ViT-L/14 CLIP FT",
+        "b": "ViT-B/32 CLIP FT",
+        "mean_diff_pp": 4.684666666666668,
+        "ci95_lo_pp": 1.9319833333333327,
+        "ci95_hi_pp": 7.486,
+        "spans_zero": false,
+        "borderline": false,
+        "verdict": "resolved (>0)",
+        "caveat": "clean: both contrastive CLIP laion2b, both full-FT",
+        "a_mean_pp": 50.14466666666667,
+        "b_mean_pp": 45.46
+      },
+      "PRETRAINING (contrastive wins)": {
+        "axis": "PRETRAINING (contrastive wins)",
+        "a": "ViT-L/14 CLIP FT",
+        "b": "ViT-L/16 sup FT",
+        "mean_diff_pp": 2.800666666666667,
+        "ci95_lo_pp": 0.04800000000000026,
+        "ci95_hi_pp": 5.602666666666665,
+        "spans_zero": false,
+        "borderline": true,
+        "verdict": "resolved (>0) \u2014 BORDERLINE (CI bound 0.05pp, ~tie at this power)",
+        "caveat": "CAVEAT (D2): arch/patch/scale also differ (ViT-L/14 304M vs ViT-L/16 102M)",
+        "a_mean_pp": 50.14466666666667,
+        "b_mean_pp": 47.344
+      },
+      "PROTOCOL (full-FT wins)": {
+        "axis": "PROTOCOL (full-FT wins)",
+        "a": "ViT-L/14 CLIP FT",
+        "b": "ViT-L/14 LP-FT",
+        "mean_diff_pp": 7.052666666666665,
+        "ci95_lo_pp": 4.054916666666667,
+        "ci95_hi_pp": 10.002449999999984,
+        "spans_zero": false,
+        "borderline": false,
+        "verdict": "resolved (>0)",
+        "caveat": "clean: same CLIP ViT-L/14 laion2b backbone",
+        "a_mean_pp": 50.14466666666667,
+        "b_mean_pp": 43.092000000000006
+      }
+    },
+    "K=2": {
+      "SCALE (larger wins)": {
+        "axis": "SCALE (larger wins)",
+        "a": "ViT-L/14 CLIP FT",
+        "b": "ViT-B/32 CLIP FT",
+        "mean_diff_pp": 5.752000000000003,
+        "ci95_lo_pp": 2.56266666666667,
+        "ci95_hi_pp": 8.940000000000005,
+        "spans_zero": false,
+        "borderline": false,
+        "verdict": "resolved (>0)",
+        "caveat": "clean: both contrastive CLIP laion2b, both full-FT",
+        "a_mean_pp": 62.36866666666666,
+        "b_mean_pp": 56.61666666666666
+      },
+      "PRETRAINING (contrastive wins)": {
+        "axis": "PRETRAINING (contrastive wins)",
+        "a": "ViT-L/14 CLIP FT",
+        "b": "ViT-L/16 sup FT",
+        "mean_diff_pp": 5.702666666666667,
+        "ci95_lo_pp": 1.4968666666666672,
+        "ci95_hi_pp": 9.908449999999986,
+        "spans_zero": false,
+        "borderline": false,
+        "verdict": "resolved (>0)",
+        "caveat": "CAVEAT (D2): arch/patch/scale also differ (ViT-L/14 304M vs ViT-L/16 102M)",
+        "a_mean_pp": 62.36866666666666,
+        "b_mean_pp": 56.666
+      },
+      "PROTOCOL (full-FT wins)": {
+        "axis": "PROTOCOL (full-FT wins)",
+        "a": "ViT-L/14 CLIP FT",
+        "b": "ViT-L/14 LP-FT",
+        "mean_diff_pp": 10.533333333333333,
+        "ci95_lo_pp": 8.069333333333335,
+        "ci95_hi_pp": 13.00041666666665,
+        "spans_zero": false,
+        "borderline": false,
+        "verdict": "resolved (>0)",
+        "caveat": "clean: same CLIP ViT-L/14 laion2b backbone",
+        "a_mean_pp": 62.36866666666666,
+        "b_mean_pp": 51.83533333333333
+      }
+    },
+    "K=5": {
+      "SCALE (larger wins)": {
+        "axis": "SCALE (larger wins)",
+        "a": "ViT-L/14 CLIP FT",
+        "b": "ViT-B/32 CLIP FT",
+        "mean_diff_pp": 6.038000000000001,
+        "ci95_lo_pp": 3.6720000000000015,
+        "ci95_hi_pp": 8.406683333333334,
+        "spans_zero": false,
+        "borderline": false,
+        "verdict": "resolved (>0)",
+        "caveat": "clean: both contrastive CLIP laion2b, both full-FT",
+        "a_mean_pp": 75.84533333333333,
+        "b_mean_pp": 69.80733333333333
+      },
+      "PRETRAINING (contrastive wins)": {
+        "axis": "PRETRAINING (contrastive wins)",
+        "a": "ViT-L/14 CLIP FT",
+        "b": "ViT-L/16 sup FT",
+        "mean_diff_pp": 3.1880000000000006,
+        "ci95_lo_pp": 1.2073333333333336,
+        "ci95_hi_pp": 5.023333333333335,
+        "spans_zero": false,
+        "borderline": false,
+        "verdict": "resolved (>0)",
+        "caveat": "CAVEAT (D2): arch/patch/scale also differ (ViT-L/14 304M vs ViT-L/16 102M)",
+        "a_mean_pp": 75.84533333333333,
+        "b_mean_pp": 72.65733333333331
+      },
+      "PROTOCOL (full-FT wins)": {
+        "axis": "PROTOCOL (full-FT wins)",
+        "a": "ViT-L/14 CLIP FT",
+        "b": "ViT-L/14 LP-FT",
+        "mean_diff_pp": 10.239333333333333,
+        "ci95_lo_pp": 9.079333333333329,
+        "ci95_hi_pp": 11.397333333333329,
+        "spans_zero": false,
+        "borderline": false,
+        "verdict": "resolved (>0)",
+        "caveat": "clean: same CLIP ViT-L/14 laion2b backbone",
+        "a_mean_pp": 75.84533333333333,
+        "b_mean_pp": 65.60599999999998
+      }
+    },
+    "K=10": {
+      "SCALE (larger wins)": {
+        "axis": "SCALE (larger wins)",
+        "a": "ViT-L/14 CLIP FT",
+        "b": "ViT-B/32 CLIP FT",
+        "mean_diff_pp": 1.5439999999999994,
+        "ci95_lo_pp": -1.405800000000002,
+        "ci95_hi_pp": 4.588683333333337,
+        "spans_zero": true,
+        "borderline": false,
+        "verdict": "TIE / underpowered (CI spans 0)",
+        "caveat": "clean: both contrastive CLIP laion2b, both full-FT",
+        "a_mean_pp": 79.27533333333334,
+        "b_mean_pp": 77.73133333333332
+      },
+      "PRETRAINING (contrastive wins)": {
+        "axis": "PRETRAINING (contrastive wins)",
+        "a": "ViT-L/14 CLIP FT",
+        "b": "ViT-L/16 sup FT",
+        "mean_diff_pp": 0.3880000000000002,
+        "ci95_lo_pp": -2.1233333333333313,
+        "ci95_hi_pp": 2.9973333333333336,
+        "spans_zero": true,
+        "borderline": false,
+        "verdict": "TIE / underpowered (CI spans 0)",
+        "caveat": "CAVEAT (D2): arch/patch/scale also differ (ViT-L/14 304M vs ViT-L/16 102M)",
+        "a_mean_pp": 79.27533333333334,
+        "b_mean_pp": 78.88733333333334
+      },
+      "PROTOCOL (full-FT wins)": {
+        "axis": "PROTOCOL (full-FT wins)",
+        "a": "ViT-L/14 CLIP FT",
+        "b": "ViT-L/14 LP-FT",
+        "mean_diff_pp": 4.734,
+        "ci95_lo_pp": 2.993316666666665,
+        "ci95_hi_pp": 6.3780166666666664,
+        "spans_zero": false,
+        "borderline": false,
+        "verdict": "resolved (>0)",
+        "caveat": "clean: same CLIP ViT-L/14 laion2b backbone",
+        "a_mean_pp": 79.27533333333334,
+        "b_mean_pp": 74.54133333333334
+      }
+    }
+  }
+}

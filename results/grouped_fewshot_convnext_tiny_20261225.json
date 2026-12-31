@@ -1,0 +1,49 @@
+{
+  "date": "2026-12-25",
+  "purpose": "ConvNeXt-tiny arm of the grouped few-shot escalation. Trigger met: same_recipe_split_control_20261224.json (fa62f78) confirmed the grouped DFN<ResNet-18 flip holds under an identical recipe on both splits. Adds ConvNeXt-tiny (strongest grouped CNN baseline, full-data 91.84%) to the grouped few-shot comparison to test whether the flip generalizes beyond ResNet-18.",
+  "protocol": {
+    "folds": "StratifiedGroupKFold(5, seed 42) over all 1571 TPDD images; group key (class, IMG-n); per fold fit/val/test by whole source-leaf groups (grouped_fewshot_canonical_20261205)",
+    "support_draw": "kshot_subset_idx(fit_pool_labels, K, seed+500) — same function/offset as the grouped few-shot archive and same_recipe_split_control",
+    "recipe": "ConvNeXt-tiny IMAGENET1K_V1, final classifier Linear replaced; body lr=3e-4, head(classifier[2]) lr=1e-3 wd=0; AdamW wd=0.01, cosine T_max=30, batch 32, AMP, grad-clip 1.0, 30ep, best-val epoch selection, test once at best-val (EXACT mirror of the resnet18 grouped few-shot arm; only backbone differs)",
+    "selection": "best-val epoch (val every epoch); test once at best-val",
+    "seeds_per_fold": 3,
+    "scope_note": "K=5/10 (flip region, matches same_recipe_split_control + escalation). Canonical single-config recipe (not a 9-config search); the '同规模内部搜索' clause is a separate matched-search extension if required."
+  },
+  "gpu": "Tesla T4",
+  "torch": "2.0.1+cu117",
+  "torchvision": "0.15.2+cu117",
+  "n_completed_cells": 30,
+  "aggregates": [
+    {
+      "arm": "convnext_tiny",
+      "K": 5,
+      "n_runs": 15,
+      "per_fold_mean": {
+        "0": 0.7569,
+        "1": 0.7648,
+        "2": 0.7548,
+        "3": 0.7285,
+        "4": 0.7457
+      },
+      "mean": 0.7502,
+      "std": 0.0275,
+      "sem": 0.0071
+    },
+    {
+      "arm": "convnext_tiny",
+      "K": 10,
+      "n_runs": 15,
+      "per_fold_mean": {
+        "0": 0.8306,
+        "1": 0.8361,
+        "2": 0.8318,
+        "3": 0.827,
+        "4": 0.8216
+      },
+      "mean": 0.8294,
+      "std": 0.019,
+      "sem": 0.0049
+    }
+  ],
+  "elapsed_s_total": 1756.5
+}

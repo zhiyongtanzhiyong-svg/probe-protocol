@@ -1,0 +1,95 @@
+{
+ "alert_rule": "top-1 in {cmv, pvy, tmv, tswv}",
+ "class_order_source": "scripts/analysis/viral_error_decomposition_20261227.py",
+ "configs": {
+  "dfn_probe_C1": {
+   "false_alarm_images": [],
+   "task_A_denominator": 33,
+   "task_A_named_specific_viral": 24,
+   "task_B_false_alarm_denominator": 105,
+   "task_B_false_alarms": 0,
+   "task_B_missed": 3,
+   "task_B_triggered_on_viral": 30
+  },
+  "dfn_probe_bestC": {
+   "false_alarm_images": [
+    {
+     "pred_class": "pvy",
+     "test_idx": 74,
+     "true_class": "sunscald"
+    }
+   ],
+   "task_A_denominator": 33,
+   "task_A_named_specific_viral": 27,
+   "task_B_false_alarm_denominator": 105,
+   "task_B_false_alarms": 1,
+   "task_B_missed": 2,
+   "task_B_triggered_on_viral": 31
+  },
+  "resnet18_finetuned_seed0": {
+   "false_alarm_images": [],
+   "task_A_denominator": 33,
+   "task_A_named_specific_viral": 24,
+   "task_B_false_alarm_denominator": 105,
+   "task_B_false_alarms": 0,
+   "task_B_missed": 4,
+   "task_B_triggered_on_viral": 29
+  }
+ },
+ "date": "2026-12-29",
+ "inputs": {
+  "preds": "results/canonical_fig_artifacts.json (clip/linear_C1, clip/linear_bestC, resnet/seed0; clip/test_labels)"
+ },
+ "nonviral_n": 105,
+ "note_costs": "m = cost of a missed viral image, f = cost of a false alarm; scenarios 3:1 / 1:1 / 1:3 are an illustrative sensitivity over the archived counts, not a fitted cost model.",
+ "note_resnet": "ResNet-18 uses the archived seed-0 representative predictions (per-image predictions for all 15 seeds are not archived); probes are deterministic single fits.",
+ "purpose": "Two-task read of the viral tier (specific-species naming vs review triggering) + illustrative alert-cost-weighted ranking; exact recomputation from archived per-image predictions.",
+ "scenario_cost_units": {
+  "1:1": {
+   "cost_units_by_config": {
+    "dfn_probe_C1": 3,
+    "dfn_probe_bestC": 3,
+    "resnet18_finetuned_seed0": 4
+   },
+   "f": 1,
+   "m": 1
+  },
+  "1:3": {
+   "cost_units_by_config": {
+    "dfn_probe_C1": 3,
+    "dfn_probe_bestC": 5,
+    "resnet18_finetuned_seed0": 4
+   },
+   "f": 3,
+   "m": 1
+  },
+  "3:1": {
+   "cost_units_by_config": {
+    "dfn_probe_C1": 9,
+    "dfn_probe_bestC": 7,
+    "resnet18_finetuned_seed0": 12
+   },
+   "f": 1,
+   "m": 3
+  }
+ },
+ "scenario_ranking_best_to_worst": {
+  "1:1": [
+   "dfn_probe_C1",
+   "dfn_probe_bestC",
+   "resnet18_finetuned_seed0"
+  ],
+  "1:3": [
+   "dfn_probe_C1",
+   "resnet18_finetuned_seed0",
+   "dfn_probe_bestC"
+  ],
+  "3:1": [
+   "dfn_probe_bestC",
+   "dfn_probe_C1",
+   "resnet18_finetuned_seed0"
+  ]
+ },
+ "test_n": 138,
+ "viral_n": 33
+}

@@ -1,0 +1,213 @@
+{
+  "date": "2026-12-11",
+  "gpu": "NVIDIA GeForce RTX 4070 Ti",
+  "torch": "2.4.1+cu121",
+  "open_clip": "2.32.0",
+  "purpose": "Grouped source-leaf replication of the canonical full-data fine-tuned CLIP recipe (P0.1 minimum decision-rule run; full grouped HPO pending due to compute budget).",
+  "grouping_key": "(label, IMG_NNNN); TV prefix excluded",
+  "recipe": {
+    "epochs": 30,
+    "batch": 32,
+    "vis_lr": 5e-06,
+    "head_lr": 0.001,
+    "weight_decay": 0.01,
+    "seed": 0,
+    "selection": "best validation accuracy per epoch"
+  },
+  "arms": {
+    "dfn_clip": {
+      "checkpoint": "dfn_clip",
+      "n_folds": 5,
+      "folds": [
+        {
+          "fold": 0,
+          "n_fit": 1028,
+          "n_val": 240,
+          "n_test": 303,
+          "best_val": 0.9167,
+          "best_test": 0.9142,
+          "best_epoch": 16,
+          "elapsed_s": 628.0
+        },
+        {
+          "fold": 1,
+          "n_fit": 1001,
+          "n_val": 261,
+          "n_test": 309,
+          "best_val": 0.9425,
+          "best_test": 0.8803,
+          "best_epoch": 18,
+          "elapsed_s": 618.8
+        },
+        {
+          "fold": 2,
+          "n_fit": 974,
+          "n_val": 268,
+          "n_test": 329,
+          "best_val": 0.8918,
+          "best_test": 0.921,
+          "best_epoch": 26,
+          "elapsed_s": 1237.7
+        },
+        {
+          "fold": 3,
+          "n_fit": 992,
+          "n_val": 261,
+          "n_test": 318,
+          "best_val": 0.9387,
+          "best_test": 0.8899,
+          "best_epoch": 15,
+          "elapsed_s": 1844.9
+        },
+        {
+          "fold": 4,
+          "n_fit": 1013,
+          "n_val": 246,
+          "n_test": 312,
+          "best_val": 0.9065,
+          "best_test": 0.9006,
+          "best_epoch": 18,
+          "elapsed_s": 2464.4
+        }
+      ],
+      "mean_test": 0.9012,
+      "sd_test": 0.0168,
+      "accs": [
+        0.9142,
+        0.8803,
+        0.921,
+        0.8899,
+        0.9006
+      ],
+      "paired_vs_grouped_resnet": {
+        "resnet_accs": [
+          0.8691,
+          0.8816,
+          0.8681,
+          0.8627,
+          0.8609
+        ],
+        "mean_gap_pp": 3.27,
+        "t": 3.452,
+        "df": 4,
+        "p_two_sided": 0.02601,
+        "fold_gaps_pp": [
+          4.51,
+          -0.13,
+          5.29,
+          2.72,
+          3.97
+        ],
+        "note": "Canonical-recipe grouped CLIP vs grouped HPO ResNet-18; same folds. Directional decision-rule check, not a fully HPO-matched comparison.",
+        "bootstrap_ci95_pp": [
+          1.51,
+          4.71
+        ],
+        "bootstrap_note": "Fold-resampling bootstrap, B=10000, seed=20261211; descriptive because 5 folds share ~80% training data."
+      }
+    },
+    "laion2b": {
+      "checkpoint": "laion2b",
+      "n_folds": 5,
+      "folds": [
+        {
+          "fold": 0,
+          "n_fit": 1028,
+          "n_val": 240,
+          "n_test": 303,
+          "best_val": 0.925,
+          "best_test": 0.934,
+          "best_epoch": 14,
+          "elapsed_s": 612.5
+        },
+        {
+          "fold": 1,
+          "n_fit": 1001,
+          "n_val": 261,
+          "n_test": 309,
+          "best_val": 0.9349,
+          "best_test": 0.8932,
+          "best_epoch": 27,
+          "elapsed_s": 1211.4
+        },
+        {
+          "fold": 2,
+          "n_fit": 974,
+          "n_val": 268,
+          "n_test": 329,
+          "best_val": 0.9104,
+          "best_test": 0.9271,
+          "best_epoch": 21,
+          "elapsed_s": 1802.5
+        },
+        {
+          "fold": 3,
+          "n_fit": 992,
+          "n_val": 261,
+          "n_test": 318,
+          "best_val": 0.931,
+          "best_test": 0.9182,
+          "best_epoch": 5,
+          "elapsed_s": 2392.2
+        },
+        {
+          "fold": 4,
+          "n_fit": 1013,
+          "n_val": 246,
+          "n_test": 312,
+          "best_val": 0.8862,
+          "best_test": 0.9038,
+          "best_epoch": 7,
+          "elapsed_s": 2984.1
+        }
+      ],
+      "mean_test": 0.9153,
+      "sd_test": 0.0167,
+      "accs": [
+        0.934,
+        0.8932,
+        0.9271,
+        0.9182,
+        0.9038
+      ],
+      "paired_vs_grouped_resnet": {
+        "resnet_accs": [
+          0.8691,
+          0.8816,
+          0.8681,
+          0.8627,
+          0.8609
+        ],
+        "mean_gap_pp": 4.68,
+        "t": 4.922,
+        "df": 4,
+        "p_two_sided": 0.00792,
+        "fold_gaps_pp": [
+          6.49,
+          1.16,
+          5.9,
+          5.55,
+          4.29
+        ],
+        "note": "Canonical-recipe grouped CLIP vs grouped HPO ResNet-18; same folds. Directional decision-rule check, not a fully HPO-matched comparison.",
+        "bootstrap_ci95_pp": [
+          2.85,
+          6.07
+        ],
+        "bootstrap_note": "Fold-resampling bootstrap, B=10000, seed=20261211; descriptive because 5 folds share ~80% training data."
+      }
+    }
+  },
+  "grouped_resnet_reference": {
+    "mean_test": 0.8685,
+    "sd_test": 0.0081,
+    "per_fold": [
+      0.8691,
+      0.8816,
+      0.8681,
+      0.8627,
+      0.8609
+    ]
+  },
+  "elapsed_s": 2984.1
+}

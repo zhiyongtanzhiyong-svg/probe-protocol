@@ -1,0 +1,71 @@
+{
+  "date": "2026-12-11T03:20:06",
+  "backbone": "convnext_tiny",
+  "gpu": "NVIDIA GeForce RTX 4070 Ti",
+  "n_folds": 5,
+  "accs": [
+    0.9306930693069307,
+    0.9158576051779935,
+    0.939209726443769,
+    0.9056603773584906,
+    0.9006410256410257
+  ],
+  "mean": 0.9184123607856419,
+  "std": 0.016342478625243212,
+  "paired_vs_grouped_resnet18": {
+    "per_fold": [
+      6.159306930693075,
+      3.4257605177993478,
+      7.110972644376901,
+      4.2960377358490565,
+      3.9741025641025662
+    ],
+    "mean_gap_pp": 4.993236078564189,
+    "t": 7.123668253479229,
+    "p": 0.0020527329901343957,
+    "bootstrap_ci95_pp": [
+      3.819152779930577,
+      6.293265485585269
+    ],
+    "bootstrap_note": "Fold-resampling bootstrap, B=10000, seed=20261211; descriptive because 5 folds share ~80% training data."
+  },
+  "protocol": "convnext_tiny ImageNet-1k, AdamW lr=0.0003 wd=0.01, cosine, bs=32, 30ep, best-val, one seed=0 per fold, grouped source-leaf",
+  "elapsed_s": 882.77,
+  "note": "Strongest CNN baseline (full-data 91.2%) under the same grouped folds as the grouped CLIP canonical run. Descriptive; not HPO-matched.",
+  "paired_vs_grouped_clip": {
+    "dfn_clip": {
+      "per_fold": [
+        -1.649306930693073,
+        -3.5557605177993556,
+        -1.8209726443768948,
+        -1.5760377358490563,
+        -0.004102564102570483
+      ],
+      "mean_gap_pp": -1.7212360785641898,
+      "t": -3.0546444762959695,
+      "p": 0.03785598283343736,
+      "bootstrap_ci95_pp": [
+        -3.576610094619057,
+        0.03374935114397237
+      ],
+      "note": "CLIP minus ConvNeXt; descriptive"
+    },
+    "laion2b": {
+      "per_fold": [
+        0.330693069306931,
+        -2.2657605177993534,
+        -1.2109726443768953,
+        1.253962264150943,
+        0.3158974358974387
+      ],
+      "mean_gap_pp": -0.3152360785641872,
+      "t": -0.5020590844197497,
+      "p": 0.6420036387709707,
+      "bootstrap_ci95_pp": [
+        -2.1587519319577964,
+        1.4259986515572853
+      ],
+      "note": "CLIP minus ConvNeXt; descriptive"
+    }
+  }
+}

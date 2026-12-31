@@ -1,0 +1,113 @@
+{
+ "recomputed": "2026-12-26",
+ "device": "cpu",
+ "sklearn_version": "1.3.2",
+ "provenance": {
+  "clip_features": {
+   "dfn_clip": "data/canonical_clip_features_dfn.npz",
+   "laion2b": "data/clip_features_laion_clean.npz"
+  },
+  "clip_fit": "LogisticRegression(C, max_iter=5000, random_state=42) refit on 100% train; DFN C=1/C=100 predictions reproduce results/canonical_fig_artifacts.json clip/linear_C1 and clip/linear_bestC exactly",
+  "resnet_seed0": "results/canonical_fig_artifacts.json resnet/seed0/preds (120/138 = 87.0%)",
+  "supersedes": "2026-12-06 pairing against legacy data/p2_resnet_full_preds.npy (122/138); pre-swap MD5 9095113a79675ad43a2a7a6c6860a0ac",
+  "mcnemar": "exact two-sided, per-image correctness; math.comb sum cross-checked against scipy.stats.binomtest; identity b-c == probe_correct - 120 asserted"
+ },
+ "dfn_clip": {
+  "C1": {
+   "probe_acc": 0.7681,
+   "probe_correct": 106,
+   "resnet_seed0_correct": 120,
+   "b": 10,
+   "c": 24,
+   "p": 0.0243,
+   "discordant": 34,
+   "flips": {
+    "anthracnose": 1,
+    "brown_spot": 4,
+    "cmv": 4,
+    "frog_eye": 2,
+    "healthy": 1,
+    "nematodes": 6,
+    "potato_tuber_moth": 1,
+    "pvy": 4,
+    "sunscald": 5,
+    "target_spot": 3,
+    "tmv": 2,
+    "weather_fleck": 4,
+    "wildfire": 1
+   }
+  },
+  "C100": {
+   "probe_acc": 0.8623,
+   "probe_correct": 119,
+   "resnet_seed0_correct": 120,
+   "b": 11,
+   "c": 12,
+   "p": 1.0,
+   "discordant": 23,
+   "flips": {
+    "anthracnose": 1,
+    "brown_spot": 1,
+    "cmv": 4,
+    "frog_eye": 1,
+    "healthy": 1,
+    "nematodes": 3,
+    "potato_tuber_moth": 1,
+    "pvy": 2,
+    "sunscald": 5,
+    "target_spot": 2,
+    "tmv": 1,
+    "weather_fleck": 2,
+    "wildfire": 2
+   }
+  }
+ },
+ "laion2b": {
+  "C1": {
+   "probe_acc": 0.7609,
+   "probe_correct": 105,
+   "resnet_seed0_correct": 120,
+   "b": 8,
+   "c": 23,
+   "p": 0.0107,
+   "discordant": 31,
+   "flips": {
+    "anthracnose": 1,
+    "brown_spot": 2,
+    "cmv": 5,
+    "frog_eye": 2,
+    "healthy": 1,
+    "nematodes": 3,
+    "potato_tuber_moth": 1,
+    "pvy": 6,
+    "sunscald": 9,
+    "target_spot": 2,
+    "tmv": 2,
+    "weather_fleck": 1,
+    "wildfire": 2
+   }
+  },
+  "C100": {
+   "probe_acc": 0.8768,
+   "probe_correct": 121,
+   "resnet_seed0_correct": 120,
+   "b": 9,
+   "c": 8,
+   "p": 1.0,
+   "discordant": 17,
+   "flips": {
+    "anthracnose": 1,
+    "cmv": 2,
+    "frog_eye": 1,
+    "healthy": 2,
+    "nematodes": 2,
+    "potato_tuber_moth": 1,
+    "pvy": 5,
+    "sunscald": 5,
+    "target_spot": 1,
+    "tmv": 2,
+    "weather_fleck": 1
+   }
+  }
+ }
+}

@@ -1,0 +1,282 @@
+{
+  "date": "2026-12-03",
+  "gpu": "NVIDIA GeForce RTX 4070 Ti",
+  "torch": "2.4.1+cu121",
+  "protocol": "lr=3e-4, bs=32, 30ep, AdamW(wd=0.01), cosine, best-val",
+  "K_values": [
+    1,
+    5,
+    10
+  ],
+  "n_seeds": 5,
+  "results": {
+    "K=1": {
+      "mlp_head": {
+        "accs": [
+          0.3333,
+          0.3188,
+          0.2174,
+          0.3768,
+          0.3261
+        ],
+        "mean": 0.3145,
+        "std": 0.0588,
+        "runs": [
+          {
+            "seed": 0,
+            "best_val": 0.4348,
+            "test": 0.3333,
+            "elapsed_s": 5.7
+          },
+          {
+            "seed": 1,
+            "best_val": 0.3551,
+            "test": 0.3188,
+            "elapsed_s": 5.1
+          },
+          {
+            "seed": 2,
+            "best_val": 0.2174,
+            "test": 0.2174,
+            "elapsed_s": 4.8
+          },
+          {
+            "seed": 3,
+            "best_val": 0.3478,
+            "test": 0.3768,
+            "elapsed_s": 5.1
+          },
+          {
+            "seed": 4,
+            "best_val": 0.3986,
+            "test": 0.3261,
+            "elapsed_s": 4.7
+          }
+        ]
+      },
+      "linear_head": {
+        "accs": [
+          0.3696,
+          0.3478,
+          0.2899,
+          0.4275,
+          0.3116
+        ],
+        "mean": 0.3493,
+        "std": 0.0536,
+        "runs": [
+          {
+            "seed": 0,
+            "best_val": 0.4783,
+            "test": 0.3696,
+            "elapsed_s": 4.7
+          },
+          {
+            "seed": 1,
+            "best_val": 0.3913,
+            "test": 0.3478,
+            "elapsed_s": 4.7
+          },
+          {
+            "seed": 2,
+            "best_val": 0.2754,
+            "test": 0.2899,
+            "elapsed_s": 5.2
+          },
+          {
+            "seed": 3,
+            "best_val": 0.442,
+            "test": 0.4275,
+            "elapsed_s": 5.1
+          },
+          {
+            "seed": 4,
+            "best_val": 0.3841,
+            "test": 0.3116,
+            "elapsed_s": 4.3
+          }
+        ]
+      },
+      "delta_pp": 3.48
+    },
+    "K=5": {
+      "mlp_head": {
+        "accs": [
+          0.6449,
+          0.5435,
+          0.6232,
+          0.6014,
+          0.6449
+        ],
+        "mean": 0.6116,
+        "std": 0.0421,
+        "runs": [
+          {
+            "seed": 0,
+            "best_val": 0.6087,
+            "test": 0.6449,
+            "elapsed_s": 15.8
+          },
+          {
+            "seed": 1,
+            "best_val": 0.6739,
+            "test": 0.5435,
+            "elapsed_s": 15.0
+          },
+          {
+            "seed": 2,
+            "best_val": 0.7101,
+            "test": 0.6232,
+            "elapsed_s": 15.7
+          },
+          {
+            "seed": 3,
+            "best_val": 0.6667,
+            "test": 0.6014,
+            "elapsed_s": 15.7
+          },
+          {
+            "seed": 4,
+            "best_val": 0.7319,
+            "test": 0.6449,
+            "elapsed_s": 16.1
+          }
+        ]
+      },
+      "linear_head": {
+        "accs": [
+          0.6884,
+          0.7174,
+          0.6304,
+          0.5797,
+          0.7319
+        ],
+        "mean": 0.6696,
+        "std": 0.0635,
+        "runs": [
+          {
+            "seed": 0,
+            "best_val": 0.6812,
+            "test": 0.6884,
+            "elapsed_s": 15.8
+          },
+          {
+            "seed": 1,
+            "best_val": 0.6957,
+            "test": 0.7174,
+            "elapsed_s": 16.0
+          },
+          {
+            "seed": 2,
+            "best_val": 0.6957,
+            "test": 0.6304,
+            "elapsed_s": 16.1
+          },
+          {
+            "seed": 3,
+            "best_val": 0.7174,
+            "test": 0.5797,
+            "elapsed_s": 16.3
+          },
+          {
+            "seed": 4,
+            "best_val": 0.7899,
+            "test": 0.7319,
+            "elapsed_s": 15.7
+          }
+        ]
+      },
+      "delta_pp": 5.8
+    },
+    "K=10": {
+      "mlp_head": {
+        "accs": [
+          0.7174,
+          0.6812,
+          0.7536,
+          0.7174,
+          0.7609
+        ],
+        "mean": 0.7261,
+        "std": 0.0322,
+        "runs": [
+          {
+            "seed": 0,
+            "best_val": 0.7391,
+            "test": 0.7174,
+            "elapsed_s": 29.2
+          },
+          {
+            "seed": 1,
+            "best_val": 0.7826,
+            "test": 0.6812,
+            "elapsed_s": 29.7
+          },
+          {
+            "seed": 2,
+            "best_val": 0.8043,
+            "test": 0.7536,
+            "elapsed_s": 29.6
+          },
+          {
+            "seed": 3,
+            "best_val": 0.8551,
+            "test": 0.7174,
+            "elapsed_s": 30.3
+          },
+          {
+            "seed": 4,
+            "best_val": 0.7609,
+            "test": 0.7609,
+            "elapsed_s": 29.2
+          }
+        ]
+      },
+      "linear_head": {
+        "accs": [
+          0.7391,
+          0.7319,
+          0.7536,
+          0.7029,
+          0.7536
+        ],
+        "mean": 0.7362,
+        "std": 0.0209,
+        "runs": [
+          {
+            "seed": 0,
+            "best_val": 0.7609,
+            "test": 0.7391,
+            "elapsed_s": 29.3
+          },
+          {
+            "seed": 1,
+            "best_val": 0.7899,
+            "test": 0.7319,
+            "elapsed_s": 28.9
+          },
+          {
+            "seed": 2,
+            "best_val": 0.7609,
+            "test": 0.7536,
+            "elapsed_s": 30.3
+          },
+          {
+            "seed": 3,
+            "best_val": 0.7754,
+            "test": 0.7029,
+            "elapsed_s": 29.8
+          },
+          {
+            "seed": 4,
+            "best_val": 0.7464,
+            "test": 0.7536,
+            "elapsed_s": 28.4
+          }
+        ]
+      },
+      "delta_pp": 1.01
+    }
+  },
+  "elapsed_s": 509.1
+}

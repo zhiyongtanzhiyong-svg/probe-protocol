@@ -1,0 +1,157 @@
+{
+  "date": "2026-12-15",
+  "purpose": "P0.1 minimum decision-rule replication: canonical K-shot recipe under source-leaf-grouped 5-fold (REVIVAL_PLAN P0.1; prereg protocols/P02_SAMEARCH_PREREGISTRATION.md is for the P0.2 arms — this script is the P0.1 grouped few-shot)",
+  "protocol": {
+    "folds": "StratifiedGroupKFold(5, seed 42) over all 1571 TPDD images; group key (class, IMG-n); per fold: fit=80% groups, val=20% groups (whole groups), test=held-out fold",
+    "support_draw": "kshot_subset_idx(fit_pool_labels, K, seed+500) — same function/offset as scripts/paired_kshot_a4.py, applied per fold",
+    "recipes": {
+      "dfn_clip": "ViT-L/14 DFN, vis_lr=5e-6, head_lr=1e-3, 30ep, wd=0.01",
+      "laion2b": "ViT-L/14 LAION-2B, same recipe",
+      "resnet18": "IN-1k resnet18, lr=3e-4, 30ep, wd=0.01 (paired_kshot_a4 canonical)"
+    },
+    "selection": "best-val epoch (val evaluated every epoch); test once at best-val",
+    "seeds_per_fold": 3
+  },
+  "gpu": "Tesla T4",
+  "torch": "2.0.1+cu117",
+  "open_clip": "2.32.0",
+  "n_completed_cells": 135,
+  "aggregates": [
+    {
+      "arm": "dfn_clip",
+      "K": 1,
+      "n_runs": 15,
+      "per_fold_mean": {
+        "0": 0.3245,
+        "1": 0.3765,
+        "2": 0.4093,
+        "3": 0.414,
+        "4": 0.4209
+      },
+      "mean": 0.3891,
+      "std": 0.0548,
+      "sem": 0.0142
+    },
+    {
+      "arm": "laion2b",
+      "K": 1,
+      "n_runs": 15,
+      "per_fold_mean": {
+        "0": 0.3421,
+        "1": 0.3981,
+        "2": 0.4529,
+        "3": 0.4109,
+        "4": 0.4797
+      },
+      "mean": 0.4167,
+      "std": 0.06,
+      "sem": 0.0155
+    },
+    {
+      "arm": "resnet18",
+      "K": 1,
+      "n_runs": 15,
+      "per_fold_mean": {
+        "0": 0.3421,
+        "1": 0.3635,
+        "2": 0.4195,
+        "3": 0.412,
+        "4": 0.4017
+      },
+      "mean": 0.3878,
+      "std": 0.0597,
+      "sem": 0.0154
+    },
+    {
+      "arm": "dfn_clip",
+      "K": 2,
+      "n_runs": 15,
+      "per_fold_mean": {
+        "0": 0.4103,
+        "1": 0.452,
+        "2": 0.4711,
+        "3": 0.4769,
+        "4": 0.4936
+      },
+      "mean": 0.4608,
+      "std": 0.0392,
+      "sem": 0.0101
+    },
+    {
+      "arm": "laion2b",
+      "K": 2,
+      "n_runs": 15,
+      "per_fold_mean": {
+        "0": 0.4796,
+        "1": 0.52,
+        "2": 0.5775,
+        "3": 0.5367,
+        "4": 0.5321
+      },
+      "mean": 0.5292,
+      "std": 0.0526,
+      "sem": 0.0136
+    },
+    {
+      "arm": "resnet18",
+      "K": 2,
+      "n_runs": 15,
+      "per_fold_mean": {
+        "0": 0.4719,
+        "1": 0.5006,
+        "2": 0.535,
+        "3": 0.5126,
+        "4": 0.4786
+      },
+      "mean": 0.4997,
+      "std": 0.0587,
+      "sem": 0.0152
+    },
+    {
+      "arm": "dfn_clip",
+      "K": 5,
+      "n_runs": 15,
+      "per_fold_mean": {
+        "0": 0.5952,
+        "1": 0.5815,
+        "2": 0.6282,
+        "3": 0.6122,
+        "4": 0.5833
+      },
+      "mean": 0.6001,
+      "std": 0.0299,
+      "sem": 0.0077
+    },
+    {
+      "arm": "laion2b",
+      "K": 5,
+      "n_runs": 15,
+      "per_fold_mean": {
+        "0": 0.6997,
+        "1": 0.7184,
+        "2": 0.7204,
+        "3": 0.7054,
+        "4": 0.7019
+      },
+      "mean": 0.7092,
+      "std": 0.0261,
+      "sem": 0.0067
+    },
+    {
+      "arm": "resnet18",
+      "K": 5,
+      "n_runs": 15,
+      "per_fold_mean": {
+        "0": 0.6777,
+        "1": 0.6828,
+        "2": 0.6798,
+        "3": 0.6342,
+        "4": 0.6635
+      },
+      "mean": 0.6676,
+      "std": 0.0267,
+      "sem": 0.0069
+    }
+  ],
+  "elapsed_s_total": 23898.3
+}

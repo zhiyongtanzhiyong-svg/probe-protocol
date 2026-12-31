@@ -1,0 +1,31 @@
+{
+ "date": "2026-12-27",
+ "purpose": "Equivalence analysis for the real-only vs full-pool fine-tuned ResNet-18 contrast replaces the unsupported \"equivalent at a +/-5 pp margin\" claim with CI + TOST evidence.",
+ "script": "scripts/analysis/real_only_resnet_equivalence_20261227.py",
+ "inputs": {
+  "full_pool": "results/canonical_fig_artifacts.json resnet/accs (15 seeds, 1295 train)",
+  "real_only": "results/synth_excluded_resnet.json accs (15 seeds, 1122 train)"
+ },
+ "pairing_rationale": "UNPAIRED: the arms differ in training pool (1295 vs 1122 images), so batch composition differs and seed indices are not exchangeable across arms; Welch/TOST treat them as independent samples.",
+ "full_pool_mean_pp": 87.729,
+ "full_pool_sd_pp": 2.839,
+ "real_only_mean_pp": 88.454,
+ "real_only_sd_pp": 1.435,
+ "diff_real_minus_full_pp": 0.725,
+ "welch_t": 0.8821,
+ "welch_df": 20.72,
+ "welch_p_two_sided": 0.3878,
+ "ci95_pp": [
+  -0.985,
+  2.434
+ ],
+ "ci90_pp": [
+  -0.69,
+  2.139
+ ],
+ "tost_margin_pp": 5.0,
+ "tost_p1": 0.0,
+ "tost_p2": 1.9e-05,
+ "tost_equivalence_accepted_alpha_0.05": true,
+ "conclusion": "the real-only mean is within the +/-5 pp equivalence margin (90% CI fully inside; TOST accepted at alpha=0.05)"
+}

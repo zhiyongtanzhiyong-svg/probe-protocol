@@ -1,0 +1,16 @@
+{
+  "canary": true,
+  "arm": "clip_vitb32_laion",
+  "arch": "CLIP ViT-B/32 (laion2b_s34b_b79k) image-encoder FT + linear head 16",
+  "K": 1,
+  "config": {
+    "lr": 5e-06,
+    "epochs": 30
+  },
+  "seed": 0,
+  "best_val": 0.442,
+  "test": 0.4275,
+  "elapsed_s": 7.5,
+  "torch": "2.4.1+cu121",
+  "gpu": "NVIDIA GeForce RTX 4070 Ti"
+}

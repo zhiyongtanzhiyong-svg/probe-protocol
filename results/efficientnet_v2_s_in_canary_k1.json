@@ -1,0 +1,16 @@
+{
+  "canary": true,
+  "arm": "efficientnet_v2_s_in",
+  "arch": "torchvision efficientnet_v2_s (ImageNet-1k supervised) full FT + 16-class head",
+  "K": 1,
+  "config": {
+    "lr": 0.0003,
+    "epochs": 30
+  },
+  "seed": 0,
+  "best_val": 0.4928,
+  "test": 0.413,
+  "elapsed_s": 20.6,
+  "torch": "2.0.1+cu117",
+  "gpu": "Tesla T4"
+}

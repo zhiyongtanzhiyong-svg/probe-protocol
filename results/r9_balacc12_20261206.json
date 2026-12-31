@@ -1,0 +1,154 @@
+{
+ "dfn_clip": {
+  "C1": {
+   "bal16": 0.68,
+   "bal12": 0.74,
+   "per_class": {
+    "anthracnose": {
+     "n_test": 1,
+     "acc": 0.0
+    },
+    "black_shank": {
+     "n_test": 1,
+     "acc": 1.0
+    },
+    "brown_spot": {
+     "n_test": 10,
+     "acc": 0.6
+    },
+    "cmv": {
+     "n_test": 10,
+     "acc": 0.8
+    },
+    "frog_eye": {
+     "n_test": 10,
+     "acc": 0.9
+    },
+    "genetic_abnormality": {
+     "n_test": 1,
+     "acc": 1.0
+    },
+    "healthy": {
+     "n_test": 10,
+     "acc": 1.0
+    },
+    "nematodes": {
+     "n_test": 8,
+     "acc": 0.25
+    },
+    "potato_tuber_moth": {
+     "n_test": 10,
+     "acc": 0.9
+    },
+    "pvy": {
+     "n_test": 8,
+     "acc": 0.25
+    },
+    "sunscald": {
+     "n_test": 14,
+     "acc": 0.7857
+    },
+    "target_spot": {
+     "n_test": 10,
+     "acc": 0.7
+    },
+    "tmv": {
+     "n_test": 14,
+     "acc": 1.0
+    },
+    "tswv": {
+     "n_test": 1,
+     "acc": 0.0
+    },
+    "weather_fleck": {
+     "n_test": 12,
+     "acc": 0.75
+    },
+    "wildfire": {
+     "n_test": 18,
+     "acc": 0.9444
+    }
+   }
+  },
+  "C100": {
+   "bal16": 0.7825,
+   "bal12": 0.8767
+  }
+ },
+ "laion2b": {
+  "C1": {
+   "bal16": 0.6841,
+   "bal12": 0.7455,
+   "per_class": {
+    "anthracnose": {
+     "n_test": 1,
+     "acc": 0.0
+    },
+    "black_shank": {
+     "n_test": 1,
+     "acc": 1.0
+    },
+    "brown_spot": {
+     "n_test": 10,
+     "acc": 0.8
+    },
+    "cmv": {
+     "n_test": 10,
+     "acc": 0.7
+    },
+    "frog_eye": {
+     "n_test": 10,
+     "acc": 0.9
+    },
+    "genetic_abnormality": {
+     "n_test": 1,
+     "acc": 1.0
+    },
+    "healthy": {
+     "n_test": 10,
+     "acc": 1.0
+    },
+    "nematodes": {
+     "n_test": 8,
+     "acc": 0.5
+    },
+    "potato_tuber_moth": {
+     "n_test": 10,
+     "acc": 0.9
+    },
+    "pvy": {
+     "n_test": 8,
+     "acc": 0.0
+    },
+    "sunscald": {
+     "n_test": 14,
+     "acc": 0.3571
+    },
+    "target_spot": {
+     "n_test": 10,
+     "acc": 0.9
+    },
+    "tmv": {
+     "n_test": 14,
+     "acc": 1.0
+    },
+    "tswv": {
+     "n_test": 1,
+     "acc": 0.0
+    },
+    "weather_fleck": {
+     "n_test": 12,
+     "acc": 1.0
+    },
+    "wildfire": {
+     "n_test": 18,
+     "acc": 0.8889
+    }
+   }
+  },
+  "C100": {
+   "bal16": 0.7808,
+   "bal12": 0.8744
+  }
+ }
+}

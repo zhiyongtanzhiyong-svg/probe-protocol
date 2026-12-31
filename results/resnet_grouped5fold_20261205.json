@@ -1,0 +1,63 @@
+{
+  "date": "2026-12-05",
+  "purpose": "ResNet-18 fine-tune on corrected source-leaf-grouped 5-fold split",
+  "grouping_key": "(label, IMG_NNNN); TV prefix excluded",
+  "folds": [
+    {
+      "fold": 0,
+      "best_config": "lr=0.0003,ep=100",
+      "stage2_mean_test": 0.8691,
+      "stage2_sd_test": 0.0151,
+      "n_fit": 1028,
+      "n_val": 240,
+      "n_test": 303
+    },
+    {
+      "fold": 1,
+      "best_config": "lr=0.0003,ep=300",
+      "stage2_mean_test": 0.8816,
+      "stage2_sd_test": 0.0188,
+      "n_fit": 1001,
+      "n_val": 261,
+      "n_test": 309
+    },
+    {
+      "fold": 2,
+      "best_config": "lr=0.0003,ep=100",
+      "stage2_mean_test": 0.8681,
+      "stage2_sd_test": 0.0159,
+      "n_fit": 974,
+      "n_val": 268,
+      "n_test": 329
+    },
+    {
+      "fold": 3,
+      "best_config": "lr=0.0003,ep=300",
+      "stage2_mean_test": 0.8627,
+      "stage2_sd_test": 0.0274,
+      "n_fit": 992,
+      "n_val": 261,
+      "n_test": 318
+    },
+    {
+      "fold": 4,
+      "best_config": "lr=0.0003,ep=300",
+      "stage2_mean_test": 0.8609,
+      "stage2_sd_test": 0.0129,
+      "n_fit": 1013,
+      "n_val": 246,
+      "n_test": 312
+    }
+  ],
+  "summary": {
+    "mean_test": 0.8685,
+    "sd_test": 0.0081,
+    "per_fold": [
+      0.8691,
+      0.8816,
+      0.8681,
+      0.8627,
+      0.8609
+    ]
+  }
+}

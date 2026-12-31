@@ -1,0 +1,69 @@
+{
+ "date": "2026-12-27",
+ "purpose": "Viral error-mode decomposition + Highlights-5 viral-tier reversal arithmetic, from archived per-image predictions and per-class recalls only.",
+ "script": "scripts/analysis/viral_error_decomposition_20261227.py",
+ "inputs": {
+  "preds": "results/canonical_fig_artifacts.json (clip/linear_C1, clip/linear_bestC, resnet/seed0; clip/test_labels)",
+  "resnet_perclass": "results/canonical_fig_artifacts.json resnet/perclass_mean (15-seed mean; Table 13 ResNet column)"
+ },
+ "note_resnet": "ResNet-18 decomposition uses the archived seed-0 representative predictions (per-image predictions for all 15 seeds are not archived); the probes are deterministic single fits.",
+ "test_n": 138,
+ "decomposition": {
+  "dfn_probe_C1": {
+   "true_nonhealthy_to_healthy": 2,
+   "true_nonhealthy_to_other_nonhealthy": 30,
+   "true_healthy_to_nonhealthy": 0,
+   "true_viral_to_healthy": 2,
+   "true_viral_to_other_disorder": 7,
+   "true_viral_total": 33,
+   "true_healthy_total": 10
+  },
+  "dfn_probe_bestC": {
+   "true_nonhealthy_to_healthy": 2,
+   "true_nonhealthy_to_other_nonhealthy": 17,
+   "true_healthy_to_nonhealthy": 0,
+   "true_viral_to_healthy": 2,
+   "true_viral_to_other_disorder": 4,
+   "true_viral_total": 33,
+   "true_healthy_total": 10
+  },
+  "resnet18_finetuned_seed0": {
+   "true_nonhealthy_to_healthy": 4,
+   "true_nonhealthy_to_other_nonhealthy": 13,
+   "true_healthy_to_nonhealthy": 1,
+   "true_viral_to_healthy": 4,
+   "true_viral_to_other_disorder": 5,
+   "true_viral_total": 33,
+   "true_healthy_total": 10
+  }
+ },
+ "viral_tier_reversal": {
+  "bestC_DFN_probe_viral_per_class": {
+   "cmv": 80.0,
+   "pvy": 75.0,
+   "tmv": 92.9,
+   "tswv": 0.0
+  },
+  "resnet18_15seed_viral_per_class": {
+   "cmv": 92.7,
+   "pvy": 60.8,
+   "tmv": 89.5,
+   "tswv": 53.3
+  },
+  "with_TSWV": {
+   "bestC_DFN": 61.96,
+   "resnet18": 74.09
+  },
+  "without_TSWV": {
+   "bestC_DFN": 82.62,
+   "resnet18": 81.01
+  },
+  "ranking_flips_with_TSWV_removal": true,
+  "C1_probe_check": {
+   "with_TSWV": 51.25,
+   "without_TSWV": 68.33,
+   "resnet18": 74.09,
+   "flips": false
+  }
+ }
+}

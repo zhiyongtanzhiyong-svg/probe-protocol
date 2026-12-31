@@ -1,0 +1,63 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+env/
+venv/
+.venv/
+*.egg-info/
+dist/
+build/
+
+# Jupyter
+.ipynb_checkpoints/
+
+# OS and editor files
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+*.swp
+*.swo
+.env
+
+# Large binary data, features, and model weights (not versioned; regenerate or obtain separately)
+*.npz
+*.npy
+*.h5
+*.hdf5
+*.pkl
+*.pickle
+*.csv
+*.tsv
+*.xlsx
+*.xls
+*.pt
+*.pth
+*.ckpt
+*.bin
+checkpoints/
+
+# Image corpora are not versioned; their label manifests are (see README).
+data/tpdd/*/*
+!data/tpdd/*/labels.json
+data/tld_images/
+data/plantvillage_tomato/
+data/plantvillage_corn/
+data/Plant_leaf_diseases_dataset_without_augmentation.zip
+data/field/
+
+# Local snapshots and caches
+data/_stale/
+data/_orig_baseline/
+data/.ckpt_*.json
+*.bak
+*.bak-*
+data/*.pre_*
+!data/coop_official.json.pre_canonical_store
+!data/lp_plus_plus.json.pre_cache_repoint
+
+# Third-party reference implementations (clone from upstream)
+reference_lpp/

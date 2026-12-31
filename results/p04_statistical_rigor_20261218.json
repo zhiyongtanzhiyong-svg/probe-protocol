@@ -1,0 +1,428 @@
+{
+  "description": "P0.4 statistical rigor (CPU-only subset). (a) seed-cluster bootstrap CIs; (b) probe-arm C-selection inflation delta (fine-tune arm best-epoch inflation PENDING GPU/per-epoch data); (c) multiplicity restatement (primary=6 pre-specified frozen, 2 K=2 bracket-closing separate, 16-contrast reference).",
+  "date": "20261218",
+  "alpha": 0.05,
+  "bootstrap": {
+    "n": 10000,
+    "seed": 20261218,
+    "cluster": "seed"
+  },
+  "sign_convention": "delta_pp>0 = CLIP leads; <0 = ResNet leads",
+  "a_seed_cluster_bootstrap": {
+    "frozen_probe": {
+      "1_dfn": {
+        "delta_pp": -9.953,
+        "p_two_paired_t": 8.168584908833572e-06,
+        "boot95_pp": [
+          -12.852,
+          -7.344
+        ],
+        "boot_mean_pp": -9.953,
+        "n_seeds": 15
+      },
+      "1_laion": {
+        "delta_pp": -0.291,
+        "p_two_paired_t": 0.8482393431686801,
+        "boot95_pp": [
+          -3.045,
+          2.608
+        ],
+        "boot_mean_pp": -0.291,
+        "n_seeds": 15
+      },
+      "2_dfn": {
+        "delta_pp": -15.943,
+        "p_two_paired_t": 3.5690696670249282e-09,
+        "boot95_pp": [
+          -18.262,
+          -13.576
+        ],
+        "boot_mean_pp": -15.943,
+        "n_seeds": 15
+      },
+      "2_laion": {
+        "delta_pp": -3.672,
+        "p_two_paired_t": 0.01101133120472738,
+        "boot95_pp": [
+          -5.944,
+          -1.208
+        ],
+        "boot_mean_pp": -3.672,
+        "n_seeds": 15
+      },
+      "5_dfn": {
+        "delta_pp": -16.958,
+        "p_two_paired_t": 3.3000190934711245e-08,
+        "boot95_pp": [
+          -19.907,
+          -14.011
+        ],
+        "boot_mean_pp": -16.958,
+        "n_seeds": 15
+      },
+      "5_laion": {
+        "delta_pp": -4.735,
+        "p_two_paired_t": 0.015291480424894734,
+        "boot95_pp": [
+          -8.021,
+          -1.594
+        ],
+        "boot_mean_pp": -4.735,
+        "n_seeds": 15
+      },
+      "10_dfn": {
+        "delta_pp": -18.214,
+        "p_two_paired_t": 9.539114727354018e-12,
+        "boot95_pp": [
+          -20.001,
+          -16.524
+        ],
+        "boot_mean_pp": -18.214,
+        "n_seeds": 15
+      },
+      "10_laion": {
+        "delta_pp": -8.165,
+        "p_two_paired_t": 6.134248954234884e-08,
+        "boot95_pp": [
+          -9.712,
+          -6.764
+        ],
+        "boot_mean_pp": -8.165,
+        "n_seeds": 15
+      }
+    },
+    "fine_tuned": {
+      "1_dfn": {
+        "delta_pp": 8.453,
+        "p_two_paired_t": 8.09711490351915e-05,
+        "boot95_pp": [
+          5.651,
+          11.497
+        ],
+        "boot_mean_pp": 8.453,
+        "n_seeds": 15
+      },
+      "1_laion": {
+        "delta_pp": 9.709,
+        "p_two_paired_t": 3.2282284575756474e-05,
+        "boot95_pp": [
+          6.859,
+          12.849
+        ],
+        "boot_mean_pp": 9.709,
+        "n_seeds": 15
+      },
+      "2_dfn": {
+        "delta_pp": 11.061,
+        "p_two_paired_t": 2.489316477956188e-09,
+        "boot95_pp": [
+          9.517,
+          12.656
+        ],
+        "boot_mean_pp": 11.061,
+        "n_seeds": 15
+      },
+      "2_laion": {
+        "delta_pp": 9.904,
+        "p_two_paired_t": 4.201321476954676e-05,
+        "boot95_pp": [
+          6.813,
+          13.188
+        ],
+        "boot_mean_pp": 9.904,
+        "n_seeds": 15
+      },
+      "5_dfn": {
+        "delta_pp": 12.173,
+        "p_two_paired_t": 4.916995576459605e-07,
+        "boot95_pp": [
+          9.419,
+          14.733
+        ],
+        "boot_mean_pp": 12.173,
+        "n_seeds": 15
+      },
+      "5_laion": {
+        "delta_pp": 10.917,
+        "p_two_paired_t": 6.385499670271131e-06,
+        "boot95_pp": [
+          8.067,
+          13.911
+        ],
+        "boot_mean_pp": 10.917,
+        "n_seeds": 15
+      },
+      "10_dfn": {
+        "delta_pp": 10.481,
+        "p_two_paired_t": 4.286294577958058e-10,
+        "boot95_pp": [
+          9.223,
+          11.836
+        ],
+        "boot_mean_pp": 10.481,
+        "n_seeds": 15
+      },
+      "10_laion": {
+        "delta_pp": 4.637,
+        "p_two_paired_t": 0.001744681712988534,
+        "boot95_pp": [
+          2.319,
+          6.811
+        ],
+        "boot_mean_pp": 4.637,
+        "n_seeds": 15
+      }
+    }
+  },
+  "b_probe_arm_template_inflation": {
+    "status": "computed (probe arm). Fine-tune arm best-epoch inflation delta PENDING (needs per-epoch curves / GPU re-run).",
+    "note": "inflation = mean over 15 seeds of (test acc at validation-selected C) - (test acc at default C=1), same support draws. Positive = C-selection on the shared 138-image validation split inflates the frozen probe arm.",
+    "data": {
+      "dfn": {
+        "K=1": {
+          "n_seeds": 15,
+          "mean_inflation_pp": 1.981,
+          "min_pp": -4.352,
+          "max_pp": 8.701
+        },
+        "K=2": {
+          "n_seeds": 15,
+          "mean_inflation_pp": 8.358,
+          "min_pp": -2.898,
+          "max_pp": 16.667
+        },
+        "K=5": {
+          "n_seeds": 15,
+          "mean_inflation_pp": 13.865,
+          "min_pp": 6.523,
+          "max_pp": 21.74
+        },
+        "K=10": {
+          "n_seeds": 15,
+          "mean_inflation_pp": 15.074,
+          "min_pp": 6.526,
+          "max_pp": 21.019
+        }
+      },
+      "laion": {
+        "K=1": {
+          "n_seeds": 15,
+          "mean_inflation_pp": 0.628,
+          "min_pp": -5.073,
+          "max_pp": 3.626
+        },
+        "K=2": {
+          "n_seeds": 15,
+          "mean_inflation_pp": 4.252,
+          "min_pp": -3.619,
+          "max_pp": 10.143
+        },
+        "K=5": {
+          "n_seeds": 15,
+          "mean_inflation_pp": 7.97,
+          "min_pp": 2.172,
+          "max_pp": 14.489
+        },
+        "K=10": {
+          "n_seeds": 15,
+          "mean_inflation_pp": 8.503,
+          "min_pp": 4.344,
+          "max_pp": 18.12
+        }
+      }
+    },
+    "fine_tune_arm": {
+      "status": "PENDING",
+      "reason": "per-epoch validation/test curves not stored; disjoint-split best-epoch control requires a GPU re-run (Wave-3 class)"
+    }
+  },
+  "c_multiplicity_restatement": {
+    "primary_family": {
+      "n": 6,
+      "contrasts": [
+        {
+          "name": "frozen K=1 DFN DFN-CLIP",
+          "delta_pp": -9.953,
+          "p_raw": 8.168584908833572e-06,
+          "p_holm6": 2.4505754726500714e-05,
+          "survive6": true
+        },
+        {
+          "name": "frozen K=1 LAION LAION-2B",
+          "delta_pp": -0.291,
+          "p_raw": 0.8482393431686801,
+          "p_holm6": 0.8482393431686801,
+          "survive6": false
+        },
+        {
+          "name": "frozen K=5 DFN DFN-CLIP",
+          "delta_pp": -16.958,
+          "p_raw": 3.3000190934711245e-08,
+          "p_holm6": 1.6500095467355623e-07,
+          "survive6": true
+        },
+        {
+          "name": "frozen K=5 LAION LAION-2B",
+          "delta_pp": -4.735,
+          "p_raw": 0.015291480424894734,
+          "p_holm6": 0.030582960849789467,
+          "survive6": true
+        },
+        {
+          "name": "frozen K=10 DFN DFN-CLIP",
+          "delta_pp": -18.214,
+          "p_raw": 9.539114727354018e-12,
+          "p_holm6": 5.72346883641241e-11,
+          "survive6": true
+        },
+        {
+          "name": "frozen K=10 LAION LAION-2B",
+          "delta_pp": -8.165,
+          "p_raw": 6.134248954234884e-08,
+          "p_holm6": 2.4536995816939535e-07,
+          "survive6": true
+        }
+      ]
+    },
+    "bracket_closing_reported_separately": {
+      "n": 2,
+      "contrasts": [
+        {
+          "name": "frozen K=2 DFN-CLIP",
+          "delta_pp": -15.943,
+          "p_raw": 3.5690696670249282e-09,
+          "p_holm2": 7.1381393340498565e-09,
+          "survive2": true
+        },
+        {
+          "name": "frozen K=2 LAION-2B",
+          "delta_pp": -3.672,
+          "p_raw": 0.01101133120472738,
+          "p_holm2": 0.01101133120472738,
+          "survive2": true
+        }
+      ]
+    },
+    "reference_full16": {
+      "n": 16,
+      "contrasts": [
+        {
+          "name": "frozen K=1 DFN DFN-CLIP",
+          "delta_pp": -9.953,
+          "p_raw": 8.168584908833572e-06,
+          "p_holm16": 6.534867927066857e-05,
+          "survive16": true
+        },
+        {
+          "name": "frozen K=1 LAION LAION-2B",
+          "delta_pp": -0.291,
+          "p_raw": 0.8482393431686801,
+          "p_holm16": 0.8482393431686801,
+          "survive16": false
+        },
+        {
+          "name": "frozen K=2 DFN DFN-CLIP",
+          "delta_pp": -15.943,
+          "p_raw": 3.5690696670249282e-09,
+          "p_holm16": 4.6397905671324065e-08,
+          "survive16": true
+        },
+        {
+          "name": "frozen K=2 LAION LAION-2B",
+          "delta_pp": -3.672,
+          "p_raw": 0.01101133120472738,
+          "p_holm16": 0.03303399361418214,
+          "survive16": true
+        },
+        {
+          "name": "frozen K=5 DFN DFN-CLIP",
+          "delta_pp": -16.958,
+          "p_raw": 3.3000190934711245e-08,
+          "p_holm16": 3.960022912165349e-07,
+          "survive16": true
+        },
+        {
+          "name": "frozen K=5 LAION LAION-2B",
+          "delta_pp": -4.735,
+          "p_raw": 0.015291480424894734,
+          "p_holm16": 0.03303399361418214,
+          "survive16": true
+        },
+        {
+          "name": "frozen K=10 DFN DFN-CLIP",
+          "delta_pp": -18.214,
+          "p_raw": 9.539114727354018e-12,
+          "p_holm16": 1.5262583563766428e-10,
+          "survive16": true
+        },
+        {
+          "name": "frozen K=10 LAION LAION-2B",
+          "delta_pp": -8.165,
+          "p_raw": 6.134248954234884e-08,
+          "p_holm16": 6.747673849658372e-07,
+          "survive16": true
+        },
+        {
+          "name": "ft K=1 DFN DFN-CLIP",
+          "delta_pp": 8.453,
+          "p_raw": 8.09711490351915e-05,
+          "p_holm16": 0.00040485574517595753,
+          "survive16": true
+        },
+        {
+          "name": "ft K=1 LAION LAION-2B",
+          "delta_pp": 9.709,
+          "p_raw": 3.2282284575756474e-05,
+          "p_holm16": 0.00022597599203029532,
+          "survive16": true
+        },
+        {
+          "name": "ft K=2 DFN DFN-CLIP",
+          "delta_pp": 11.061,
+          "p_raw": 2.489316477956188e-09,
+          "p_holm16": 3.485043069138663e-08,
+          "survive16": true
+        },
+        {
+          "name": "ft K=2 LAION LAION-2B",
+          "delta_pp": 9.904,
+          "p_raw": 4.201321476954676e-05,
+          "p_holm16": 0.00025207928861728057,
+          "survive16": true
+        },
+        {
+          "name": "ft K=5 DFN DFN-CLIP",
+          "delta_pp": 12.173,
+          "p_raw": 4.916995576459605e-07,
+          "p_holm16": 4.916995576459606e-06,
+          "survive16": true
+        },
+        {
+          "name": "ft K=5 LAION LAION-2B",
+          "delta_pp": 10.917,
+          "p_raw": 6.385499670271131e-06,
+          "p_holm16": 5.746949703244018e-05,
+          "survive16": true
+        },
+        {
+          "name": "ft K=10 DFN DFN-CLIP",
+          "delta_pp": 10.481,
+          "p_raw": 4.286294577958058e-10,
+          "p_holm16": 6.429441866937087e-09,
+          "survive16": true
+        },
+        {
+          "name": "ft K=10 LAION LAION-2B",
+          "delta_pp": 4.637,
+          "p_raw": 0.001744681712988534,
+          "p_holm16": 0.006978726851954136,
+          "survive16": true
+        }
+      ]
+    }
+  },
+  "claim_decision_status": {
+    "applied": false,
+    "reason": "P0.4 decision rule ('keep claim only if hierarchical CI, template-controlled, excludes 0') requires the fine-tune-arm template control (b), which is PENDING. (a) and (c) are reported as evidence; no final claim verdict is issued here."
+  }
+}

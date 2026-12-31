@@ -1,0 +1,16 @@
+{
+  "canary": true,
+  "arm": "clip_rn50_openai",
+  "arch": "CLIP RN50 (openai) image-encoder FT + linear head 16",
+  "K": 1,
+  "config": {
+    "lr": 5e-06,
+    "epochs": 30
+  },
+  "seed": 0,
+  "best_val": 0.3043,
+  "test": 0.2826,
+  "elapsed_s": 51.3,
+  "torch": "2.0.1+cu117",
+  "gpu": "Tesla T4"
+}

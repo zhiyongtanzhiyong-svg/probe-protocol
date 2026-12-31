@@ -1,0 +1,118 @@
+{
+ "date": "2026-12-25",
+ "purpose": "Fine-tuned-level completion of the S4 field validation chain: fine-tune DFN/LAION/ResNet-18 on TPDD dev, save best-val checkpoints, evaluate on the same 139 field images / 6-class mapping, paired exact McNemar; test whether the TPDD-dev selection rule transfers.",
+ "design": {
+  "training": "full TPDD train (1295, 16-class); best-val on TPDD validation (138); canonical recipes (CLIP vis_lr5e-6/head_lr1e-3 AMP+gradckpt; ResNet-18 lr3e-4 ImageNet transforms); 30 ep, batch 32, cosine, AdamW wd0.01",
+  "seeds_per_arm": [
+   0,
+   1,
+   2
+  ],
+  "field_subset_n": 139,
+  "field_mapping": "S4-identical FIELD_MAP; primary metric = 6-class-restricted argmax (comparable to S4 probe); secondary = full-16 argmax",
+  "mcnemar_seed": "best-TPDD-val seed per arm (dev-side selection, no field leakage)",
+  "caveat": "exploratory; field images carry no source-leaf grouping; hypothesis-generating, not a transfer claim"
+ },
+ "field_majority_class": [
+  6,
+  94
+ ],
+ "field_majority_acc": 0.6763,
+ "per_class_field_support": {
+  "anthracnose": 9,
+  "black_shank": 8,
+  "frog_eye": 6,
+  "healthy": 94,
+  "tmv": 15,
+  "wildfire": 7
+ },
+ "arms": {
+  "dfn_clip": {
+   "per_seed_tpdd_val": [
+    0.9203,
+    0.9058,
+    0.913
+   ],
+   "best_seed_by_tpdd_val": 0,
+   "field_acc_restricted_per_seed": [
+    0.7914,
+    0.7554,
+    0.7554
+   ],
+   "field_acc_full16_per_seed": [
+    0.4964,
+    0.5396,
+    0.5971
+   ],
+   "field_acc_restricted_mean": 0.7674,
+   "field_acc_full16_mean": 0.5444
+  },
+  "laion2b": {
+   "per_seed_tpdd_val": [
+    0.942,
+    0.9493,
+    0.9348
+   ],
+   "best_seed_by_tpdd_val": 1,
+   "field_acc_restricted_per_seed": [
+    0.8129,
+    0.8345,
+    0.7986
+   ],
+   "field_acc_full16_per_seed": [
+    0.741,
+    0.8201,
+    0.6763
+   ],
+   "field_acc_restricted_mean": 0.8153,
+   "field_acc_full16_mean": 0.7458
+  },
+  "resnet18": {
+   "per_seed_tpdd_val": [
+    0.8986,
+    0.8913,
+    0.9058
+   ],
+   "best_seed_by_tpdd_val": 2,
+   "field_acc_restricted_per_seed": [
+    0.4748,
+    0.4029,
+    0.4101
+   ],
+   "field_acc_full16_per_seed": [
+    0.2878,
+    0.3022,
+    0.2518
+   ],
+   "field_acc_restricted_mean": 0.4293,
+   "field_acc_full16_mean": 0.2806
+  }
+ },
+ "pairwise_mcnemar_field_restricted": {
+  "dfn_clip_vs_laion2b": {
+   "b": 7,
+   "c": 13,
+   "exact_p": 0.26318
+  },
+  "dfn_clip_vs_resnet18": {
+   "b": 61,
+   "c": 8,
+   "exact_p": 0.0
+  },
+  "laion2b_vs_resnet18": {
+   "b": 62,
+   "c": 3,
+   "exact_p": 0.0
+  }
+ },
+ "selection_rule_transfer": {
+  "dev_best_arm_by_tpdd_val": "laion2b",
+  "field_best_arm_restricted": "laion2b",
+  "rule_transfers": true,
+  "note": "dev selection uses TPDD validation only (no field leakage); field_best is descriptive over 3 seeds; no source-leaf grouping on field images."
+ },
+ "gpu": "Tesla T4",
+ "torch": "2.0.1+cu117",
+ "open_clip": "2.32.0",
+ "elapsed_s": 121.7
+}

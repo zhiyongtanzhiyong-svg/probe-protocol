@@ -1,0 +1,62 @@
+{
+  "date": "2026-12-25",
+  "purpose": "Batch=1 single-image latency to close R1-4 (Table tab:cost note: 'edge throughput not measured'). Measured on the available GPU; this is a desktop/server accelerator, not edge hardware.",
+  "gpu": "Tesla T4",
+  "gpu_memory_gb": 15.6,
+  "torch": "2.0.1+cu117",
+  "fp32_no_grad": true,
+  "timing": "CUDA events per image, 10 warmup, 100 timed, real TPDD test images",
+  "weights": {
+    "resnet18": "torchvision ResNet18_Weights.IMAGENET1K_V1",
+    "convnext_tiny": "torchvision ConvNeXt_Tiny_Weights.IMAGENET1K_V1",
+    "clip_vitl14_dfn": "checkpoints/dfn_clip_vitl14/open_clip_pytorch_model.bin"
+  },
+  "script": "scripts/experiments/batch1_latency_20261225.py",
+  "results": {
+    "resnet18": {
+      "n": 100,
+      "warmup": 10,
+      "median_ms": 4.22,
+      "mean_ms": 4.23,
+      "p90_ms": 4.68,
+      "min_ms": 3.57,
+      "max_ms": 6.54,
+      "label": "batch=1, 224px EVAL_TRANSFORM",
+      "batch138": {
+        "label": "batch=138",
+        "reps": 5,
+        "imgs_per_s": 303.5
+      }
+    },
+    "convnext_tiny": {
+      "n": 100,
+      "warmup": 10,
+      "median_ms": 8.01,
+      "mean_ms": 8.51,
+      "p90_ms": 10.6,
+      "min_ms": 7.58,
+      "max_ms": 14.85,
+      "label": "batch=1, 224px EVAL_TRANSFORM",
+      "batch138": {
+        "label": "batch=138",
+        "reps": 5,
+        "imgs_per_s": 238.6
+      }
+    },
+    "clip_vitl14_dfn": {
+      "n": 100,
+      "warmup": 10,
+      "median_ms": 54.06,
+      "mean_ms": 54.27,
+      "p90_ms": 55.91,
+      "min_ms": 51.18,
+      "max_ms": 56.98,
+      "label": "batch=1, open_clip preprocess (224px)",
+      "batch138": {
+        "label": "batch=138",
+        "reps": 5,
+        "imgs_per_s": 23.1
+      }
+    }
+  }
+}

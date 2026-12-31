@@ -1,0 +1,67 @@
+{
+  "date": "2026-12-14",
+  "purpose": "P0.1 minimum decision-rule replication: canonical K-shot recipe under source-leaf-grouped 5-fold (REVIVAL_PLAN P0.1; prereg protocols/P02_SAMEARCH_PREREGISTRATION.md is for the P0.2 arms — this script is the P0.1 grouped few-shot)",
+  "protocol": {
+    "folds": "StratifiedGroupKFold(5, seed 42) over all 1571 TPDD images; group key (class, IMG-n); per fold: fit=80% groups, val=20% groups (whole groups), test=held-out fold",
+    "support_draw": "kshot_subset_idx(fit_pool_labels, K, seed+500) — same function/offset as scripts/paired_kshot_a4.py, applied per fold",
+    "recipes": {
+      "dfn_clip": "ViT-L/14 DFN, vis_lr=5e-6, head_lr=1e-3, 30ep, wd=0.01",
+      "laion2b": "ViT-L/14 LAION-2B, same recipe",
+      "resnet18": "IN-1k resnet18, lr=3e-4, 30ep, wd=0.01 (paired_kshot_a4 canonical)"
+    },
+    "selection": "best-val epoch (val evaluated every epoch); test once at best-val",
+    "seeds_per_fold": 3
+  },
+  "gpu": "Tesla T4",
+  "torch": "2.0.1+cu117",
+  "open_clip": "2.32.0",
+  "n_completed_cells": 45,
+  "aggregates": [
+    {
+      "arm": "dfn_clip",
+      "K": 10,
+      "n_runs": 15,
+      "per_fold_mean": {
+        "0": 0.6986,
+        "1": 0.6505,
+        "2": 0.7112,
+        "3": 0.7138,
+        "4": 0.7094
+      },
+      "mean": 0.6967,
+      "std": 0.0502,
+      "sem": 0.013
+    },
+    {
+      "arm": "laion2b",
+      "K": 10,
+      "n_runs": 15,
+      "per_fold_mean": {
+        "0": 0.8086,
+        "1": 0.7735,
+        "2": 0.7974,
+        "3": 0.8186,
+        "4": 0.7874
+      },
+      "mean": 0.7971,
+      "std": 0.0242,
+      "sem": 0.0062
+    },
+    {
+      "arm": "resnet18",
+      "K": 10,
+      "n_runs": 15,
+      "per_fold_mean": {
+        "0": 0.7613,
+        "1": 0.7821,
+        "2": 0.766,
+        "3": 0.7683,
+        "4": 0.7083
+      },
+      "mean": 0.7572,
+      "std": 0.0312,
+      "sem": 0.0081
+    }
+  ],
+  "elapsed_s_total": 25840.9
+}

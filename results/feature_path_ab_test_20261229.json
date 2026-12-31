@@ -1,0 +1,124 @@
+{
+ "date": "2026-12-29",
+ "question": "do field_probe_chain's field CLIP features (direct feed: EVAL_TRANSFORM -> encode_image) differ materially from the canonical cache path (EVAL_TRANSFORM -> inverse-norm -> uint8 -> open_clip pp -> encode_image) used for the TPDD-side frozen features they are probed against?",
+ "archive_field_feature_cache": "/tmp/verify_cache/field_feats_cache.npz (extracted 2026-12-24 on the laptop; /tmp is ephemeral)",
+ "laptop_faithful": {
+  "date": "2026-12-29",
+  "host": "laptop (archive-production env)",
+  "torch": "2.7.1+cpu",
+  "open_clip": "3.3.0",
+  "sklearn": "1.8.0",
+  "device": "cpu",
+  "n_field": 139,
+  "dfn_clip": {
+   "repro_archive_field_feats": {
+    "C": 30,
+    "tpdd_test_acc6": 0.9444,
+    "field_acc": 0.8345
+   },
+   "cosine_archive_vs_freshA": {
+    "mean": 1.0,
+    "min": 1.0
+   },
+   "cosine_archive_vs_freshB": {
+    "mean": 0.989956,
+    "min": 0.949467
+   },
+   "cosine_freshA_vs_freshB": {
+    "mean": 0.989956,
+    "min": 0.949467
+   },
+   "cosine_freshB_vs_tpdd_cache": 0.993932,
+   "fresh_A_probe": {
+    "C": 30,
+    "field_acc": 0.8345
+   },
+   "fresh_B_probe": {
+    "C": 30,
+    "field_acc": 0.8058
+   },
+   "delta_B_minus_A_pp": -2.88,
+   "delta_freshB_minus_archive_pp": -2.88
+  },
+  "laion_clip": {
+   "repro_archive_field_feats": {
+    "C": 10,
+    "tpdd_test_acc6": 0.9815,
+    "field_acc": 0.5683
+   },
+   "cosine_archive_vs_freshA": {
+    "mean": 1.0,
+    "min": 1.0
+   },
+   "cosine_archive_vs_freshB": {
+    "mean": 0.991842,
+    "min": 0.975237
+   },
+   "cosine_freshA_vs_freshB": {
+    "mean": 0.991842,
+    "min": 0.975237
+   },
+   "cosine_freshB_vs_tpdd_cache": 0.995649,
+   "fresh_A_probe": {
+    "C": 10,
+    "field_acc": 0.5683
+   },
+   "fresh_B_probe": {
+    "C": 10,
+    "field_acc": 0.5899
+   },
+   "delta_B_minus_A_pp": 2.16,
+   "delta_freshB_minus_archive_pp": 2.16
+  }
+ },
+ "tserver_crosscheck": {
+  "device": "cuda (Tesla T4)",
+  "torch": "2.0.1+cu117",
+  "open_clip": "2.32.0",
+  "note": "UNFAITHFUL environment (does not reproduce archive): DFN fresh-A field_acc 0.8489 vs archived 0.8345 (+2 images); LAION C selection flips 10->3000 (field 0.6978 vs archived 0.5683). Included only as a cross-environment check that the A-vs-B path contrast itself is environment-independent.",
+  "dfn_clip": {
+   "field_cosine_A_direct_vs_B_canonical": {
+    "mean": 0.989956,
+    "min": 0.949467
+   },
+   "tpdd_test_cosine_B_vs_archived_cache": 0.993932,
+   "probe_A_direct": {
+    "C": 30,
+    "tpdd_test_acc6": 0.9444,
+    "field_acc": 0.8489
+   },
+   "probe_B_canonical": {
+    "C": 30,
+    "tpdd_test_acc6": 0.9444,
+    "field_acc": 0.8129
+   },
+   "field_acc_delta_pp": -3.6
+  },
+  "laion_clip": {
+   "field_cosine_A_direct_vs_B_canonical": {
+    "mean": 0.991842,
+    "min": 0.975236
+   },
+   "tpdd_test_cosine_B_vs_archived_cache": 0.995649,
+   "probe_A_direct": {
+    "C": 3000,
+    "tpdd_test_acc6": 0.9815,
+    "field_acc": 0.6978
+   },
+   "probe_B_canonical": {
+    "C": 3000,
+    "tpdd_test_acc6": 0.9815,
+    "field_acc": 0.6906
+   },
+   "field_acc_delta_pp": -0.72
+  }
+ },
+ "conclusions": [
+  "The laptop environment reproduces the archived probe numbers exactly (DFN C=30/field 0.8345; LAION C=10/field 0.5683) AND reproduces the archived field features bit-for-bit (cosine mean=min=1.0 for both checkpoints) - the archive's production environment is this laptop (torch 2.7.1+cpu, open_clip 3.3.0, sklearn 1.8.0); /tmp/verify_cache/field_chain.log (2026-12-24) records the original run printing 0.8345/0.5683/0.5324.",
+  "The A-vs-B path contrast is environment-independent: identical cosines on laptop and the GPU server (DFN 0.989956/0.949467; LAION 0.991842/0.975237).",
+  "Faithful path sensitivity: DFN -2.88pp (83.45->80.58), LAION +2.16pp (56.83->58.99). Ordering DFN>LAION>ResNet-18 and every baseline comparison (majority 67.6%) is unchanged; the ResNet arm uses one consistent transform on both sides and is path-invariant.",
+  "The GPU server (torch 2.0.1+GPU, sklearn 1.3.2) does NOT reproduce the archive: DFN fresh-A field +2 images; LAION C selection flips 10->3000 (field 56.8->69.8). The archived LAION arm's C selection is knife-edge (one validation image separates C=10 from C=3000 under foreign numerics) - recorded as a re-production fragility in non-archive environments, not a defect of the archived run.",
+  "Manuscript action: S4 Limitations gains a feature-path note carrying these numbers; the archived field numbers stand as-run (direct-feed path, exactly reproducible).",
+  "CORRECTION to an earlier note: 'geometry chain + uint8 round-trip' was wrong on geometry - both paths share EVAL_TRANSFORM geometry (Resize 256 -> CenterCrop 224; open_clip pp Resize(224) is identity on 224 inputs, Normalize statistics identical ImageNet); the difference is the uint8 round-trip plus interpolation details, which the encoder amplifies to ~1% feature cosine. The 0.90-cosine 'direct vs canonical' audit is the square-vs-aspect GEOMETRY contrast (preproc_audit.log G1: tensor-level 0.6739), a different comparison; N_roundtrip_uint8 is tensor-level lossless (mean_cos 1.0)."
+ ]
+}

@@ -1,0 +1,16 @@
+{
+  "canary": true,
+  "arm": "convnext_large_in",
+  "arch": "torchvision convnext_large (ImageNet-1k supervised) full FT + 16-class head",
+  "K": 1,
+  "config": {
+    "lr": 0.0003,
+    "epochs": 30
+  },
+  "seed": 0,
+  "best_val": 0.5,
+  "test": 0.3841,
+  "elapsed_s": 47.3,
+  "torch": "2.0.1+cu117",
+  "gpu": "Tesla T4"
+}

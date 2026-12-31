@@ -1,0 +1,35 @@
+{
+  "date": "2026-12-11T02:57:14",
+  "backbone": "resnet50",
+  "gpu": "NVIDIA GeForce RTX 4070 Ti",
+  "n_folds": 5,
+  "accs": [
+    0.8910891089108911,
+    0.889967637540453,
+    0.878419452887538,
+    0.8773584905660378,
+    0.8653846153846154
+  ],
+  "mean": 0.880443861057907,
+  "std": 0.010540662219493912,
+  "paired_vs_grouped_resnet18": {
+    "per_fold": [
+      2.198910891089112,
+      0.8367637540452999,
+      1.0319452887537994,
+      1.465849056603774,
+      0.448461538461542
+    ],
+    "mean_gap_pp": 1.1963861057907057,
+    "t": 3.9952556916970385,
+    "p": 0.01619389274168831,
+    "bootstrap_ci95_pp": [
+      0.7204791747534967,
+      1.7327983786610501
+    ],
+    "bootstrap_note": "Fold-resampling bootstrap, B=10000, seed=20261211; descriptive because 5 folds share ~80% training data."
+  },
+  "protocol": "ResNet-50 ImageNet-1k, AdamW lr=3e-4 wd=0.01, cosine, bs=32, 30ep, best-val, one seed=0 per fold, grouped source-leaf",
+  "note": "Stronger CNN reference under the same grouped folds as the grouped CLIP canonical run. Descriptive; not HPO-matched.",
+  "elapsed_s": null
+}

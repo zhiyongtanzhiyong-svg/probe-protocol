@@ -1,0 +1,44 @@
+{
+ "components_tensor_level": {
+  "N_roundtrip_uint8": {
+   "mean_cos": 1.0,
+   "min_cos": 0.9999
+  },
+  "G2_interp_bilin_vs_bicubic": {
+   "mean_cos": 0.9994,
+   "min_cos": 0.9975
+  },
+  "G1_geometry_square_vs_aspect": {
+   "mean_cos": 0.6739,
+   "min_cos": 0.3758
+  },
+  "G12_combined_square_bicubic_vs_direct": {
+   "mean_cos": 0.6694,
+   "min_cos": 0.3724
+  },
+  "G1_crop_FOV_retention": {
+   "mean_direct": 0.8285,
+   "mean_canonical_square": 1.0,
+   "note": "canonical square-resize keeps the whole (aspect-distorted) image; direct aspect-preserving chain keeps full short side and cuts the long side"
+  }
+ },
+ "encoder_level": {
+  "cache_version_fresh_vs_archived": 0.9995,
+  "pairwise_mean_cos": {
+   "X0_direct_pp_vs_X1_canon_roundtrip": 0.925,
+   "X0_direct_pp_vs_X2_canon_no_roundtrip": 0.9248,
+   "X0_direct_pp_vs_X3_square_bicubic": 0.9294,
+   "X1_canon_roundtrip_vs_X2_canon_no_roundtrip": 0.9998,
+   "X1_canon_roundtrip_vs_X3_square_bicubic": 0.9874,
+   "X2_canon_no_roundtrip_vs_X3_square_bicubic": 0.9876
+  }
+ },
+ "indicative_probe_test_acc_pct_mismatched_fit": {
+  "X0_direct_pp": 76.81,
+  "X1_canon_roundtrip": 76.81,
+  "X2_canon_no_roundtrip": 77.54,
+  "X3_square_bicubic": 73.91,
+  "cached_store": 76.81
+ },
+ "note": "probe fit on cached canonical TRAIN features, evaluated per variant on TEST features (mismatched fit; indicative bound only). Paired original numbers (76.8 vs 74.6) remain in the manuscript."
+}

@@ -1,0 +1,89 @@
+{
+  "date": "2026-12-25",
+  "purpose": "same-recipe, split-varied control for the few-shot contrast: canonical K-shot recipe and support draw applied to the IMAGE-LEVEL split; paired against grouped_fewshot_canonical_20261213.json (same recipe on grouped folds) to isolate the split axis",
+  "protocol": {
+    "folds": "image-level TPDD train/validation/test (1295/138/138) as a single fold; support draw kshot_subset_idx(fit_labels, K, seed+500), same function/offset as the grouped archive",
+    "support_draw": "kshot_subset_idx(fit_pool_labels, K, seed+500) — same function/offset as scripts/paired_kshot_a4.py, applied per fold",
+    "recipes": {
+      "dfn_clip": "ViT-L/14 DFN, vis_lr=5e-6, head_lr=1e-3, 30ep, wd=0.01",
+      "laion2b": "ViT-L/14 LAION-2B, same recipe",
+      "resnet18": "IN-1k resnet18, lr=3e-4, 30ep, wd=0.01 (paired_kshot_a4 canonical)"
+    },
+    "selection": "best-val epoch (val evaluated every epoch); test once at best-val",
+    "seeds_per_fold": 3
+  },
+  "gpu": "Tesla T4",
+  "torch": "2.0.1+cu117",
+  "open_clip": "2.32.0",
+  "n_completed_cells": 18,
+  "aggregates": [
+    {
+      "arm": "dfn_clip",
+      "K": 5,
+      "n_runs": 3,
+      "per_fold_mean": {
+        "0": 0.6304
+      },
+      "mean": 0.6304,
+      "std": 0.1342,
+      "sem": 0.0775
+    },
+    {
+      "arm": "laion2b",
+      "K": 5,
+      "n_runs": 3,
+      "per_fold_mean": {
+        "0": 0.7391
+      },
+      "mean": 0.7391,
+      "std": 0.0126,
+      "sem": 0.0073
+    },
+    {
+      "arm": "resnet18",
+      "K": 5,
+      "n_runs": 3,
+      "per_fold_mean": {
+        "0": 0.6812
+      },
+      "mean": 0.6812,
+      "std": 0.0619,
+      "sem": 0.0357
+    },
+    {
+      "arm": "dfn_clip",
+      "K": 10,
+      "n_runs": 3,
+      "per_fold_mean": {
+        "0": 0.6788
+      },
+      "mean": 0.6788,
+      "std": 0.0342,
+      "sem": 0.0198
+    },
+    {
+      "arm": "laion2b",
+      "K": 10,
+      "n_runs": 3,
+      "per_fold_mean": {
+        "0": 0.8092
+      },
+      "mean": 0.8092,
+      "std": 0.0327,
+      "sem": 0.0189
+    },
+    {
+      "arm": "resnet18",
+      "K": 10,
+      "n_runs": 3,
+      "per_fold_mean": {
+        "0": 0.7415
+      },
+      "mean": 0.7415,
+      "std": 0.0233,
+      "sem": 0.0134
+    }
+  ],
+  "elapsed_s_total": 8242.3,
+  "control_pairing": "contrast (CLIP arm - resnet18 arm) at each K under the identical canonical recipe on both splits: this file (image-level) vs grouped_fewshot_canonical_20261213.json (grouped)"
+}

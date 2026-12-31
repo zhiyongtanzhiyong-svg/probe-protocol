@@ -1,0 +1,54 @@
+{
+  "method": "group key = host base photo id (IMG_NNNN before __on__); paste assigned to host; synthetics travel with base; no transitive donor merging",
+  "n_images": 1571,
+  "n_groups": 793,
+  "current_split_counts": {
+    "train": 1295,
+    "validation": 138,
+    "test": 138
+  },
+  "current_leaked_groups": 2,
+  "current_leaked_examples": [
+    {
+      "group": [
+        "genetic_abnormality",
+        "8211"
+      ],
+      "splits": [
+        "test",
+        "train"
+      ],
+      "images": [
+        "genetic_abnormality/TV6_17_IMG_8211.jpg",
+        "genetic_abnormality/TV6_17_IMG_8211__on__TV3_16_IMG_0545_paste9.jpg",
+        "genetic_abnormality/TV6_17_IMG_8211__on__TV3_16_IMG_1248_paste19.jpg",
+        "genetic_abnormality/TV6_17_IMG_8211_aug10.jpg",
+        "genetic_abnormality/TV3_13_IMG_8211.jpg"
+      ]
+    },
+    {
+      "group": [
+        "genetic_abnormality",
+        "8217"
+      ],
+      "splits": [
+        "train",
+        "validation"
+      ],
+      "images": [
+        "genetic_abnormality/TV6_17_IMG_8217.jpg",
+        "genetic_abnormality/TV6_17_IMG_8217__on__TV3_16_IMG_0375_paste24.jpg",
+        "genetic_abnormality/TV6_17_IMG_8217__on__TV3_16_IMG_0767_paste15.jpg",
+        "genetic_abnormality/TV6_17_IMG_8217_aug17.jpg",
+        "genetic_abnormality/TV3_13_IMG_8217.jpg"
+      ]
+    }
+  ],
+  "rebuilt_split_counts": {
+    "train": 651,
+    "test": 71,
+    "validation": 71
+  },
+  "rebuilt_groups_crossing_folds": 0,
+  "rebuilt_test_photo_groups": 71
+}

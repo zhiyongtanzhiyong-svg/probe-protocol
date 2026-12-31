@@ -1,0 +1,24 @@
+{
+ "date": "2026-12-05",
+ "source": "CPU rerun of corrected zero-shot prompts (scripts/zero_shot_fixed_20261204.py templates); per-image best-template predictions",
+ "n_test": 138,
+ "majority_baseline_pct": 13.04,
+ "checkpoints": {
+  "dfn_clip": {
+   "best_acc_pct": 20.29,
+   "mcnemar_vs_majority": {
+    "b": 28,
+    "c": 18,
+    "exact_p_two_sided": 0.1839
+   }
+  },
+  "laion2b": {
+   "best_acc_pct": 25.36,
+   "mcnemar_vs_majority": {
+    "b": 35,
+    "c": 18,
+    "exact_p_two_sided": 0.027
+   }
+  }
+ }
+}

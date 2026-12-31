@@ -1,0 +1,250 @@
+{
+  "date": "2026-12-17",
+  "gpu": "Tesla T4",
+  "torch": "1.13.1+cu117",
+  "open_clip": "2.32.0",
+  "transformers": "4.30.0.dev0",
+  "arch": "torchvision swin_b (ImageNet-1k supervised) full FT + 16-class head",
+  "K": 1,
+  "n_classes": 16,
+  "seed_offset": 500,
+  "support_draw": "coop_experiment.kshot_subset_idx(y, K, seed+500); asserted index-identical to paired_kshot_a4.KShotSubset at run time",
+  "n_support": 16,
+  "val_every_epochs": 10,
+  "weight_decay": 0.01,
+  "grid": [
+    {
+      "lr": 1e-05,
+      "epochs": 30
+    },
+    {
+      "lr": 1e-05,
+      "epochs": 100
+    },
+    {
+      "lr": 1e-05,
+      "epochs": 300
+    },
+    {
+      "lr": 3e-05,
+      "epochs": 30
+    },
+    {
+      "lr": 3e-05,
+      "epochs": 100
+    },
+    {
+      "lr": 3e-05,
+      "epochs": 300
+    },
+    {
+      "lr": 0.0001,
+      "epochs": 30
+    },
+    {
+      "lr": 0.0001,
+      "epochs": 100
+    },
+    {
+      "lr": 0.0001,
+      "epochs": 300
+    }
+  ],
+  "stage1_search": {
+    "lr=1e-05,ep=30": {
+      "mean_best_val": 0.3768
+    },
+    "lr=1e-05,ep=100": {
+      "mean_best_val": 0.4324
+    },
+    "lr=1e-05,ep=300": {
+      "mean_best_val": 0.4348
+    },
+    "lr=3e-05,ep=30": {
+      "mean_best_val": 0.3961
+    },
+    "lr=3e-05,ep=100": {
+      "mean_best_val": 0.4203
+    },
+    "lr=3e-05,ep=300": {
+      "mean_best_val": 0.4348
+    },
+    "lr=0.0001,ep=30": {
+      "mean_best_val": 0.4348
+    },
+    "lr=0.0001,ep=100": {
+      "mean_best_val": 0.442
+    },
+    "lr=0.0001,ep=300": {
+      "mean_best_val": 0.4638
+    }
+  },
+  "selected": {
+    "lr": 0.0001,
+    "epochs": 300,
+    "mean_best_val": 0.4638
+  },
+  "stage2_final": {
+    "n_seeds": 15,
+    "per_seed": [
+      {
+        "seed": 0,
+        "lr": 0.0001,
+        "epochs": 300,
+        "best_val": 0.4493,
+        "test": 0.3913,
+        "best_epoch": 50,
+        "elapsed_s": 168.6
+      },
+      {
+        "seed": 1,
+        "lr": 0.0001,
+        "epochs": 300,
+        "best_val": 0.5435,
+        "test": 0.4493,
+        "best_epoch": 110,
+        "elapsed_s": 169.3
+      },
+      {
+        "seed": 2,
+        "lr": 0.0001,
+        "epochs": 300,
+        "best_val": 0.3986,
+        "test": 0.3623,
+        "best_epoch": 10,
+        "elapsed_s": 162.2
+      },
+      {
+        "seed": 3,
+        "lr": 0.0001,
+        "epochs": 300,
+        "best_val": 0.529,
+        "test": 0.4275,
+        "best_epoch": 100,
+        "elapsed_s": 169.1
+      },
+      {
+        "seed": 4,
+        "lr": 0.0001,
+        "epochs": 300,
+        "best_val": 0.5362,
+        "test": 0.4275,
+        "best_epoch": 140,
+        "elapsed_s": 167.7
+      },
+      {
+        "seed": 5,
+        "lr": 0.0001,
+        "epochs": 300,
+        "best_val": 0.5507,
+        "test": 0.5,
+        "best_epoch": 50,
+        "elapsed_s": 166.0
+      },
+      {
+        "seed": 6,
+        "lr": 0.0001,
+        "epochs": 300,
+        "best_val": 0.4493,
+        "test": 0.471,
+        "best_epoch": 50,
+        "elapsed_s": 166.4
+      },
+      {
+        "seed": 7,
+        "lr": 0.0001,
+        "epochs": 300,
+        "best_val": 0.529,
+        "test": 0.5145,
+        "best_epoch": 170,
+        "elapsed_s": 173.3
+      },
+      {
+        "seed": 8,
+        "lr": 0.0001,
+        "epochs": 300,
+        "best_val": 0.5435,
+        "test": 0.471,
+        "best_epoch": 190,
+        "elapsed_s": 167.1
+      },
+      {
+        "seed": 9,
+        "lr": 0.0001,
+        "epochs": 300,
+        "best_val": 0.413,
+        "test": 0.4203,
+        "best_epoch": 100,
+        "elapsed_s": 171.6
+      },
+      {
+        "seed": 10,
+        "lr": 0.0001,
+        "epochs": 300,
+        "best_val": 0.5145,
+        "test": 0.442,
+        "best_epoch": 60,
+        "elapsed_s": 165.3
+      },
+      {
+        "seed": 11,
+        "lr": 0.0001,
+        "epochs": 300,
+        "best_val": 0.4203,
+        "test": 0.3841,
+        "best_epoch": 130,
+        "elapsed_s": 164.1
+      },
+      {
+        "seed": 12,
+        "lr": 0.0001,
+        "epochs": 300,
+        "best_val": 0.5435,
+        "test": 0.5435,
+        "best_epoch": 110,
+        "elapsed_s": 165.2
+      },
+      {
+        "seed": 13,
+        "lr": 0.0001,
+        "epochs": 300,
+        "best_val": 0.5435,
+        "test": 0.471,
+        "best_epoch": 140,
+        "elapsed_s": 168.5
+      },
+      {
+        "seed": 14,
+        "lr": 0.0001,
+        "epochs": 300,
+        "best_val": 0.4855,
+        "test": 0.4203,
+        "best_epoch": 260,
+        "elapsed_s": 165.2
+      }
+    ],
+    "accs": [
+      0.3913,
+      0.4493,
+      0.3623,
+      0.4275,
+      0.4275,
+      0.5,
+      0.471,
+      0.5145,
+      0.471,
+      0.4203,
+      0.442,
+      0.3841,
+      0.5435,
+      0.471,
+      0.4203
+    ],
+    "mean": 0.446373,
+    "std": 0.049892,
+    "sem": 0.012882
+  },
+  "best_val_monotonic_nondecreasing": false,
+  "elapsed_s": 4757.5,
+  "protocol": "P3b matched-budget (see protocols/P3B_KSHOT_PREREGISTRATION.md) via ft_common.py"
+}
